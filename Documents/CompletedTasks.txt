@@ -3,7 +3,6 @@ Log All Updates Made to the Program Here
 11/7/26
 
 
-
 11/6/26 - Terysa
 - Created \Models\Entities folder and completed... or at least started:
 *** NEED TO DO RELATIONSHIPS STILL***
@@ -39,12 +38,11 @@ Log All Updates Made to the Program Here
     - ISavingsContributionRepository.cs - BASIC CRRUD done
     - DbSavingsContributionRepository - empty for now
 - Created Data folder
+- Created Migrations folder - can't remember if I'm suppose to do this, or if its automatically created
 - Created .gitignore
 - Created Documents folder (to hold misc. group docs)
     - CompletedTasks.txt - to keep track of our progress: what we've done, and what we need to fix
     - AIDisclosure.txt - so that we can add our AI usage as we go
-
-
 - Installed NuGet Packages:
     - dotnet add package Microsoft.EntityFrameworkCore.Sqlite
     - dotnet add package Microsoft.EntityFrameworkCore.Tools
