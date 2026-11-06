@@ -1,21 +1,48 @@
 Log All Updates Made to the Program Here
 
+11/7/26
+
+
+
 11/6/26 - Terysa
-- Created Entities folder
+- Created \Models\Entities folder and completed... or at least started:
+*** NEED TO DO RELATIONSHIPS STILL***
+    - User.cs
+    - Income.cs
+    - Expense.cs
+    - Category.cs
+    - Budget.cs
+    - SavingsGoal.cs
+    - SavingsContribution.cs
 - Created Services folder
+    - ApplicationDbContext.cs
+        - Added DbSets for:
+            - User
+            - Income
+            - Expense
+            - Category
+            - Budget
+            - SavingsGoal
+            - SavingsContribution
+    - IUserRepository.cs - BASIC CRRUD done
+    - DbUserRepository - empty for now
+    - IExpenseRepository.cs - BASIC CRRUD done
+    - DbExpenseRepository - empty for now
+    - IIncomeRepository.cs - BASIC CRRUD done
+    - DbIncomeRepository - empty for now
+    - IBudgetRepository.cs - BASIC CRRUD done
+    - DbBudgetRepository - empty for now
+    - ICategoryRepository.cs - BASIC CRRUD done
+    - DbCategoryRepository - empty for now
+    - ISavingsGoalRepository.cs - BASIC CRRUD done
+    - DbSavingsGoalRepository - empty for now
+    - ISavingsContributionRepository.cs - BASIC CRRUD done
+    - DbSavingsContributionRepository - empty for now
 - Created Data folder
 - Created .gitignore
 - Created Documents folder (to hold misc. group docs)
-- Created \Documents\CompletedTasks.txt
-- Created \Documents\AIDisclosure.txt
-- Created \Models\Entities\User.cs
-- Created \Models\Entities\Income.cs
-- Created \Models\Entities\Expense.cs
-- Created \Models\Entities\Category.cs
-- Created \Models\Entities\Budget.cs
-- Created \Models\Entities\SavingsGoal.cs
-- Created \Models\Entities\SavingsContributions.cs
-- Created \Services\ApplicationDbContext
+    - CompletedTasks.txt - to keep track of our progress: what we've done, and what we need to fix
+    - AIDisclosure.txt - so that we can add our AI usage as we go
 
 
 - Installed NuGet Packages:
