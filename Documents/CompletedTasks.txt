@@ -1,0 +1,31 @@
+Log All Updates Made to the Program Here
+
+11/6/26 - Terysa
+- Created Entities folder
+- Created Services folder
+- Created Data folder
+- Created .gitignore
+- Created Documents folder (to hold misc. group docs)
+- Created \Documents\CompletedTasks.txt
+- Created \Documents\AIDisclosure.txt
+- Created \Models\Entities\User.cs
+- Created \Models\Entities\Income.cs
+- Created \Models\Entities\Expense.cs
+- Created \Models\Entities\Category.cs
+- Created \Models\Entities\Budget.cs
+- Created \Models\Entities\SavingsGoal.cs
+- Created \Models\Entities\SavingsContributions.cs
+- Created \Services\ApplicationDbContext
+
+
+- Installed NuGet Packages:
+    - dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+    - dotnet add package Microsoft.EntityFrameworkCore.Tools
+    - dotnet add package Microsoft.EntityFrameworkCore.Design
+- Updated connection string in appsettings.json
+- Configured DbContext in Program.cs
+
+
+10/25/26 - Terysa
+- Created ASP.NET Core MVC Project
+- Created GitHub Repo and branches
