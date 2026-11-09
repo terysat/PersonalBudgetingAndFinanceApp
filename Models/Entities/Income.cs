@@ -16,4 +16,15 @@ public class Income
     
     // optional description
     public string? IncomeDescription {get; set;}
+
+    /* ----------------------------------
+                Relationships
+    ------------------------------------- */
+
+    // One-to-many user -> income
+    // foreign key to user
+    public int UserId {get; set;}
+
+    // navigation property
+    public User? User {get; set;}
 }
