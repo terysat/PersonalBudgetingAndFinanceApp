@@ -16,6 +16,11 @@ public class SavingsGoal
 
     // initial amount, optional
     public decimal InitialAmount {get; set;}
+
+    /* ----------------------------------
+                Relationships
+    ------------------------------------- */
+    
 }
 
 // this will def. overcomplicate things, but we can add an interest rate if its in a savings accounts, CD, etc.

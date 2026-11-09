@@ -7,6 +7,12 @@ public class Category
 
     // category name
     public string CategoryName {get; set;} = string.Empty;
+
+    /* ----------------------------------
+                Relationships
+    ------------------------------------- */
+
+    
 }
 
 

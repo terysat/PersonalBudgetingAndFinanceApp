@@ -20,4 +20,10 @@ public class SavingsContribution
     // recurring amount
     // not sure if we'll need this, or if we can just do a loop for it
     public decimal RecurringAmount {get; set;}
+
+    /* ----------------------------------
+                Relationships
+    ------------------------------------- */
+
+    
 }

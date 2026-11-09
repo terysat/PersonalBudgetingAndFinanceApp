@@ -9,6 +9,7 @@ public class ApplicationDbContext : DbContext
     {
     }
 
+    // Entities
     public DbSet<User> Users => Set<User>();
     public DbSet<Income> Incomes => Set<Income>();
     public DbSet<Expense> Expenses => Set<Expense>();
@@ -16,6 +17,9 @@ public class ApplicationDbContext : DbContext
     public DbSet<Budget> Budgets => Set<Budget>();
     public DbSet<SavingsGoal> SavingsGoals => Set<SavingsGoal>();
     public DbSet<SavingsContribution> SavingsContributions => Set<SavingsContribution>();
+
+    // One-to-one relationships
+    
 
     
 }
