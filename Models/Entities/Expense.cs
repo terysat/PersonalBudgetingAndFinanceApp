@@ -16,4 +16,16 @@ public class Expense
     
     // optional description
     public string? ExpenseDescription {get; set;}
+
+    /* ----------------------------------
+                Relationships
+    ------------------------------------- */
+
+    // One-to-many user -> expense
+    // foreign key to user
+    public int UserId {get; set;}
+
+    // navigation property
+    public User? User {get; set;}
+
 }
