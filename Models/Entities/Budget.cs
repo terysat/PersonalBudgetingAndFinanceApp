@@ -17,4 +17,15 @@ public class Budget
 
     // budget category
     public string BudgetCategory {get; set;} = string.Empty;
+
+    /* ----------------------------------
+                Relationships
+    ------------------------------------- */
+
+    // One-to-many user -> budget
+    // foreign key to user
+    public int UserId {get; set;}
+
+    // navigation property
+    public User? User {get; set;}
 }
