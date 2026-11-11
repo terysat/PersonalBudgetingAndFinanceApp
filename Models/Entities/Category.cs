@@ -8,6 +8,9 @@ public class Category
     // Category name
     public string CategoryName {get; set;} = string.Empty;
 
+    // Budget Amount
+    public decimal BudgetAmount {get; set;}
+
     /* ----------------------------------
                 Relationships
     ------------------------------------- */
@@ -24,8 +27,12 @@ public class Category
     public ICollection<Expense> Expenses {get; set;} = [];
     
     // Category -> BudgetCategories // Categories can be used for many budget categories
-    public ICollection<BudgetCategory> BudgetCategories {get; set;} = [];
+    // See many-to-many relationships below
     
+    // ---------- Many-to-many ----------
+
+    // Budget <--> Category // needs BudgetCategory as join entity // a Budget can have multiple Categories
+    public ICollection<BudgetCategory> BudgetCategories {get; set;} = [];
 }
 
 

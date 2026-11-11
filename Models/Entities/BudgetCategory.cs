@@ -12,7 +12,7 @@ public class BudgetCategory
                 Relationships
     ------------------------------------- */
 
-    // ---------- One-to-many ----------
+    // Budget <--> Category // needs BudgetCategory as join entity
 
     // Category -> BudgetCategory
     // Foreign key to Category
@@ -25,6 +25,9 @@ public class BudgetCategory
     public int BudgetId {get; set;}
     // Navigation property
     public Budget? Budget {get; set;}
+
+    
+    
 
 }
 

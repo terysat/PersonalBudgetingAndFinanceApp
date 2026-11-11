@@ -31,5 +31,10 @@ public class Budget
     public User? User {get; set;}
 
     // Budget -> BudgetCategory // one budget can have many budget categories
+    // See many-to-many relationships below
+
+    // ---------- Many-to-many ----------
+
+    // Budget <--> Category // needs BudgetCategory as join entity // a Budget can have multiple Categories
     public ICollection<BudgetCategory> BudgetCategories {get; set;} = [];
 }
