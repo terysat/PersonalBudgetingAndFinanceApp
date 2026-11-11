@@ -2,30 +2,31 @@ namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 public class Expense
 {
-    // primary key
+    // Primary key
     public int ExpenseId {get; set;}
 
-    // expense amount
+    // Expense amount
     public decimal ExpenseAmount {get; set;}
 
-    // expense category
+    // Expense category
     public string ExpenseCategory {get; set;} = string.Empty;
 
-    // date recieved
+    // Date recieved
     public DateOnly ExpenseDate {get; set;}
     
-    // optional description
+    // Optional description
     public string? ExpenseDescription {get; set;}
 
     /* ----------------------------------
                 Relationships
     ------------------------------------- */
 
-    // One-to-many user -> expense
+    // ---------- One-to-many ----------
+
+    // User -> Expense
     // foreign key to user
     public int UserId {get; set;}
-
-    // navigation property
+    // Navigation property
     public User? User {get; set;}
 
 }

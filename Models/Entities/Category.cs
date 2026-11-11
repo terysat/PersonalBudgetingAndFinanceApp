@@ -2,15 +2,23 @@ namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 public class Category
 {
-    // primary key
+    // Primary key
     public int CategoryId {get; set;}
 
-    // category name
+    // Category name
     public string CategoryName {get; set;} = string.Empty;
 
     /* ----------------------------------
                 Relationships
     ------------------------------------- */
+
+    // ---------- One-to-many ----------
+
+    // User -> Income
+    // foreign key to user
+    public int UserId {get; set;}
+    // Navigation property
+    public User? User {get; set;}
 
     
 }

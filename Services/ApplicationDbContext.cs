@@ -19,7 +19,21 @@ public class ApplicationDbContext : DbContext
     public DbSet<SavingsContribution> SavingsContributions => Set<SavingsContribution>();
 
     // One-to-one relationships
-    
+    // IF WE NEED ONE WE CAN ADD User -> UserProfile
+    // would have to create anotehr entity, Irepository, repository
 
-    
+    // One-to-many relationships
+    // User -> Income
+    // User -> Expense
+    // User -> Budget
+    // User -> SavingsGoal
+    // User -> Category
+    // SavingsGoal -> SavingsContribution
+    // Category -> Expense
+    // Budget -> BudgetCategory
+    // Category -> BudgetCategory
+    // *if we need*: user -> notification
+
+    // Many-to-many realtionships
+    // Budget <--> Category // needs BudgetCategory as join entity
 }

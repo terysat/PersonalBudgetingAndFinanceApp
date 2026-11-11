@@ -2,24 +2,32 @@ namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 public class SavingsGoal
 {
-    // primary key
+    // Primary key
     public int SavingsId {get; set;}
 
-    // goal name
+    // Goal name
     public string GoalName {get; set;} = string.Empty;
 
-    // goal amount
+    // Goal amount
     public decimal GoalAmount {get; set;}
 
-    // target date
+    // Target date
     public DateOnly TargetDate {get; set;}
 
-    // initial amount, optional
+    // Initial amount, optional
     public decimal InitialAmount {get; set;}
 
     /* ----------------------------------
                 Relationships
     ------------------------------------- */
+
+    // ---------- One-to-many ----------
+
+    // User -> Income
+    // foreign key to user
+    public int UserId {get; set;}
+    // Navigation property
+    public User? User {get; set;}
     
 }
 

@@ -2,29 +2,30 @@ namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 public class Income
 {
-    // primary key
+    // Primary key
     public int IncomeId {get; set;}
 
-    // income amount
+    // Income amount
     public decimal IncomeAmount {get; set;}
 
-    // income source
+    // Income source
     public string IncomeSource {get; set;} = string.Empty;
 
-    // date recieved
+    // Date recieved
     public DateOnly IncomeDate {get; set;}
     
-    // optional description
+    // Optional description
     public string? IncomeDescription {get; set;}
 
     /* ----------------------------------
                 Relationships
     ------------------------------------- */
 
-    // One-to-many user -> income
+    // ---------- One-to-many ----------
+
+    // User -> Income
     // foreign key to user
     public int UserId {get; set;}
-
-    // navigation property
+    // Navigation property
     public User? User {get; set;}
 }

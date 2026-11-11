@@ -3,39 +3,47 @@ namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 public class User
 {
-    // primary key
+    // Primary key
     public int UserId {get; set;}
 
-    // first name
+    // First name
     [StringLength (128)]
     public string FirstName {get; set;} = string.Empty;
 
-    // middle name, can be null
+    // Middle name, can be null
     [StringLength (128)]
     public string? MiddleName {get; set;}
 
-    // last name
+    // Last name
     [StringLength (128)]
     public string LastName {get; set;} = string.Empty;
 
-    // email
+    // Email
     [StringLength (128)]
     public string Email {get; set;} = string.Empty;
 
-    // password **GONNA NEED TO FIX THIS ONE***
+    // Password **GONNA NEED TO FIX THIS ONE***
     public string Password {get; set;} = string.Empty;
 
     /* ----------------------------------
                 Relationships
     ------------------------------------- */
 
-    // One-to-many user -> income // one user can have many sources of income
+    // ---------- One-to-many ----------
+
+    // User -> Income // one user can have many sources of income
     public ICollection<Income> Incomes {get; set;} = [];
 
-    // One-to-many user -> expense // one user can have many expenses
+    // User -> Expense // one user can have many expenses
     public ICollection<Expense> Expenses {get; set;} = [];
 
-    // One-to-many user -> budget // one user can have many budgets
+    // User -> Budget // one user can have many budgets
     public ICollection<Budget> Budgets {get; set;} = [];
+
+    // User -> SavingsGoal // one user can have many savings goals
+    public ICollection<SavingsGoal> SavingsGoals {get; set;} = [];
+
+    // User -> Category // one user can have multiple categories -- not necessary, but allows users to create their own categories for expenses/budgets
+    public ICollection<Category> Categories {get; set;} = [];
 
 }
