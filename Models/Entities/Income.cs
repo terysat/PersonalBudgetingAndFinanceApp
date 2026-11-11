@@ -1,5 +1,6 @@
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
+// class for user income
 public class Income
 {
     // Primary key

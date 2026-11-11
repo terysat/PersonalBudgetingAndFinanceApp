@@ -1,9 +1,13 @@
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
+// class for user budgets
 public class Budget
 {
     // Primary key
     public int BudgetId {get; set;}
+
+    // Budget name
+    public string BudgetName {get; set;} = string.Empty;
 
     // Budget month
     public string Month {get; set;} = string.Empty;
@@ -13,10 +17,7 @@ public class Budget
     public int Year {get; set;}
 
     // Expected income
-    public decimal BudgetIncome {get; set;}
-
-    // Budget category
-    public string BudgetCategory {get; set;} = string.Empty;
+    public decimal ExpectedIncome {get; set;}
 
     /* ----------------------------------
                 Relationships
@@ -30,11 +31,8 @@ public class Budget
     // Navigation property
     public User? User {get; set;}
 
-    // Budget -> BudgetCategory // one budget can have many budget categories
-    // See many-to-many relationships below
+    // [one-to-many] Budget -> BudgetCategory // one budget can have many budget categories
 
-    // ---------- Many-to-many ----------
-
-    // Budget <--> Category // needs BudgetCategory as join entity // a Budget can have multiple Categories
+    // [many-to-many] Budget <--> Category // needs BudgetCategory as join entity // a Budget can have multiple Categories
     public ICollection<BudgetCategory> BudgetCategories {get; set;} = [];
 }

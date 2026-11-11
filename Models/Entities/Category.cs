@@ -1,5 +1,6 @@
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
+// class for expense and budget categories
 public class Category
 {
     // Primary key
@@ -8,8 +9,8 @@ public class Category
     // Category name
     public string CategoryName {get; set;} = string.Empty;
 
-    // Budget Amount
-    public decimal BudgetAmount {get; set;}
+    // Optional description
+    public string? CategoryDescription {get; set;}
 
     /* ----------------------------------
                 Relationships
@@ -26,15 +27,7 @@ public class Category
     // Category -> Expense // Categories can be used for many expenses
     public ICollection<Expense> Expenses {get; set;} = [];
     
-    // Category -> BudgetCategories // Categories can be used for many budget categories
-    // See many-to-many relationships below
-    
-    // ---------- Many-to-many ----------
-
-    // Budget <--> Category // needs BudgetCategory as join entity // a Budget can have multiple Categories
+    // [one-to-many] Category -> BudgetCategories // Categories can be used for many budget categories
+    // [many-to-many] Budget <--> Category // needs BudgetCategory as join entity // a Budget can have multiple Categories
     public ICollection<BudgetCategory> BudgetCategories {get; set;} = [];
 }
-
-
-// Can't think of anything else that would go here....
-// hmm.... I wonder if we might need an ExpenseCategory.cs and a BudgetCategory.cs

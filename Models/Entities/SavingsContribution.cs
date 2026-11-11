@@ -1,5 +1,6 @@
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
+// class that tracks user contributions toward savings goals
 public class SavingsContribution
 {
     // Primary key
@@ -14,13 +15,6 @@ public class SavingsContribution
     // Contribution date
     public DateOnly ContributionDate {get; set;}
 
-    // Contribution frequency: one-time, weekly, biweekly, monthly, yearly
-    public string RecurringFrequency {get; set;} = string.Empty;
-
-    // Recurring amount
-    // not sure if we'll need this, or if we can just do a loop for it
-    public decimal RecurringAmount {get; set;}
-
     /* ----------------------------------
                 Relationships
     ------------------------------------- */
@@ -33,3 +27,5 @@ public class SavingsContribution
     // Navigation property
     public SavingsGoal? SavingsGoal {get; set;}
 }
+
+// If we have time, we can add a SavingsContributionScedule.cs to do recurring contributions

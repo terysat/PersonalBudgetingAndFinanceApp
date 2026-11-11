@@ -1,5 +1,6 @@
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
+// class for user financial savings goals
 public class SavingsGoal
 {
     // Primary key
@@ -16,6 +17,9 @@ public class SavingsGoal
 
     // Initial amount, optional
     public decimal InitialAmount {get; set;}
+
+    // Optional description
+    public string? GoalDescription {get; set;}
 
     /* ----------------------------------
                 Relationships

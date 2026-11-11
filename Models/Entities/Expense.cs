@@ -1,5 +1,6 @@
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
+// Class for user expenses
 public class Expense
 {
     // Primary key

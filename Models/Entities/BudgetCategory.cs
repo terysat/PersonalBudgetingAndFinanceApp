@@ -1,5 +1,6 @@
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
+// class that connects budget and expense categories for budgets
 public class BudgetCategory
 {
     // Primary key
@@ -7,6 +8,9 @@ public class BudgetCategory
 
     // Category name
     public string BudgetCategoryName {get; set;} = string.Empty;
+
+    // Budget category spending limit
+    public decimal BudgetAmount {get; set;}
 
     /* ----------------------------------
                 Relationships

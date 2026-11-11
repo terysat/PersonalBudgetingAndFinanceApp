@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
+// Class for an application user
 public class User
 {
     // Primary key
