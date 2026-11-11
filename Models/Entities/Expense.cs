@@ -24,9 +24,15 @@ public class Expense
     // ---------- One-to-many ----------
 
     // User -> Expense
-    // foreign key to user
+    // Foreign key to User
     public int UserId {get; set;}
     // Navigation property
     public User? User {get; set;}
+
+    // Category -> Expense
+    // Foreign key to Category
+    public int CategoryId {get; set;}
+    // Navigation property
+    public Category? Category {get; set;}
 
 }

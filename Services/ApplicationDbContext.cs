@@ -15,6 +15,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Expense> Expenses => Set<Expense>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Budget> Budgets => Set<Budget>();
+    public DbSet<BudgetCategory> BudgetCategories => Set<BudgetCategory>();
     public DbSet<SavingsGoal> SavingsGoals => Set<SavingsGoal>();
     public DbSet<SavingsContribution> SavingsContributions => Set<SavingsContribution>();
 
@@ -30,8 +31,8 @@ public class ApplicationDbContext : DbContext
     // User -> Category
     // SavingsGoal -> SavingsContribution
     // Category -> Expense
-    // Budget -> BudgetCategory
     // Category -> BudgetCategory
+    // Budget -> BudgetCategory
     // *if we need*: user -> notification
 
     // Many-to-many realtionships

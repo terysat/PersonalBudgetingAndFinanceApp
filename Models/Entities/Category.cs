@@ -15,11 +15,16 @@ public class Category
     // ---------- One-to-many ----------
 
     // User -> Income
-    // foreign key to user
+    // Foreign key to User
     public int UserId {get; set;}
     // Navigation property
     public User? User {get; set;}
 
+    // Category -> Expense // Categories can be used for many expenses
+    public ICollection<Expense> Expenses {get; set;} = [];
+    
+    // Category -> BudgetCategories // Categories can be used for many budget categories
+    public ICollection<BudgetCategory> BudgetCategories {get; set;} = [];
     
 }
 
