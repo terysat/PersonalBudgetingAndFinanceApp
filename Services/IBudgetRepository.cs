@@ -2,6 +2,7 @@ using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 namespace PersonalBudgetingAndFinanceApp.Services;
 
+// Interface for Budget Repository
 public interface IBudgetRepository
 {
     // Create Budget

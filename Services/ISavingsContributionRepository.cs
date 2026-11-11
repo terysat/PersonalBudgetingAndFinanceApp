@@ -2,6 +2,7 @@ using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 namespace PersonalBudgetingAndFinanceApp.Services;
 
+// Interface for SavingsContribution Repository
 public interface ISavingsContributionRepository
 {
     // Create SavingsContribution

@@ -2,6 +2,7 @@ using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 namespace PersonalBudgetingAndFinanceApp.Services;
 
+// Interface for SavingsGoal Repository
 public interface ISavingsGoalRepository
 {
     // Create SavingsGoal
