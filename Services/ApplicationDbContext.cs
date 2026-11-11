@@ -19,6 +19,15 @@ public class ApplicationDbContext : DbContext
     public DbSet<SavingsGoal> SavingsGoals => Set<SavingsGoal>();
     public DbSet<SavingsContribution> SavingsContributions => Set<SavingsContribution>();
 
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // composite primary key for BudgetCategory (bc)
+        modelBuilder.Entity<BudgetCategory>()
+            .HasKey(bc => new {bc.BudgetId, bc.CategoryId});
+    }
+
     // One-to-one relationships
     // IF WE NEED ONE WE CAN ADD User -> UserProfile
     // would have to create anotehr entity, Irepository, repository
