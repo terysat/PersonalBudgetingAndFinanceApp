@@ -24,10 +24,13 @@ public class SavingsGoal
     // ---------- One-to-many ----------
 
     // User -> Income
-    // foreign key to user
+    // Foreign key to user
     public int UserId {get; set;}
     // Navigation property
     public User? User {get; set;}
+
+    // SavingsGoal -> SavingsContribution // one goal can have many contributions
+    public ICollection<SavingsContribution> SavingsContributions {get; set;} = [];
     
 }
 
