@@ -29,4 +29,7 @@ public class Budget
     public int UserId {get; set;}
     // Navigation property
     public User? User {get; set;}
+
+    // Budget -> BudgetCategory // one budget can have many budget categories
+    public ICollection<BudgetCategory> BudgetCategories {get; set;} = [];
 }

@@ -20,6 +20,12 @@ public class BudgetCategory
     // Navigation property
     public Category? Category {get; set;}
 
+    // Budget -> BudgetCategory
+    // Foreign key to Budget
+    public int BudgetId {get; set;}
+    // Navigation property
+    public Budget? Budget {get; set;}
+
 }
 
 // ********** NEED TO FINISH!!!! **************
