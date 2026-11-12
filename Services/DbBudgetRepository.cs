@@ -31,14 +31,14 @@ public class DbBudgetRespository: IBudgetRepository
     public async Task<Budget?> ReadAsync (int Id)
     {
         // Use Include to load related User and Budget entities
-        return await _context.Budgets.Include(b => b.User).FirstOrDefaultAsync(b => b.BudgetId == Id);
+        return await _context.Budgets.Include(b => b.User).Include(b => b.BudgetCategories).ThenInclude(b => b.Category).FirstOrDefaultAsync(b => b.BudgetId == Id);
     }
 
     // Read all Budgets
     public async Task<IEnumerable<Budget>> ReadAllAsync()
     {
         // Use Include to load the related User entity for all budgets
-        return await _context.Budgets.Include(b => b.User).ToListAsync();
+        return await _context.Budgets.Include(b => b.User).Include(b => b.BudgetCategories).ThenInclude(bc => bc.Category).ToListAsync();
     }
 
     // Update Budget

@@ -31,14 +31,14 @@ public class DbCategoryRespository: ICategoryRepository
     public async Task<Category?> ReadAsync (int Id)
     {
         // Use Include to load related User and Category entities
-        return await _context.Categories.Include(c => c.User).FirstOrDefaultAsync(c => c.CategoryId == Id);
+        return await _context.Categories.Include(c => c.User).Include(c => c.BudgetCategories).ThenInclude(c => c.Budget).FirstOrDefaultAsync(c => c.CategoryId == Id);
     }
 
     // Read all Categories
     public async Task<IEnumerable<Category>> ReadAllAsync()
     {
         // Use Include to load the related User entity for all categories
-        return await _context.Categories.Include(c => c.User).ToListAsync();
+        return await _context.Categories.Include(c => c.User).Include(c => c.BudgetCategories).ThenInclude(c => c.Budget).ToListAsync();
     }
 
     // Update Category

@@ -30,14 +30,14 @@ public class DbBudgetCategoryRepository : IBudgetCategoryRepository
     // Read one BudgetCategory
     public async Task<BudgetCategory?> ReadAsync (int Id)
     {
-        return await _context.BudgetCategories.Include(bc => bc.Category).FirstOrDefaultAsync(bc => bc.BudgetCategoryId == Id);
+        return await _context.BudgetCategories.Include(bc => bc.Category).Include(bc => bc.Budget).FirstOrDefaultAsync(bc => bc.BudgetCategoryId == Id);
     }
 
     // Read all BudgetCategories
     public async Task<IEnumerable<BudgetCategory>> ReadAllAsync()
     {
         // Use Include to load the related User entity for all budgetCategories
-        return await _context.BudgetCategories.Include(bc => bc.Category).Include(bc => bc.BudgetCategoryId).ToListAsync();
+        return await _context.BudgetCategories.Include(bc => bc.Category).Include(bc => bc.Budget).ToListAsync();
     }
 
     // Update Budget
