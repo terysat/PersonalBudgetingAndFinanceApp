@@ -9,7 +9,7 @@ public class DbBudgetRespository: IBudgetRepository
     // Dependency injection of ApplicationDbContext
     private readonly ApplicationDbContext _context; 
 
-    // Constructor for DbCategoryRepository
+    // Constructor for DbBudgetRepository
     public DbBudgetRespository(ApplicationDbContext context)
     {
         // Assign the injected ApplicationDbContext to the private field
