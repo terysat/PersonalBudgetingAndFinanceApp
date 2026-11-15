@@ -40,7 +40,7 @@ public class DbBudgetCategoryRepository : IBudgetCategoryRepository
         return await _context.BudgetCategories.Include(bc => bc.Category).Include(bc => bc.Budget).ToListAsync();
     }
 
-    // Update Budget
+    // Update BudgetCategory
     public async Task<BudgetCategory?> UpdateAsync(int oldId, BudgetCategory budgetCategory)
     {
         // Find the existing budgetCategory by its Id

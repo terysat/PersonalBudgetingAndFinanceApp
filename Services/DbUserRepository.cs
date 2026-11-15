@@ -9,7 +9,7 @@ public class DbUserRespository: IUserRepository
     // Dependency injection of ApplicationDbContext
     private readonly ApplicationDbContext _context; 
 
-    // Constructor for DbExpenseRepository
+    // Constructor for DbUserRepository
     public DbUserRespository(ApplicationDbContext context)
     {
         // Assign the injected ApplicationDbContext to the private field
@@ -58,12 +58,12 @@ public class DbUserRespository: IUserRepository
         existing.Email = user.Email;
         existing.Password = user.Password;
 
-        // Save changes to the database and return the updated expense
+        // Save changes to the database and return the updated user
         await _context.SaveChangesAsync();
         return existing;
     }
 
-    // Delete Expense
+    // Delete User
     public async Task<bool> DeleteAsync (int Id)
     {
         // Find the existing user by its ID

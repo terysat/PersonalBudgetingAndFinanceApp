@@ -12,7 +12,7 @@ public interface ICategoryRepository
     // Read One Category
     Task<Category?> ReadAsync(int Id);
 
-    // Read All Categorys
+    // Read All Categories
     Task<IEnumerable<Category>> ReadAllAsync();
 
     // Update Category
