@@ -1,11 +1,13 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
+
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 // Class for an application user
-public class User
+public class User : IdentityUser
 {
-    // Primary key
-    public int UserId {get; set;}
+    // IdentityUser already provides:
+    // Id, UserName, Email, PasswordHash, etc.
 
     // First name
     [StringLength (128)]
@@ -18,13 +20,6 @@ public class User
     // Last name
     [StringLength (128)]
     public string LastName {get; set;} = string.Empty;
-
-    // Email
-    [StringLength (128)]
-    public string Email {get; set;} = string.Empty;
-
-    // Password **GONNA NEED TO FIX THIS ONE***
-    public string Password {get; set;} = string.Empty;
 
     /* ----------------------------------
                 Relationships

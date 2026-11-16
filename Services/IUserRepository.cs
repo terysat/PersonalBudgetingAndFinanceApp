@@ -9,7 +9,7 @@ public interface IUserRepository
     Task<User> CreateAsync(User user);
 
     // Read One User
-    Task<User?> ReadAsync(int Id);
+    Task<User?> ReadAsync(string Id);
 
     // Read All Users
     Task<IEnumerable<User>> ReadAllAsync();

@@ -27,18 +27,30 @@ public class DbUserRespository: IUserRepository
         return user;
     }
 
-    // Read one User
-    public async Task<User?> ReadAsync (int Id)
+    // Read one User by their Identity ID
+    public async Task<User?> ReadAsync (string id)
     {
-        // Use Include to load related User and Category entities for the specified user
-        return await _context.Users.Include(u => u.Incomes).Include(u => u.Expenses).Include(u => u.Budgets).Include(u => u.SavingsGoals).Include(u => u.Categories).FirstOrDefaultAsync(u => u.UserId == Id);
+        // Load the user and their related financial records
+        return await _context.Users
+            .Include(u => u.Incomes)
+            .Include(u => u.Expenses)
+            .Include(u => u.Budgets)
+            .Include(u => u.SavingsGoals)
+            .Include(u => u.Categories)
+            .FirstOrDefaultAsync(u => u.Id == id);
     }
 
     // Read all Users
     public async Task<IEnumerable<User>> ReadAllAsync()
     {
         // Use Include to load related User and Category entities for all users
-        return await _context.Users.Include(u => u.Incomes).Include(u => u.Expenses).Include(u => u.Budgets).Include(u => u.SavingsGoals).Include(u => u.Categories).ToListAsync();
+        return await _context.Users
+        .Include(u => u.Incomes)
+        .Include(u => u.Expenses)
+        .Include(u => u.Budgets)
+        .Include(u => u.SavingsGoals)
+        .Include(u => u.Categories)
+        .ToListAsync();
     }
 
     // Update User
@@ -55,8 +67,6 @@ public class DbUserRespository: IUserRepository
         existing.FirstName = user.FirstName;
         existing.MiddleName = user.MiddleName;
         existing.LastName = user.LastName;
-        existing.Email = user.Email;
-        existing.Password = user.Password;
 
         // Save changes to the database and return the updated user
         await _context.SaveChangesAsync();

@@ -25,8 +25,8 @@ public class Income
     // ---------- One-to-many ----------
 
     // User -> Income
-    // foreign key to user
-    public int UserId {get; set;}
+    // Foreign key to ASP.NET Core Identity User
+    public string UserId {get; set;} = string.Empty;
     // Navigation property
     public User? User {get; set;}
 }

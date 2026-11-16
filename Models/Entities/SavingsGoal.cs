@@ -4,7 +4,7 @@ namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 public class SavingsGoal
 {
     // Primary key
-    public int SavingsId {get; set;}
+    public int SavingsGoalId {get; set;}
 
     // Goal name
     public string GoalName {get; set;} = string.Empty;
@@ -28,8 +28,8 @@ public class SavingsGoal
     // ---------- One-to-many ----------
 
     // User -> Income
-    // Foreign key to user
-    public int UserId {get; set;}
+    // Foreign key to ASP.NET Core Identity User
+    public string UserId {get; set;} = string.Empty;
     // Navigation property
     public User? User {get; set;}
 

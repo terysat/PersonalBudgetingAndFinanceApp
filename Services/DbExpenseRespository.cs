@@ -28,10 +28,10 @@ public class DbExpenseRespository: IExpenseRepository
     }
 
     // Read one Expense
-    public async Task<Expense?> ReadAsync (int Id)
+    public async Task<Expense?> ReadAsync (int id)
     {
         // Use Include to load related User and Category entities
-        return await _context.Expenses.Include(e => e.User).Include(e => e.Category).FirstOrDefaultAsync(e => e.ExpenseId == Id);
+        return await _context.Expenses.Include(e => e.User).Include(e => e.Category).FirstOrDefaultAsync(e => e.ExpenseId == id);
     }
 
     // Read all Expenses
@@ -53,7 +53,7 @@ public class DbExpenseRespository: IExpenseRepository
         }
         // Update the properties of the existing expense with the new values
         existing.ExpenseAmount = expense.ExpenseAmount;
-        existing.ExpenseCategory = expense.ExpenseCategory;
+        existing.CategoryId = expense.CategoryId;
         existing.ExpenseDate = expense.ExpenseDate;
         existing.ExpenseDescription = expense.ExpenseDescription;
 
@@ -63,10 +63,10 @@ public class DbExpenseRespository: IExpenseRepository
     }
 
     // Delete Expense
-    public async Task<bool> DeleteAsync (int Id)
+    public async Task<bool> DeleteAsync (int id)
     {
         // Find the existing expense by its ID
-        var existing = await _context.Expenses.FindAsync(Id);
+        var existing = await _context.Expenses.FindAsync(id);
         // If the expense does not exist, return false
         if (existing is null)
         {

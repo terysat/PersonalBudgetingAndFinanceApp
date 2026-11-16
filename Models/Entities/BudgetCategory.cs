@@ -6,8 +6,8 @@ public class BudgetCategory
     // Primary key
     public int BudgetCategoryId {get; set;}
 
-    // Category name
-    public string BudgetCategoryName {get; set;} = string.Empty;
+    // // Category name
+    // public string BudgetCategoryName {get; set;} = string.Empty;
 
     // Budget category spending limit
     public decimal BudgetAmount {get; set;}

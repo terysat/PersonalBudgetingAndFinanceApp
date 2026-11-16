@@ -18,9 +18,9 @@ public class Category
 
     // ---------- One-to-many ----------
 
-    // User -> Income
-    // Foreign key to User
-    public int UserId {get; set;}
+    // User -> Category
+    // Foreign key to ASP.NET Core Identity User
+    public string UserId {get; set;} = string.Empty;
     // Navigation property
     public User? User {get; set;}
 

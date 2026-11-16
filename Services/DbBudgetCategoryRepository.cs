@@ -51,7 +51,7 @@ public class DbBudgetCategoryRepository : IBudgetCategoryRepository
             return null;
         }
         // Update the properties of the existing budget with the new values
-        existing.BudgetCategoryName = budgetCategory.BudgetCategoryName;
+        // existing.BudgetCategoryName = budgetCategory.BudgetCategoryName;
         existing.BudgetAmount = budgetCategory.BudgetAmount;
 
         // Save changes to the database and return the updated budgetCategory

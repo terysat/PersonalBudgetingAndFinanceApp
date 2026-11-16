@@ -1,16 +1,19 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 namespace PersonalBudgetingAndFinanceApp.Services;
 
-public class ApplicationDbContext : DbContext
+// IdentityDbContext includes DbContext functionality
+// PLUS the tables needed for ASP.NET Core Identity
+public class ApplicationDbContext : IdentityDbContext<User>
 {
-    public ApplicationDbContext(DbContextOptions options) : base (options)
+    public  ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
     }
 
     // Entities
-    public DbSet<User> Users => Set<User>();
     public DbSet<Income> Incomes => Set<Income>();
     public DbSet<Expense> Expenses => Set<Expense>();
     public DbSet<Category> Categories => Set<Category>();
@@ -25,7 +28,7 @@ public class ApplicationDbContext : DbContext
 
         // composite primary key for BudgetCategory (bc)
         modelBuilder.Entity<BudgetCategory>()
-            .HasKey(bc => new {bc.BudgetId, bc.CategoryId});
+            .HasKey(bc => new {bc.CategoryId});
     }
 
     // One-to-one relationships

@@ -9,8 +9,8 @@ public class Expense
     // Expense amount
     public decimal ExpenseAmount {get; set;}
 
-    // Expense category
-    public string ExpenseCategory {get; set;} = string.Empty;
+    // // Expense category
+    // public string ExpenseCategory {get; set;} = string.Empty;
 
     // Date recieved
     public DateOnly ExpenseDate {get; set;}
@@ -25,8 +25,8 @@ public class Expense
     // ---------- One-to-many ----------
 
     // User -> Expense
-    // Foreign key to User
-    public int UserId {get; set;}
+    // Foreign key to ASP.NET Core Identity User
+    public string UserId {get; set;} = string.Empty;
     // Navigation property
     public User? User {get; set;}
 
