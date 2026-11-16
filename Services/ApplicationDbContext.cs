@@ -29,7 +29,20 @@ public class ApplicationDbContext : IdentityDbContext<User>
         // composite primary key for BudgetCategory (bc)
         modelBuilder.Entity<BudgetCategory>()
             .HasKey(bc => new {bc.CategoryId});
+
+        // One Budget can have many BudgetCategories
+        modelBuilder.Entity<BudgetCategory>()
+            .HasOne(bc => bc.Budget)
+            .WithMany(b => b.BudgetCategories)
+            .HasForeignKey(bc => bc.BudgetId);
+
+        // One Category can belong to many BudgetCategories
+        modelBuilder.Entity<BudgetCategory>()
+            .HasOne(bc => bc.Category)
+            .WithMany(c => c.BudgetCategories)
+            .HasForeignKey(bc => bc.CategoryId);
     }
+
 
     // One-to-one relationships
     // IF WE NEED ONE WE CAN ADD User -> UserProfile
