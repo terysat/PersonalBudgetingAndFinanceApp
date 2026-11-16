@@ -28,9 +28,13 @@ public class DbBudgetCategoryRepository : IBudgetCategoryRepository
     }
 
     // Read one BudgetCategory
-    public async Task<BudgetCategory?> ReadAsync (int Id)
+    public async Task<BudgetCategory?> ReadAsync (int budgetId, int categoryId)
     {
-        return await _context.BudgetCategories.Include(bc => bc.Category).Include(bc => bc.Budget).FirstOrDefaultAsync(bc => bc.BudgetCategoryId == Id);
+        // Find the BudgetCategory using borht parts of the primary key
+        return await _context.BudgetCategories
+            .Include(bc => bc.Category)
+            .Include(bc => bc.Budget)
+            .FirstOrDefaultAsync(bc => bc.BudgetId == budgetId && bc.CategoryId == categoryId);
     }
 
     // Read all BudgetCategories
@@ -41,17 +45,16 @@ public class DbBudgetCategoryRepository : IBudgetCategoryRepository
     }
 
     // Update BudgetCategory
-    public async Task<BudgetCategory?> UpdateAsync(int oldId, BudgetCategory budgetCategory)
+    public async Task<BudgetCategory?> UpdateAsync(int budgetId, int categoryId, BudgetCategory budgetCategory)
     {
-        // Find the existing budgetCategory by its Id
-        var existing = await _context.BudgetCategories.FindAsync(oldId);
+        // Find the existing budgetCategory using both primary keys
+        var existing = await _context.BudgetCategories.FindAsync(budgetId, categoryId);
         // If the budgetCategory does not exist, return null
         if (existing is null)
         {
             return null;
         }
         // Update the properties of the existing budget with the new values
-        // existing.BudgetCategoryName = budgetCategory.BudgetCategoryName;
         existing.BudgetAmount = budgetCategory.BudgetAmount;
 
         // Save changes to the database and return the updated budgetCategory
@@ -60,10 +63,10 @@ public class DbBudgetCategoryRepository : IBudgetCategoryRepository
     }
 
     // Delete Budget
-    public async Task<bool> DeleteAsync (int Id)
+    public async Task<bool> DeleteAsync (int budgetId, int categoryId)
     {
-        // Find the existing budget by its ID
-        var existing = await _context.BudgetCategories.FindAsync(Id);
+        // Find the existing budget using both primary keys
+        var existing = await _context.BudgetCategories.FindAsync(budgetId, categoryId);
         // If the budget does not exist, return false
         if (existing is null)
         {
@@ -72,6 +75,8 @@ public class DbBudgetCategoryRepository : IBudgetCategoryRepository
         
         // Remove the existing budget from the DbSet and save changes
         _context.BudgetCategories.Remove(existing);
+
+        // Save changes to the database
         await _context.SaveChangesAsync();
         return true;
     }

@@ -27,8 +27,9 @@ public class ApplicationDbContext : IdentityDbContext<User>
         base.OnModelCreating(modelBuilder);
 
         // composite primary key for BudgetCategory (bc)
+        // A BudgetCategory is uniquely identified by BOTH IDs
         modelBuilder.Entity<BudgetCategory>()
-            .HasKey(bc => new {bc.CategoryId});
+            .HasKey(bc => new {bc.BudgetId, bc.CategoryId});
 
         // One Budget can have many BudgetCategories
         modelBuilder.Entity<BudgetCategory>()
