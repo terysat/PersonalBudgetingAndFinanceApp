@@ -4,7 +4,7 @@ namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 public class SavingsContribution
 {
     // Primary key
-    public int ContributionId {get; set;}
+    public int SavingsContributionId {get; set;}
 
     // Contribution description, optional
     public string ContributionDescription {get; set;} = string.Empty;
