@@ -1,0 +1,51 @@
+
+@using Microsoft.AspNetCore.Identity
+@using PersonalBudgetingAndFinanceApp.Models.Entities
+@inject SignInManager<User> SignInManager
+@inject UserManager<User> UserManager
+
+@* Navigation list for login, registration, and logout *@
+<ul class="navbar-nav">
+    @* Check if the current user is logged in *@
+    @if (SignInManager.IsSignedIn(User))
+    {
+        @* Display the logged-in user's username *@
+        <li class="nav-item">
+            <span class="nav-link">
+                Hello, @UserManager.GetUserName(User)!
+            </span>
+        </li>
+
+        @* Logout form for signed-in users *@
+        <li class="nav-item">
+            @* Send a POST request to Identity's Logout page *@
+            <form asp-area="Identity"
+            asp-page="/Account/Logout"
+            method="post">
+            <button type="submit" class="nav-link btn btn-link">Logout</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        @* Display Register and Login links when the user is NOT logged in *@
+
+        @* Link to Identity's registration page *@
+        <li class="nav-item">
+            <a class="nav-link"
+            asp-area="Identity"
+            asp-page="/Account/Register">
+                Register
+            </a>
+        </li>
+
+        @* Link to Identity's login page *@
+        <li class="nav-item">
+            <a class="nav-link"
+            asp-area="Identity"
+            asp-page="/Account/Login">
+                Login
+            </a>
+        </li>
+    }
+</ul>
