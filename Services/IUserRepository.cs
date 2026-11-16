@@ -15,8 +15,8 @@ public interface IUserRepository
     Task<IEnumerable<User>> ReadAllAsync();
 
     // Update User
-    Task<User?> UpdateAsync(int OldId, User user);
+    Task<User?> UpdateAsync(string OldId, User user);
 
     // Delete User
-    Task<bool> DeleteAsync(int Id);
+    Task<bool> DeleteAsync(string Id);
 }
