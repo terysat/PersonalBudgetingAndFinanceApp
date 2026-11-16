@@ -54,7 +54,7 @@ public class DbUserRespository: IUserRepository
     }
 
     // Update User
-    public async Task<User?> UpdateAsync(int oldId, User user)
+    public async Task<User?> UpdateAsync(string oldId, User user)
     {
         // Find the existing user by its ID
         var existing = await _context.Users.FindAsync(oldId);
@@ -74,7 +74,7 @@ public class DbUserRespository: IUserRepository
     }
 
     // Delete User
-    public async Task<bool> DeleteAsync (int Id)
+    public async Task<bool> DeleteAsync (string Id)
     {
         // Find the existing user by its ID
         var existing = await _context.Users.FindAsync(Id);
