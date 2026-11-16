@@ -1,14 +1,27 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PersonalBudgetingAndFinanceApp.Services;
+using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>
     (options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
 
+builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfirmedAccount = false)
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IUserRepository, DbUserRespository>();
+builder.Services.AddScoped<IExpenseRepository, DbExpenseRespository>();
+builder.Services.AddScoped<IBudgetRepository, DbBudgetRespository>();
+builder.Services.AddScoped<IBudgetCategoryRepository, DbBudgetCategoryRepository>();
+builder.Services.AddScoped<ICategoryRepository, DbCategoryRespository>();
+// builder.Services.AddScoped<IIncomeRepository, DbIncomeRespository>();
+// builder.Services.AddScoped<ISavingsContributionRepository, DbSavingsContributionRepository>();
+// builder.Services.AddScoped<ISavingsGoalRepository, DbSavingsGoalRespository>();
 
 var app = builder.Build();
 
@@ -22,6 +35,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
