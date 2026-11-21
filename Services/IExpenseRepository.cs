@@ -9,7 +9,7 @@ public interface IExpenseRepository
     Task<Expense> CreateAsync(Expense expense);
 
     // Read One Expense
-    Task<Expense?> ReadAsync(int Id);
+    Task<Expense?> ReadAsync(int id);
 
     // Read All Expenses
     Task<IEnumerable<Expense>> ReadAllAsync();
@@ -18,5 +18,5 @@ public interface IExpenseRepository
     Task<Expense?> UpdateAsync(int OldId, Expense expense);
 
     // Delete Expense
-    Task<bool> DeleteAsync(int Id);
+    Task<bool> DeleteAsync(int id);
 }
