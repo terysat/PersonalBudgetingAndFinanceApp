@@ -6,7 +6,7 @@
 @{
     // Retrieve the categories passed from ExpenseController
     // ViewData["categories"] was populated in the Create GET method
-    // Conver the data into a collection of Category objects
+    // Convert the data into a collection of Category objects
     var categories = ViewData["categories"] as IEnumerable<Category>;
 }
 
@@ -29,44 +29,44 @@
 
         @* Make sure the categories collection is not null*@
         @if (categories is not null)
-                {
-                    @* Loop through every Category retrieved from the database*@
-                    @foreach (var category in categories)
-                    {
-                        @* Display the category name, but submit its CategoryId*@
-                        <option value="@category.CategoryId">
-                            @category.CategoryName
-                        </option>
-                    }
-                }
-            </select>
+        {
+            @* Loop through every Category retrieved from the database*@
+            @foreach (var category in categories)
+            {
+                @* Display the category name, but submit its CategoryId*@
+                <option value="@category.CategoryId">
+                    @category.CategoryName
+                </option>
+            }
+        }
+    </select>
 
-            @* Display errors if he selected category is invalid*@
-            <span asp-validation-for="CategoryId"></span>
+    @* Display errors if he selected category is invalid*@
+    <span asp-validation-for="CategoryId"></span>
 
-            @* Input for expense amount*@
-            <div>
-                <label asp-for="ExpenseAmount">Amount</label>
-                <input asp-for="ExpenseAmount"type="number"step="0.01"min="0.01" />
-                @* Display validation erros for ExpenseAmount*@
-                <span asp-validation-for="ExpenseAmount"></span>
-            </div>
+    @* Input for expense amount*@
+    <div>
+        <label asp-for="ExpenseAmount">Amount</label>
+        <input asp-for="ExpenseAmount" type="number" step="0.01" min="0.01" />
+        @* Display validation erros for ExpenseAmount*@
+        <span asp-validation-for="ExpenseAmount"></span>
+    </div>
 
-            @* Input for the date the expense occurred*@
-            <div>
-                <label asp-for="ExpenseDate">Date</label>
-                <input asp-for="ExpenseDate" type="date" />
-                <span asp-validation-for="ExpenseDate"></span>
-            </div>
+    @* Input for the date the expense occurred*@
+    <div>
+        <label asp-for="ExpenseDate">Date</label>
+        <input asp-for="ExpenseDate" type="date" />
+        <span asp-validation-for="ExpenseDate"></span>
+    </div>
 
-            @* Optional Description*@
-            <div>
-                <label asp-for="ExpenseDescription">Description</label>
-                <textarea asp-for="ExpenseDescription"></textarea>
-                @* Display validation errors for ExpenseDescription*@
-                <span asp-validation-for="ExpenseDescription"></span>
-            </div>
+    @* Optional Description*@
+    <div>
+        <label asp-for="ExpenseDescription">Description</label>
+        <textarea asp-for="ExpenseDescription"></textarea>
+        @* Display validation errors for ExpenseDescription*@
+        <span asp-validation-for="ExpenseDescription"></span>
+    </div>
 
-            @* Submit the form to ExpenseController's Create POST method*@
-            <button type="submit">Save Expense</button>
+    @* Submit the form to ExpenseController's Create POST method*@
+    <button type="submit">Save Expense</button>
 </form>
