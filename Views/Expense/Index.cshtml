@@ -1,5 +1,58 @@
+@using PersonalBudgetingAndFinanceApp.Models.Entities
+@* Define the model this View will use *@
+@* IEnumerable<Expense> allows us to diplay multiple expenses*@
 @model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.Expense>
 
-@{
-    ViewData[index: "Title"] = "Index";
+
+<h2> My Expenses</h2>
+
+@* Link to the Create GET method in ExpenseController *@
+<a asp-action="Create">Add New Expense</a>
+
+@* Check if the user has any expenses *@
+@if (!Model.Any())
+{
+    @* Display a message if the user has no expenses *@
+    <p> You have not added any expenses yet. </p>
+}
+else
+{
+    @* Create a table to display the user's expenses *@
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @* Loop through each expense in the collection *@
+            @foreach (var expense in Model)
+            {
+                <tr>
+                    @* Display the expense date *@
+                    <td>@expense.ExpenseDate</td>
+
+                    @* Display the expense Amount as Currency *@
+                    <td>@expense.ExpenseAmount.ToString("C")</td>
+
+                    @* Display the expense description *@
+                    <td>@expense.ExpenseDescription</td>
+
+                    @* Links to Details, Edit, and Delete for this expense *@
+                    <td>
+                        <a asp-action="Details" asp-route-id="@expense.ExpenseId">Details</a>
+
+                        <a asp-action="Edit" asp-route-id="@expense.ExpenseId">Edit</a>
+
+                        <a asp-action="Delete" asp-route-id="@expense.ExpenseId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
 }
