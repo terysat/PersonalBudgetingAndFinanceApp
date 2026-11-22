@@ -5,22 +5,19 @@ using PersonalBudgetingAndFinanceApp.Services;
 
 namespace PersonalBudgetingAndFinanceApp.Controllers;
 
-// Controller for managing expenses
+// Controller for managing categories
 // [Authorize] attribute ensures that only authenticated users can access the actions in this controller
 [Authorize]
 public class CategoryController : Controller
 {
-    // Dependency injection of ICategoryRepository and IExpenseRepository 
+    // Dependency injection of ICategoryRepository 
     private readonly ICategoryRepository _categoryRepo;
-    private readonly IExpenseRepository _expenseRepo;
 
     // Constructor for CategoryController
     public CategoryController(
-        ICategoryRepository categoryRepo,
-        IExpenseRepository expenseRepo)
+        ICategoryRepository categoryRepo)
     {
         _categoryRepo = categoryRepo;
-        _expenseRepo = expenseRepo;
     }
 
     /* ----------------------------------------
@@ -49,7 +46,7 @@ public class CategoryController : Controller
         return View(userCategories);
     }
 
-    // Details - display one expense
+    // Details - display one category
     public async Task<IActionResult> Details(int id)
     {
         // Get the logged-in user's ID
@@ -78,5 +75,58 @@ public class CategoryController : Controller
                         CREATE
     ------------------------------------------- */
 
+    // GET: /Category/Create - display the form to create a new category
+    // [HttpGet] attribute indicates that this action responds to GET requests
+    [HttpGet]
+    public IActionResult Create()
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        
+        // If the user is not authenticated, challenge them to log in
+        if (userId is null)
+        {
+            return Challenge();
+        }
 
+        // Return the view for creating a new category
+        return View();
+    }
+
+    // POST: /Category/Create - handle the form submission to create a new category
+    // [HttpPost] attribute indicates that this action responds to POST requests
+    // [ValidateAntiForgeryToken] attribute helps prevent Cross-Site Request Forgery (CSRF) attacks
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create (Category category)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        // Assign the logged-in user's ID
+        category.UserId = userId;
+
+        // UserId was assigned after model binding, so clear any previous validation error for it
+        // This is necessary because the model state may have been validated before the UserId was set, leading to a validation error for a required field.
+        ModelState.Remove("UserId");
+
+        // Check if submitted information is valid
+        if (!ModelState.IsValid)
+        {
+            // Return the view with the category model to display validation errors
+            return View(category);
+        }
+
+        // Save the category using _categoryRepo.CreateAsync()
+        await _categoryRepo.CreateAsync(category);
+
+        // Redirect to Index
+        return RedirectToAction("Index", "Category");
+    }
 }
