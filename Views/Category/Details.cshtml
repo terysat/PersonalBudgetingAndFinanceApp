@@ -1,0 +1,26 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.Category
+
+<h2>Category Details</h2>
+
+@* Display the category information *@
+<div>
+    @* Display the category name *@
+    <p>
+        <strong>Date:</strong> @Model.CategoryName
+    </p>
+
+    @* Display the category description *@
+    <p>
+        <strong>Description: </strong> @Model.CategoryDescription
+    </p>
+</div>
+
+@* Link to the Edit GET method for this category *@
+<a asp-action="Edit" asp-route-id="@Model.CategoryId">Edit</a>
+
+@* Link to the Delete GET method for this category *@
+<a asp-action="Delete" asp-route-id="@Model.CategoryId">Delete Category</a>
+
+@* Return to the category List *@
+<a asp-action="Index">Back to Categories</a>
