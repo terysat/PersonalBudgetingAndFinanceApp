@@ -9,7 +9,7 @@
     @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks*@
     @Html.AntiForgeryToken()
 
-    @* Display validation errors for CategoryDescription *@
+    @* Input for the category name *@
     <div>
         <label asp-for="CategoryName">Name</label>
         <input asp-for="CategoryName"/>
@@ -21,7 +21,7 @@
     <div>
         <label asp-for="CategoryDescription">Description</label>
         <textarea asp-for="CategoryDescription"></textarea>
-        @* Display validation errors for ExpenseDescription*@
+        @* Display validation errors for CategoryDescription*@
         <span asp-validation-for="CategoryDescription"></span>
     </div>
 

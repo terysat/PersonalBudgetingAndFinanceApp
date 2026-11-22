@@ -1,6 +1,4 @@
-@* Define the model this View will use *@
-@using PersonalBudgetingAndFinanceApp.Models.Entities
-@* IEnumerable<Expense> allows us to diplay multiple expenses*@
+@* IEnumerable<Category> allows us to display multiple categories*@
 @model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.Category>
 
 <h2> My Expense Categories</h2>
@@ -13,6 +11,9 @@
 {
     @* Display a message if the user has no categories *@
     <p> You have not added any categories yet. </p>
+
+    @* Return to the category list *@
+    <a asp-action="Index">Back to Categories</a>
 }
 else
 {
@@ -22,6 +23,7 @@ else
             <tr>
                 <th>Name</th>
                 <th>Description</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
