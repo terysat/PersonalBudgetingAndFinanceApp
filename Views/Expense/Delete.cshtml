@@ -1,0 +1,43 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.Expense
+
+
+<h2>Delete Expense</h2>
+
+@* Ask the user to confirm before deleting the expense *@
+<h3>Are you sure you want to delete this expense?</h3>
+
+@* Display the expense information so the user knows what they are deleting *@
+<div>
+    @* Display the expense amount as currency *@
+    <p>
+        <strong>Amount:</strong> @Model.ExpenseAmount.ToString("C")
+    </p>
+
+    @* Display the expense date *@
+    <p>
+        <strong>Date:</strong> @Model.ExpenseDate
+    </p>
+
+    @* Display the expense description *@
+    <p>
+        <strong>Description: </strong> @Model.ExpenseDescription
+    </p>
+</div>
+
+@* Create a form that sends data to the Delete POST method *@
+<form asp-action="Delete" asp-route-id="@Model.ExpenseId" method="post">
+
+    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
+    @Html.AntiForgeryToken()
+
+    @* Hidden field to identify which expense is being deleted *@
+    <input type="hidden" asp-for="ExpenseId" />
+
+    @* Submit the form to ExpenseController's Delete POST method *@
+    <button type="submit">Delete Expense</button>
+
+    @* Return to the expense list without deleting *@
+    <a asp-action="Index">Cancel</a>
+
+</form>
