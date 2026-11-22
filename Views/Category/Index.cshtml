@@ -1,0 +1,51 @@
+@* Define the model this View will use *@
+@using PersonalBudgetingAndFinanceApp.Models.Entities
+@* IEnumerable<Expense> allows us to diplay multiple expenses*@
+@model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.Category>
+
+<h2> My Expense Categories</h2>
+
+@* Link to Create GET method in CategoryController *@
+<a asp-action="Create">Add New Expense Category</a>
+
+@* Check if the user has any categories *@
+@if (!Model.Any())
+{
+    @* Display a message if the user has no categories *@
+    <p> You have not added any categories yet. </p>
+}
+else
+{
+    @* Create a table to display the user's categories *@
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @* Loop through each category in the collection *@
+            @foreach (var category in Model)
+            {
+                <tr>
+                    @* Display the category name*@
+                    <td>@category.CategoryName</td>
+
+                    @* Display the category description*@
+                    <td>@category.CategoryDescription</td>
+
+                    @* Links to Details, Edit, and Delete for this category *@
+                    <td>
+                        <a asp-action="Details" asp-route-id="@category.CategoryId">Details</a>
+
+                        <a asp-action="Edit" asp-route-id="@category.CategoryId">Edit</a>
+
+                        <a asp-action="Delete" asp-route-id="@category.CategoryId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
