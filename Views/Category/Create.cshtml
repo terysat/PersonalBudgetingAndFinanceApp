@@ -1,0 +1,30 @@
+@* Define the model this View will use*@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.Category
+
+<h2>Create Category</h2>
+
+@* Create a form that sends data to the Create POST method *@
+<form asp-action="Create" method="post">
+
+    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks*@
+    @Html.AntiForgeryToken()
+
+    @* Display validation errors for CategoryDescription *@
+    <div>
+        <label asp-for="CategoryName">Name</label>
+        <input asp-for="CategoryName"/>
+        @* Display validation errors for CategoryName*@
+        <span asp-validation-for="CategoryName"></span>
+    </div>
+
+    @* Optional Description*@
+    <div>
+        <label asp-for="CategoryDescription">Description</label>
+        <textarea asp-for="CategoryDescription"></textarea>
+        @* Display validation errors for ExpenseDescription*@
+        <span asp-validation-for="CategoryDescription"></span>
+    </div>
+
+    @* Submit the form to CategoryController's Create POST method*@
+    <button type="submit">Save Category</button>
+</form>
