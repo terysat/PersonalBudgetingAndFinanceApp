@@ -1,0 +1,31 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.Expense
+
+<h2>Expense Details</h2>
+
+@* Display the expense information *@
+<div>
+    @* Display the expense amount as currency *@
+    <p>
+        <strong>Amount:</strong> @Model.ExpenseAmount.ToString("C")
+    </p>
+
+    @* Display the expense date *@
+    <p>
+        <strong>Date:</strong> @Model.ExpenseDate
+    </p>
+
+    @* Display the expense description *@
+    <p>
+        <strong>Description: </strong> @Model.ExpenseDescription
+    </p>
+</div>
+
+@* Link to the Edit GET method for this expense *@
+<a asp-action="Edit" asp-route-id="@Model.ExpenseId">Edit</a>
+
+@* Link to the Delete GET method for this expense *@
+<a asp-action="Delete" asp-route-id="@Model.ExpenseId">Delete Expense</a>
+
+@* Return to the expense List *@
+<a asp-action="Index">Back to Expenses</a>
