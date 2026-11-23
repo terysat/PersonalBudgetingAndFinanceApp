@@ -1,0 +1,36 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.Category
+
+<h2>Edit Category</h2>
+
+@* Create a form that sends data to the Edit POST method *@
+<form asp-action="Edit" asp-route-id="@Model.CategoryId" method="post">
+
+    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
+    @Html.AntiForgeryToken()
+
+    @* Hidden field to identify which category is being edited *@
+    <input type="hidden" asp-for="CategoryId" />
+
+    @* Input for category name *@
+    <div>
+        <label asp-for="CategoryName">Name</label>
+        <input asp-for="CategoryName"/>
+        @* Display validation errors for CategoryName*@
+        <span asp-validation-for="CategoryName"></span>
+    </div>
+
+    @* Optional Description *@
+    <div>
+        <label asp-for="CategoryDescription">Description</label>
+        <textarea asp-for="CategoryDescription"></textarea>
+        @* Display validation errors for CategoryDescription*@
+        <span asp-validation-for="CategoryDescription"></span>
+    </div>
+
+    @* Submit the form to CategoryControllers Edit POST method *@
+    <button type="submit">Save Changes</button>
+
+    @* Return to the category list without saving*@
+    <a asp-action="Index">Cancel</a>
+</form>
