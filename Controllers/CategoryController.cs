@@ -129,4 +129,93 @@ public class CategoryController : Controller
         // Redirect to Index
         return RedirectToAction("Index", "Category");
     }
+
+    /* ----------------------------------------
+                        EDIT
+    ------------------------------------------- */
+
+    // GET: /Category/Edit - display the form to edit an existing category
+    // [HttpGet] attribute indicates that this action responds to GET requests
+    [HttpGet]
+    public async Task<IActionResult> Edit (int id)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        // Get the category by ID
+        var category = await _categoryRepo.ReadAsync(id);
+
+        // Make sure the category exists AND belongs to this user
+        if (category is null || category.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Return the view for editing the category
+        return View(category);
+    }
+
+    // POST: /Category/Edit - handle the form submission to edit an existing category
+    // [HttpPost] attribute indicates that this action responds to POST requests
+    // [ValidateAntiForgeryToken] attribute helps prevent Cross-Site Request Forgery (CSRF) attacks
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, Category category)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        // Make sure the ID matches the category being edited
+        if (id != category.CategoryId)
+        {
+            return NotFound();
+        }
+
+        // Get the category by ID
+        var existingCategory = await _categoryRepo.ReadAsync(id);
+
+        // Make sure the category exists AND belongs to this user
+        if (existingCategory is null || existingCategory.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Assign the logged-in user's ID
+        category.UserId = userId;
+
+        // UserID was assigned after model binding, so clear any previous validation error for it
+        // This is necessary because the model state may have been validated before the UserId was set, leading to a validation error for a required field.
+        ModelState.Remove("UserId");
+
+        // Check if submitted information is valid
+        if (!ModelState.IsValid)
+        {
+            // Return the view with the category model to display validation errors
+            return View(category);
+        }
+
+        // Update the category using the repository
+        var updated = await _categoryRepo.UpdateAsync(id, category);
+
+        // Make sure the category was updated successfully
+        if (updated is null)
+        {
+            return NotFound();
+        }
+
+        // Redirect to Index
+        return RedirectToAction("Index", "Category");    
+    }
 }
