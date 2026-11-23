@@ -1,0 +1,41 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.Category
+
+<h2>Delete Category</h2>
+
+@* Ask the user to confirm before deleting the category *@
+<h3>Are you sure you want to delete this category?</h3>
+
+
+@* Display the category information so the user knows what they are deleting *@
+<div>
+    @* Display the category name *@
+    <p>
+        <strong>Name:</strong> @Model.CategoryName
+    </p>
+
+    @* Display the category description *@
+    <p>
+        <strong>Description:</strong> @Model.CategoryDescription
+    </p>
+</div>
+
+@* Create a form that sends data to the Delete POST method *@
+<form asp-action="Delete" asp-route-id="@Model.CategoryId" method="post">
+
+    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
+    @Html.AntiForgeryToken()
+
+    @* Hidden field to identify which category is being deleted *@
+    <input type="hidden" asp-for="CategoryId" />
+
+    @* Display validation errors if deletion is blocked *@
+    <div asp-validation-summary="All"></div>
+
+    @* Submit the form to CategoryController's Delete POST method *@
+    <button type="submit">Delete Category</button>
+
+    @* Return to the category list without deleting *@
+    <a asp-action="Index">Cancel</a>
+
+</form>
