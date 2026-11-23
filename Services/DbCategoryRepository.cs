@@ -65,8 +65,21 @@ public class DbCategoryRespository: ICategoryRepository
     {
         // Find the existing category by its ID
         var existing = await _context.Categories.FindAsync(id);
+
         // If the category does not exist, return false
         if (existing is null)
+        {
+            return false;
+        }
+
+        // Check if the category has any expenses
+        var hasExpenses = await _context.Expenses.AnyAsync(e => e.CategoryId == id);
+
+        // Check if the category has any budgets
+        var hasBudgets = await _context.BudgetCategories.AnyAsync(bc => bc.CategoryId == id);
+
+        // Prevenmt deletion if the category is being used
+        if (hasExpenses || hasBudgets)
         {
             return false;
         }
