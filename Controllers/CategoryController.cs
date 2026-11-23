@@ -218,4 +218,81 @@ public class CategoryController : Controller
         // Redirect to Index
         return RedirectToAction("Index", "Category");    
     }
+
+    /* ----------------------------------------
+                        DELETE
+    ------------------------------------------- */
+
+    // GET: /Category/Delete - display the category to be deleted 
+    // [HttpGet] attribute indicates that this action responds to GET requests
+    [HttpGet]
+    public async Task<IActionResult> Delete(int id)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        // Get the category by ID
+        var category = await _categoryRepo.ReadAsync(id);
+
+        // Make sure the category exists AND belongs to this user
+        if (category is null || category.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Return the view for deleting the category
+        return View(category);
+    }
+
+    // POST: /Category/Delete - handle the form submission to delete a category
+    // [HttpPost] attribute indicates that this action responds to POST requests
+    // [ValidateAntiForgeryToken] attribute helps prevent Cross-Site Request Forgery (CSRF) attacks
+    // [ActionName("Delete")] attribute specifies that this action should be treated as the "Delete" action, even though the method name is "DeleteConfirmed"
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [ActionName("Delete")]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+        
+        // Get the category by ID
+        var category = await _categoryRepo.ReadAsync(id);
+
+        // Make sure the category exists AND belongs to this user
+        if (category is null || category.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Delete the category using the repository
+        var deleted = await _categoryRepo.DeleteAsync(id);
+
+        // If deletion was blocked, display the error message
+        if (!deleted)
+        {
+            ModelState.AddModelError(
+                "",
+                "This category cannot be deleted because it is being used by expenses or budgets"
+            );
+
+            // Return to the Delete confirmation page
+            return View("Delete", category);
+        }
+
+        // Redirect to Index
+        return RedirectToAction("Index", "Category"); 
+    }
 }
