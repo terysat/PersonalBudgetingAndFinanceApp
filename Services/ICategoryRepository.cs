@@ -10,7 +10,7 @@ public interface ICategoryRepository
     Task<Category> CreateAsync(Category category);
 
     // Read One Category
-    Task<Category?> ReadAsync(int Id);
+    Task<Category?> ReadAsync(int id);
 
     // Read All Categories
     Task<IEnumerable<Category>> ReadAllAsync();
@@ -19,5 +19,5 @@ public interface ICategoryRepository
     Task<Category?> UpdateAsync(int OldId, Category category);
 
     // Delete Category
-    Task<bool> DeleteAsync(int Id);
+    Task<bool> DeleteAsync(int id);
 }

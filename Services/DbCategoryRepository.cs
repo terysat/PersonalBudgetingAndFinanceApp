@@ -28,10 +28,10 @@ public class DbCategoryRespository: ICategoryRepository
     }
 
     // Read one Category
-    public async Task<Category?> ReadAsync (int Id)
+    public async Task<Category?> ReadAsync (int id)
     {
         // Use Include to load related User and Category entities
-        return await _context.Categories.Include(c => c.User).Include(c => c.BudgetCategories).ThenInclude(c => c.Budget).FirstOrDefaultAsync(c => c.CategoryId == Id);
+        return await _context.Categories.Include(c => c.User).Include(c => c.BudgetCategories).ThenInclude(c => c.Budget).FirstOrDefaultAsync(c => c.CategoryId == id);
     }
 
     // Read all Categories
@@ -61,10 +61,10 @@ public class DbCategoryRespository: ICategoryRepository
     }
 
     // Delete Category
-    public async Task<bool> DeleteAsync (int Id)
+    public async Task<bool> DeleteAsync (int id)
     {
         // Find the existing category by its ID
-        var existing = await _context.Categories.FindAsync(Id);
+        var existing = await _context.Categories.FindAsync(id);
         // If the category does not exist, return false
         if (existing is null)
         {
