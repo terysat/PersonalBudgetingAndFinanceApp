@@ -14,8 +14,7 @@ public class CategoryController : Controller
     private readonly ICategoryRepository _categoryRepo;
 
     // Constructor for CategoryController
-    public CategoryController(
-        ICategoryRepository categoryRepo)
+    public CategoryController(ICategoryRepository categoryRepo)
     {
         _categoryRepo = categoryRepo;
     }
