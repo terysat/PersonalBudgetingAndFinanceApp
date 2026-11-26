@@ -11,10 +11,8 @@ public class BudgetCategory
 
     // Budget category spending limit
     public decimal BudgetAmount {get; set;}
-
-    /* ----------------------------------
-                Relationships
-    ------------------------------------- */
+ 
+ 
 
     // Budget <--> Category // needs BudgetCategory as join entity
 
