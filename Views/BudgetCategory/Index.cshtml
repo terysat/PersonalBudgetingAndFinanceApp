@@ -1,0 +1,61 @@
+@* IEnumerable<BudgetCategory> allows us to display multiple budget categories*@
+@model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.BudgetCategory>
+
+<h2>My Budget Categories</h2>
+
+@* Link to the Create GET method in BudgetCategoryController *@
+<a asp-action="Create">Add New Budget Category</a>
+
+@* Check if the user has any budget categories *@
+@if (!Model.Any())
+{
+    @* Display a message if the user has no budget categories *@
+    <p> You have not added any budget categories yet. </p>
+}
+else
+{
+    @* Create a table to display the user's budget categories *@
+    <table>
+        <thead>
+            <tr>
+                <th>Budget</th>
+                <th>Category</th>
+                <th>Budget Amount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @* Loop through each budget category in the collection *@
+            @foreach (var budgetCategory in Model)
+            {
+                <tr>
+                    @* Display the related budget name*@
+                    <td>@budgetCategory.Budget?.BudgetName</td>
+
+                    @* Display the related category name*@
+                    <td>@budgetCategory.Category?.CategoryName</td>
+
+                    @* Display the budget amount as currency*@
+                    <td>@budgetCategory.BudgetAmount.ToString("C")</td>
+
+                    @* Links to Details, Edit, and Delete for this budget category *@
+                    <td>
+                        <a asp-action="Details" 
+                            asp-route-budgetId="@budgetCategory.BudgetId"
+                            asp-route-categoryId="@budgetCategory.CategoryId">Details</a>
+
+                        <a asp-action="Edit" 
+                            asp-route-budgetId="@budgetCategory.BudgetId"
+                            asp-route-categoryId="@budgetCategory.CategoryId">Edit</a>
+
+                        <a asp-action="Delete"
+                            asp-route-budgetId="@budgetCategory.BudgetId"
+                            asp-route-categoryId="@budgetCategory.CategoryId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+}
