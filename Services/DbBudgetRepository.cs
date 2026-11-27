@@ -4,13 +4,13 @@ using PersonalBudgetingAndFinanceApp.Models.Entities;
 namespace PersonalBudgetingAndFinanceApp.Services;
 
 // Repository for Budget entity
-public class DbBudgetRespository: IBudgetRepository
+public class DbBudgetRepository : IBudgetRepository
 {
     // Dependency injection of ApplicationDbContext
     private readonly ApplicationDbContext _context; 
 
     // Constructor for DbBudgetRepository
-    public DbBudgetRespository(ApplicationDbContext context)
+    public DbBudgetRepository(ApplicationDbContext context)
     {
         // Assign the injected ApplicationDbContext to the private field
         _context = context;

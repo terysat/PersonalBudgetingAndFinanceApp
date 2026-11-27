@@ -15,7 +15,7 @@ public interface IBudgetRepository
     Task<IEnumerable<Budget>> ReadAllAsync();
 
     // Update Budget
-    Task<Budget?> UpdateAsync(int OldId, Budget budget);
+    Task<Budget?> UpdateAsync(int oldId, Budget budget);
 
     // Delete Budget
     Task<bool> DeleteAsync(int id);

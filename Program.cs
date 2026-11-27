@@ -17,7 +17,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 builder.Services.AddScoped<IUserRepository, DbUserRespository>();
 builder.Services.AddScoped<IExpenseRepository, DbExpenseRespository>();
-builder.Services.AddScoped<IBudgetRepository, DbBudgetRespository>();
+builder.Services.AddScoped<IBudgetRepository, DbBudgetRepository>();
 builder.Services.AddScoped<IBudgetCategoryRepository, DbBudgetCategoryRepository>();
 builder.Services.AddScoped<ICategoryRepository, DbCategoryRespository>();
 // builder.Services.AddScoped<IIncomeRepository, DbIncomeRespository>();
