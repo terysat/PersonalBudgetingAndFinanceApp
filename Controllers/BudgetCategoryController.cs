@@ -272,5 +272,84 @@ public class BudgetCategoryController : Controller
         return RedirectToAction("Index", "BudgetCategory");   
     }
 
+    /* ----------------------------------------
+                        DELETE
+    ------------------------------------------- */
+
+    // GET: /BudgetCategory/Delete - display the budget category to be deleted 
+    // [HttpGet] attribute indicates that this action responds to GET requests
+    [HttpGet]
+    public async Task<IActionResult> Delete (int budgetId, int categoryId)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        // Get the budget category using both primary key values
+        var budgetCategory = await _budgetCategoryRepo.ReadAsync(budgetId, categoryId);
+
+        // Make sure the budget category exists AND both related entities belong to the logged-in user
+        if (budgetCategory is null || budgetCategory.Category?.UserId != userId || budgetCategory.Budget?.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Return the view for deleting the budget category
+        return View(budgetCategory);
+    }
+
+    // POST: /BudgetCategory/Delete - handle the form submission to delete a budget category
+    // [HttpPost] attribute indicates that this action responds to POST requests
+    // [ValidateAntiForgeryToken] attribute helps prevent Cross-Site Request Forgery (CSRF) attacks
+    // [ActionName("Delete")] attribute specifies that this action should be treated as the "Delete" action, even though the method name is "DeleteConfirmed"
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [ActionName("Delete")]
+    public async Task<IActionResult> DeleteConfirmed (int budgetId, int categoryId)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        // Get the budget category using both primary key values
+        var budgetCategory = await _budgetCategoryRepo.ReadAsync(budgetId, categoryId);
+
+        // Make sure the budget category exists AND both related entities belong to the logged-in user
+        if (budgetCategory is null || budgetCategory.Category?.UserId != userId || budgetCategory.Budget?.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Delete the budget category using the repository
+        var deleted = await _budgetCategoryRepo.DeleteAsync(budgetId, categoryId);
+
+        // If deletion was blocked, display the error message
+        if (!deleted)
+        {
+            ModelState.AddModelError(
+                "",
+                "The budget category could not be deleted."
+            );
+
+            // Return to the Delete confirmation page
+            return View("Delete", budgetCategory);
+        }
+
+        // Redirect to Index
+        return RedirectToAction("Index", "BudgetCategory"); 
+
+
+    }
+
 
 }
