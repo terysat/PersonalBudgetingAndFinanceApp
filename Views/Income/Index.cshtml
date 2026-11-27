@@ -1,0 +1,126 @@
+
+@using PersonalBudgetingAndFinanceApp.Models.Entities
+
+@model IEnumerable<Income>
+
+@{
+    ViewData["Title"] = "Income";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Income</h1>
+            <p class="text-muted">View and manage your income records.</p>
+        </div>
+
+        <a asp-controller="Income"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Add Income
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            <h5>No income records found.</h5>
+            <p>You have not added any income records yet.</p>
+
+            <a asp-action="Create" class="btn btn-primary">
+                Add Your First Income
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">Your Income Records</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Income Source</th>
+                                <th>Amount</th>
+                                <th>Date Received</th>
+                                <th>Description</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var income in Model)
+                            {
+                                <tr>
+                                    <td>@income.IncomeSource</td>
+
+                                    <td class="fw-bold text-success">
+                                        @income.IncomeAmount.ToString("C")
+                                    </td>
+
+                                    <td>
+                                        @income.IncomeDate.ToString("MM/dd/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(income.IncomeDescription)
+                                            ? "No description"
+                                            : income.IncomeDescription)
+                                    </td>
+
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+
+                                            <a asp-action="Details"
+                                               asp-route-id="@income.IncomeId"
+                                               class="btn btn-sm btn-info">
+                                                Details
+                                            </a>
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@income.IncomeId"
+                                               class="btn btn-sm btn-warning">
+                                                Edit
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@income.IncomeId"
+                                               class="btn btn-sm btn-danger">
+                                                Delete
+                                            </a>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-3">
+                    <h5>
+                        Total Income:
+                        <span class="text-success">
+                            @Model.Sum(i => i.IncomeAmount).ToString("C")
+                        </span>
+                    </h5>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Back to Home
+        </a>
+    </div>
+
+</div>
