@@ -1,0 +1,98 @@
+
+@using PersonalBudgetingAndFinanceApp.Models.Entities
+
+@model Income
+
+@{
+    ViewData["Title"] = "Delete Income";
+}
+
+<div class="container mt-4">
+
+    <h1>Delete Income</h1>
+
+    <div class="alert alert-warning">
+        <strong>Warning!</strong>
+
+        Are you sure you want to permanently delete this income record?
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">Income Information</h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">
+                    Income ID
+                </dt>
+
+                <dd class="col-sm-8">
+                    @Model.IncomeId
+                </dd>
+
+                <dt class="col-sm-4">
+                    Income Source
+                </dt>
+
+                <dd class="col-sm-8">
+                    @Model.IncomeSource
+                </dd>
+
+                <dt class="col-sm-4">
+                    Income Amount
+                </dt>
+
+                <dd class="col-sm-8 text-danger fw-bold">
+                    @Model.IncomeAmount.ToString("C")
+                </dd>
+
+                <dt class="col-sm-4">
+                    Date Received
+                </dt>
+
+                <dd class="col-sm-8">
+                    @Model.IncomeDate.ToString("MM/dd/yyyy")
+                </dd>
+
+                <dt class="col-sm-4">
+                    Description
+                </dt>
+
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.IncomeDescription)
+                        ? "No description provided."
+                        : Model.IncomeDescription)
+                </dd>
+
+            </dl>
+
+            <hr />
+
+            <form asp-controller="Income"
+                  asp-action="Delete"
+                  asp-route-id="@Model.IncomeId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="btn btn-danger">
+                    Confirm Delete
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
