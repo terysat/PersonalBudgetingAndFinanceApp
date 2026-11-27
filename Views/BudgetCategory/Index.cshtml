@@ -1,0 +1,69 @@
+// Display all budget categories in a table with options to view details, edit, or delete each category. 
+
+@model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.BudgetCategory>
+
+@{
+    ViewData["Title"] = "Budget Categories";
+}
+
+<h1>Budget Categories</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Add Budget Category
+    </a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You haven't added any budget categories yet.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Budget</th>
+                <th>Category</th>
+                <th>Spending Limit</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Budget?.BudgetName</td>
+                    <td>@item.Category?.CategoryName</td>
+                    <td>@item.BudgetAmount.ToString("C")</td>
+
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-budgetId="@item.BudgetId"
+                           asp-route-categoryId="@item.CategoryId"
+                           class="btn btn-info btn-sm">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-budgetId="@item.BudgetId"
+                           asp-route-categoryId="@item.CategoryId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-budgetId="@item.BudgetId"
+                           asp-route-categoryId="@item.CategoryId"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
