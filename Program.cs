@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PersonalBudgetingAndFinanceApp.Services;
 using PersonalBudgetingAndFinanceApp.Models.Entities;
 
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>
     (options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"))
@@ -23,7 +24,7 @@ builder.Services.AddScoped<ICategoryRepository, DbCategoryRespository>();
 // builder.Services.AddScoped<IIncomeRepository, DbIncomeRespository>();
 // builder.Services.AddScoped<ISavingsContributionRepository, DbSavingsContributionRepository>();
 // builder.Services.AddScoped<ISavingsGoalRepository, DbSavingsGoalRespository>();
-
+builder.Services.AddScoped<IIncomeRepository, IncomeRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
