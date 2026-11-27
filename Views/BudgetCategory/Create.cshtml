@@ -1,0 +1,88 @@
+@* Define the model this View will use*@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.BudgetCategory
+@* Import the namespace so we can use the Budget and Category classes*@
+@using PersonalBudgetingAndFinanceApp.Models.Entities
+
+@{
+    // Retrieve the budgets and categories passed from BudgetCategoryController
+    // ViewData["budgets"] and ViewData["categories"] was populated in the Create GET method
+    var budgets = ViewData["budgets"] as IEnumerable<Budget>;
+    var categories = ViewData["categories"] as IEnumerable<Category>;
+}
+
+<h2>Create Budget Category</h2>
+
+@* Create a form that sends data to the Create POST method *@
+<form asp-action="Create" method="post">
+
+    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks*@
+    @Html.AntiForgeryToken()
+
+    @* Display all validation errors, including duplicate budget categories *@
+    <div asp-validation-summary="All"></div>
+
+    @* Label for the budget dropdown *@
+    <label asp-for="BudgetId">Budget</label>
+
+    @* Dropdown connected to the BudgetId *@
+    <select asp-for="BudgetId">
+
+        @* Default option prompting the user to choose a budget*@
+        <option value="">-- Select a Budget --</option>
+
+        @* Make sure the budgets collection is not null*@
+        @if (budgets is not null)
+        {
+            @* Loop through every Budget retrieved from the database*@
+            @foreach (var budget in budgets)
+            {
+                @* Display the budget name, but submit its BudgetId*@
+                <option value="@budget.BudgetId">
+                    @budget.BudgetName
+                </option>
+            }
+        }
+    </select>
+    @* Display errors if the selected budget is invalid*@
+    <span asp-validation-for="BudgetId"></span>
+
+    @* Label for the category dropdown*@
+    <label asp-for="CategoryId">Category</label>
+
+    @* Dropdown conencted to the CategoryId *@
+    <select asp-for="CategoryId">
+
+        @* Default option prompting the user to choose a category*@
+        <option value="">-- Select Category --</option>
+
+        @* Make sure the categories collection is not null*@
+        @if (categories is not null)
+        {
+            @* Loop through every Category retrieved from the database*@
+            @foreach (var category in categories)
+            {
+                @* Display the category name, but submit its CategoryId*@
+                <option value="@category.CategoryId">
+                    @category.CategoryName
+                </option>
+            }
+        }
+    </select>
+
+    @* Display errors if the selected category is invalid*@
+    <span asp-validation-for="CategoryId"></span>
+
+    @* Input for budget amount*@
+    <div>
+        <label asp-for="BudgetAmount">Amount</label>
+        <input asp-for="BudgetAmount" type="number" step="0.01" min="0.01" />
+        @* Display validation errors for BudgetAmount*@
+        <span asp-validation-for="BudgetAmount"></span>
+    </div>
+
+    @* Submit the form to BudgetCategoryController's Create POST method*@
+    <button type="submit">Save Budget Category</button>
+</form>
+
+@* Return to the budget category list *@
+<a asp-action="Index">Back to Budget Categories</a>
