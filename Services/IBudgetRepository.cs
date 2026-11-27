@@ -9,7 +9,7 @@ public interface IBudgetRepository
     Task<Budget> CreateAsync(Budget budget);
 
     // Read One Budget
-    Task<Budget?> ReadAsync(int Id);
+    Task<Budget?> ReadAsync(int id);
 
     // Read All Budgets
     Task<IEnumerable<Budget>> ReadAllAsync();
@@ -18,5 +18,5 @@ public interface IBudgetRepository
     Task<Budget?> UpdateAsync(int OldId, Budget budget);
 
     // Delete Budget
-    Task<bool> DeleteAsync(int Id);
+    Task<bool> DeleteAsync(int id);
 }
