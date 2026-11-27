@@ -19,32 +19,39 @@ public class IncomeRepository : IIncomeRepository
     public async Task<Income> CreateAsync(Income income)
     {
         await _context.Incomes.AddAsync(income);
-
         await _context.SaveChangesAsync();
 
         return income;
     }
 
-    // Read One Income
-    public async Task<Income?> ReadAsync(int Id)
+    // Read One Income - only for the specified user
+    public async Task<Income?> ReadAsync(int Id, string UserId)
     {
         return await _context.Incomes
-            .FirstOrDefaultAsync(i => i.IncomeId == Id);
+            .FirstOrDefaultAsync(i =>
+                i.IncomeId == Id &&
+                i.UserId == UserId);
     }
 
-    // Read All Incomes
-    public async Task<IEnumerable<Income>> ReadAllAsync()
+    // Read All Incomes - only for the specified user
+    public async Task<IEnumerable<Income>> ReadAllAsync(string UserId)
     {
         return await _context.Incomes
+            .Where(i => i.UserId == UserId)
             .OrderByDescending(i => i.IncomeDate)
             .ToListAsync();
     }
 
-    // Update Income
-    public async Task<Income?> UpdateAsync(int OldId, Income income)
+    // Update Income - only if the record belongs to the specified user
+    public async Task<Income?> UpdateAsync(
+        int OldId,
+        string UserId,
+        Income income)
     {
         var existingIncome = await _context.Incomes
-            .FirstOrDefaultAsync(i => i.IncomeId == OldId);
+            .FirstOrDefaultAsync(i =>
+                i.IncomeId == OldId &&
+                i.UserId == UserId);
 
         if (existingIncome == null)
         {
@@ -61,11 +68,13 @@ public class IncomeRepository : IIncomeRepository
         return existingIncome;
     }
 
-    // Delete Income
-    public async Task<bool> DeleteAsync(int Id)
+    // Delete Income - only if the record belongs to the specified user
+    public async Task<bool> DeleteAsync(int Id, string UserId)
     {
         var income = await _context.Incomes
-            .FirstOrDefaultAsync(i => i.IncomeId == Id);
+            .FirstOrDefaultAsync(i =>
+                i.IncomeId == Id &&
+                i.UserId == UserId);
 
         if (income == null)
         {
@@ -73,7 +82,6 @@ public class IncomeRepository : IIncomeRepository
         }
 
         _context.Incomes.Remove(income);
-
         await _context.SaveChangesAsync();
 
         return true;
