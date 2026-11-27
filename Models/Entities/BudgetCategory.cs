@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 // class that connects budget and expense categories for budgets
@@ -10,6 +11,7 @@ public class BudgetCategory
     // public string BudgetCategoryName {get; set;} = string.Empty;
 
     // Budget category spending limit
+    [Range(typeof(decimal), "0.01", "999999999")]
     public decimal BudgetAmount {get; set;}
 
     /* ----------------------------------
