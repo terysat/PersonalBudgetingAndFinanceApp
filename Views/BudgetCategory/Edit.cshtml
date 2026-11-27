@@ -1,0 +1,34 @@
+@* Define the model this View will use*@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.BudgetCategory
+
+<h2>Edit Budget Category</h2>
+
+@* Create a form that sends data to the Edit POST method *@
+<form asp-action="Edit" 
+    asp-route-budgetId="@Model.BudgetId" asp-route-categoryId="@Model.CategoryId" method="post">
+
+    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
+    @Html.AntiForgeryToken()
+
+    @* Display all validation errors for the sumbitted budget amount *@
+    <div asp-validation-summary="All"></div>
+
+    @* Display the existing Budget and Category *@
+    <p><strong>Budget:</strong>@Model.Budget?.BudgetName</p>
+    <p><strong>Category:</strong>@Model.Category?.CategoryName</p>
+
+    @* Input for updating budget amount *@
+    <div>
+        <label asp-for="BudgetAmount">Amount</label>
+        <input asp-for="BudgetAmount" type="number" step="0.01" min="0.01" />
+        @* Display validation errors for BudgetAmount *@
+        <span asp-validation-for="BudgetAmount"></span>
+    </div>
+
+    @* Submit the form to BudgetCategoryController Edit POST method *@
+    <button type="submit">Save Changes</button>
+
+</form>
+
+@* Return to the budget category list without saving*@
+    <a asp-action="Index">Back to Budget Categories</a>
