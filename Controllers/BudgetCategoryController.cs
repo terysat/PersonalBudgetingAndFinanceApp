@@ -195,4 +195,82 @@ public class BudgetCategoryController : Controller
         return RedirectToAction("Index", "BudgetCategory");
         
     }
+
+    /* ----------------------------------------
+                        EDIT
+    ------------------------------------------- */
+
+    // GET: /BudgetCategory/Edit - display the form to edit an existing budget category
+    // [HttpGet] attribute indicates that this action responds to GET requests
+    [HttpGet]
+    public async Task<IActionResult> Edit (int budgetId, int categoryId)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        // Get the budget category using both primary key values
+        var budgetCategory = await _budgetCategoryRepo.ReadAsync(budgetId, categoryId);
+
+        // Make sure the budget category exists AND both related entities belong to the logged-in user
+        if (budgetCategory is null || budgetCategory.Category?.UserId != userId || budgetCategory.Budget?.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Return the view for editing a new budget category
+        return View(budgetCategory);
+    }
+
+    // POST: /BudgetCategory/Edit - handle the form submission to edit an existing budget catefory
+    // [HttpPost] attribute indicates that this action responds to POST requests
+    // [ValidateAntiForgeryToken] attribute helps prevent Cross-Site Request Forgery (CSRF) attacks
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit (int budgetId, int categoryId, [Bind("BudgetAmount")] BudgetCategory budgetCategory)
+    {
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Make sure the user is authenticated
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        // Get the budget category using both primary key values
+        var existingBudgetCategory = await _budgetCategoryRepo.ReadAsync(budgetId, categoryId);
+
+        // Make sure the budget category exists AND both related entities belong to the logged-in user
+        if (existingBudgetCategory is null || existingBudgetCategory.Category?.UserId != userId || existingBudgetCategory.Budget?.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Check if the submitted information is valid 
+        if (!ModelState.IsValid)
+        {
+            // Keep the submitted amount so the user can correct it
+            existingBudgetCategory.BudgetAmount = budgetCategory.BudgetAmount;
+
+            // Return the view with the budget category model to display validation errors
+            return View(existingBudgetCategory);
+        }
+
+        // Update the budget amount using the repository
+        existingBudgetCategory.BudgetAmount = budgetCategory.BudgetAmount;
+
+        // Save the updated budget category using the repository
+        await _budgetCategoryRepo.UpdateAsync(budgetId, categoryId, existingBudgetCategory);
+
+        // Redirect to Index
+        return RedirectToAction("Index", "BudgetCategory");   
+    }
+
+
 }
