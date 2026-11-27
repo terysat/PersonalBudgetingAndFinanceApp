@@ -28,10 +28,10 @@ public class DbBudgetRespository: IBudgetRepository
     }
 
     // Read one Budget
-    public async Task<Budget?> ReadAsync (int Id)
+    public async Task<Budget?> ReadAsync (int id)
     {
         // Use Include to load related User and Budget entities
-        return await _context.Budgets.Include(b => b.User).Include(b => b.BudgetCategories).ThenInclude(b => b.Category).FirstOrDefaultAsync(b => b.BudgetId == Id);
+        return await _context.Budgets.Include(b => b.User).Include(b => b.BudgetCategories).ThenInclude(b => b.Category).FirstOrDefaultAsync(b => b.BudgetId == id);
     }
 
     // Read all Budgets
@@ -63,10 +63,10 @@ public class DbBudgetRespository: IBudgetRepository
     }
 
     // Delete Budget
-    public async Task<bool> DeleteAsync (int Id)
+    public async Task<bool> DeleteAsync (int id)
     {
         // Find the existing budget by its ID
-        var existing = await _context.Budgets.FindAsync(Id);
+        var existing = await _context.Budgets.FindAsync(id);
         // If the budget does not exist, return false
         if (existing is null)
         {
