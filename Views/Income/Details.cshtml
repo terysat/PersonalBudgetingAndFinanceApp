@@ -1,0 +1,99 @@
+
+@using PersonalBudgetingAndFinanceApp.Models.Entities
+
+@model Income
+
+@{
+    ViewData["Title"] = "Income Details";
+}
+
+<div class="container mt-4">
+
+    <h1>Income Details</h1>
+
+    <p class="text-muted">
+        View the details of this income record.
+    </p>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">Income Information</h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">
+                    Income ID
+                </dt>
+
+                <dd class="col-sm-8">
+                    @Model.IncomeId
+                </dd>
+
+                <dt class="col-sm-4">
+                    Income Source
+                </dt>
+
+                <dd class="col-sm-8">
+                    @Model.IncomeSource
+                </dd>
+
+                <dt class="col-sm-4">
+                    Income Amount
+                </dt>
+
+                <dd class="col-sm-8 text-success fw-bold">
+                    @Model.IncomeAmount.ToString("C")
+                </dd>
+
+                <dt class="col-sm-4">
+                    Date Received
+                </dt>
+
+                <dd class="col-sm-8">
+                    @Model.IncomeDate.ToString("MM/dd/yyyy")
+                </dd>
+
+                <dt class="col-sm-4">
+                    Description
+                </dt>
+
+                <dd class="col-sm-8">
+                    @if (!string.IsNullOrWhiteSpace(Model.IncomeDescription))
+                    {
+                        @Model.IncomeDescription
+                    }
+                    else
+                    {
+                        <span class="text-muted">
+                            No description provided.
+                        </span>
+                    }
+                </dd>
+
+            </dl>
+
+            <hr />
+
+            <div class="d-flex gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.IncomeId"
+                   class="btn btn-warning">
+                    Edit Income
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Back to Income List
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
