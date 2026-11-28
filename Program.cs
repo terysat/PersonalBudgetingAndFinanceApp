@@ -25,6 +25,12 @@ builder.Services.AddControllersWithViews();
 
 // Register Razor Pages for Identity.
 builder.Services.AddRazorPages();
+// Configure antiforgery protection for REST API requests.
+// Clients send the request token using the specified header.
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "RequestVerificationToken";
+});
 
 // Register the existing application repositories.
 builder.Services.AddScoped<IUserRepository, DbUserRepository>();
