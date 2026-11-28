@@ -1,0 +1,58 @@
+@* IEnumerable<Budget> allows us to display multiple budgets*@
+@model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.Budget>
+
+<h2> My Budgets</h2>
+
+@* Link to the Create GET method in BudgetController *@
+<a asp-action="Create">Add New Budget</a>
+
+@* Check if the user has any budgets *@
+@if (!Model.Any())
+{
+    @* Display a message if the user has no budgets *@
+    <p> You have not added any budgets yet. </p>
+}
+else
+{
+    @* Create a table to display the user's budgets *@
+    <table>
+        <thead>
+            <tr>
+                <th>Budget Name</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Expected Income</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @* Loop through each budget in the collection *@
+            @foreach (var budget in Model)
+            {
+                <tr>
+                    @* Display the budget name *@
+                    <td>@budget.BudgetName</td>
+
+                    @* Display the budget month *@
+                    <td>@budget.Month</td>
+
+                    @* Display the budget year *@
+                    <td>@budget.Year</td>
+
+                    @* Display the expected income as currency *@
+                    <td>@budget.ExpectedIncome.ToString("C")</td>
+
+                    @* Links to Details, Edit, and Delete for this budget *@
+                    <td>
+                        <a asp-action="Details" asp-route-id="@budget.BudgetId">Details</a>
+
+                        <a asp-action="Edit" asp-route-id="@budget.BudgetId">Edit</a>
+
+                        <a asp-action="Delete" asp-route-id="@budget.BudgetId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

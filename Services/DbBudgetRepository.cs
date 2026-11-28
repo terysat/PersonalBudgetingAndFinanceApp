@@ -4,13 +4,13 @@ using PersonalBudgetingAndFinanceApp.Models.Entities;
 namespace PersonalBudgetingAndFinanceApp.Services;
 
 // Repository for Budget entity
-public class DbBudgetRespository: IBudgetRepository
+public class DbBudgetRepository : IBudgetRepository
 {
     // Dependency injection of ApplicationDbContext
     private readonly ApplicationDbContext _context; 
 
     // Constructor for DbBudgetRepository
-    public DbBudgetRespository(ApplicationDbContext context)
+    public DbBudgetRepository(ApplicationDbContext context)
     {
         // Assign the injected ApplicationDbContext to the private field
         _context = context;
@@ -28,10 +28,10 @@ public class DbBudgetRespository: IBudgetRepository
     }
 
     // Read one Budget
-    public async Task<Budget?> ReadAsync (int Id)
+    public async Task<Budget?> ReadAsync (int id)
     {
         // Use Include to load related User and Budget entities
-        return await _context.Budgets.Include(b => b.User).Include(b => b.BudgetCategories).ThenInclude(b => b.Category).FirstOrDefaultAsync(b => b.BudgetId == Id);
+        return await _context.Budgets.Include(b => b.User).Include(b => b.BudgetCategories).ThenInclude(b => b.Category).FirstOrDefaultAsync(b => b.BudgetId == id);
     }
 
     // Read all Budgets
@@ -63,10 +63,10 @@ public class DbBudgetRespository: IBudgetRepository
     }
 
     // Delete Budget
-    public async Task<bool> DeleteAsync (int Id)
+    public async Task<bool> DeleteAsync (int id)
     {
         // Find the existing budget by its ID
-        var existing = await _context.Budgets.FindAsync(Id);
+        var existing = await _context.Budgets.FindAsync(id);
         // If the budget does not exist, return false
         if (existing is null)
         {

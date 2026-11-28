@@ -1,0 +1,33 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.BudgetCategory
+
+<h2>Budget Category Details</h2>
+
+@* Display the budget category information *@
+<div>
+    @* Display the budget name *@
+    <p>
+        <strong>Budget:</strong> @Model.Budget?.BudgetName
+    </p>
+    @* Display the category name *@
+    <p>
+        <strong>Category:</strong> @Model.Category?.CategoryName
+    </p>
+    @* Display the budget amount as currency *@
+    <p>
+        <strong>Budget Amount:</strong> @Model.BudgetAmount.ToString("C")
+    </p>
+</div>
+
+@* Link to the Edit GET method for this budget category *@
+<a asp-action="Edit" 
+    asp-route-budgetId="@Model.BudgetId"
+    asp-route-categoryId="@Model.CategoryId">Edit</a>
+
+@* Link to the Delete GET method for this budget category *@
+<a asp-action="Delete" 
+    asp-route-budgetId="@Model.BudgetId"
+    asp-route-categoryId="@Model.CategoryId">Delete Budget Category</a>
+
+@* Return to the budget category List *@
+<a asp-action="Index">Back to Budget Categories</a>

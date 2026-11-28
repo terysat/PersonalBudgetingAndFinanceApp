@@ -1,0 +1,69 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.Budget
+
+<h2>Budget Details</h2>
+
+@* Display the budget information *@
+<div>
+    @* Display the budget name *@
+    <p>
+        <strong>Budget Name: </strong> @Model.BudgetName
+    </p>
+
+    @* Display the budget month *@
+    <p>
+        <strong>Month: </strong> @Model.Month
+    </p>
+
+    @* Display the budget year *@
+    <p>
+        <strong>Year: </strong> @Model.Year
+    </p>
+
+    @* Display the expected income amount as currency *@
+    <p>
+        <strong>Expected Income:</strong> @Model.ExpectedIncome.ToString("C")
+    </p>
+</div>
+
+@* Display categories assigned to this budget *@
+<h3>Budget Categories</h3>
+
+@* Check the categories assigned to this budget *@
+@if (!Model.BudgetCategories.Any())
+{
+    <p>No categories have been assigned to this budget yet.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Budget Amount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @* Loop through each budget category in the collection *@
+            @foreach (var budgetCategory in Model.BudgetCategories)
+            {
+                <tr>
+                    @* Display the budget category name *@
+                    <td>@budgetCategory.Category?.CategoryName</td>
+                    @* Display the budget amount as a currency *@
+                    <td>@budgetCategory.BudgetAmount.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@* Link to the Edit GET method for this budget *@
+<a asp-action="Edit" asp-route-id="@Model.BudgetId">Edit</a>
+
+@* Link to the Delete GET method for this budget *@
+<a asp-action="Delete" asp-route-id="@Model.BudgetId">Delete Budget</a>
+
+@* Return to the budget List *@
+<a asp-action="Index">Back to Budgets</a>

@@ -10,6 +10,7 @@ public class User : IdentityUser
     // Id, UserName, Email, PasswordHash, etc.
 
     // First name
+    [Required]
     [StringLength (128)]
     public string FirstName {get; set;} = string.Empty;
 
@@ -18,6 +19,7 @@ public class User : IdentityUser
     public string? MiddleName {get; set;}
 
     // Last name
+    [Required]
     [StringLength (128)]
     public string LastName {get; set;} = string.Empty;
 

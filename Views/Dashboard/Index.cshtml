@@ -1,0 +1,81 @@
+@* Define the model this View will use*@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.User
+
+@* Calculate the user's financial totals *@
+@{
+    var totalIncome = Model.Incomes.Sum(i => i.IncomeAmount);
+    var totalExpenses = Model.Expenses.Sum(e => e.ExpenseAmount);
+    var balance = totalIncome - totalExpenses;
+}
+
+<h2>My Dashboard</h2>
+
+@* Welcome the logged-in user *@
+<h3>Welcome, @Model.FirstName!</h3>
+
+@* Display the user's financial summary *@
+<div>
+    @* Display the total income *@
+    <p>
+        <strong>Total Income:</strong> @totalIncome.ToString("C")
+    </p>
+
+    @* Display the total expenses *@
+    <p>
+        <strong>Total Expenses:</strong> @totalExpenses.ToString("C")
+    </p>
+
+    @* Display the income minus expense *@
+    <p>
+        <strong>Income Minus Expenses:</strong> @balance.ToString("C")
+    </p>
+
+    @* Display the total budgets *@
+    <p>
+        <strong>Total Budgets:</strong> @Model.Budgets.Count
+    </p>
+
+    @* Display the total savings goals *@
+    <p>
+        <strong>Total Savings Goals:</strong> @Model.SavingsGoals.Count
+    </p>
+
+    @* Display the total categories *@
+    <p>
+        <strong>Total Categories:</strong> @Model.Categories.Count
+    </p>
+</div>
+
+@* Navigation links to the user's financial records *@
+<h3>Manage My Finances</h3>
+
+<div>
+
+    @* Link to the user's income records *@
+    <p>
+        <a asp-controller="Income" asp-action="Index">My Income</a>
+    </p>
+
+    @* Link to the user's expense records *@
+    <p>
+        <a asp-controller="Expense" asp-action="Index">My Expenses</a>
+    </p>
+
+    @* Link to the user's budget records *@
+    <p>
+        <a asp-controller="Budget" asp-action="Index">My Budgets</a>
+    </p>
+
+    @* Link to the user's savings goal records *@
+    <p>
+        <a asp-controller="SavingsGoal" asp-action="Index">My Savings Goals</a>
+    </p>
+
+    @* Link to the user's category records *@
+    <p>
+        <a asp-controller="Category" asp-action="Index">My Categories</a>
+    </p>
+</div>
+
+@* Link to the user's profile *@
+<a asp-controller="User" asp-action="Details">My Profile</a>

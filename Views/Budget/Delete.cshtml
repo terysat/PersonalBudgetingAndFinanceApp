@@ -1,0 +1,53 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.Budget
+
+<h2>Delete Budget</h2>
+
+@* Ask the user to confirm before deleting the budget *@
+<h3>Are you sure you want to delete this budget?</h3>
+
+@* Display the budget information so the user knows what they are deleting *@
+<div>
+    @* Display the budget name *@
+    <p>
+        <strong>Budget Name: </strong> @Model.BudgetName
+    </p>
+
+    @* Display the budget month *@
+    <p>
+        <strong>Month: </strong> @Model.Month
+    </p>
+
+    @* Display the budget year *@
+    <p>
+        <strong>Year: </strong> @Model.Year
+    </p>
+
+    @* Display the expected income amount as currency *@
+    <p>
+        <strong>Expected Income: </strong> @Model.ExpectedIncome.ToString("C")
+    </p>
+</div>
+
+@* Warn the user about related BudgetCategories *@
+<p>
+    Deleting this budget will also remove its assigned
+    budget categories and their spending limits.
+</p>
+
+@* Create a form that sends data to the Delete POST method *@
+<form asp-action="Delete" asp-route-id="@Model.BudgetId" method="post">
+
+    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
+    @Html.AntiForgeryToken()
+
+    @* Hidden field to identify which budget is being deleted *@
+    <input type="hidden" asp-for="BudgetId" />
+
+    @* Submit the form to BudgetController's Delete POST method *@
+    <button type="submit">Delete Budget</button>
+
+    @* Return to the budget list without deleting *@
+    <a asp-action="Index">Cancel</a>
+
+</form>

@@ -1,30 +1,22 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 namespace PersonalBudgetingAndFinanceApp.Services;
 
 // Repository for User entity
-public class DbUserRespository: IUserRepository
+public class DbUserRepository: IUserRepository
 {
-    // Dependency injection of ApplicationDbContext
+    // Dependency injection of UserManager and ApplicationDbContext
+    private readonly UserManager<User> _userManager;
     private readonly ApplicationDbContext _context; 
 
     // Constructor for DbUserRepository
-    public DbUserRespository(ApplicationDbContext context)
+    public DbUserRepository(UserManager<User> userManager, ApplicationDbContext context)
     {
         // Assign the injected ApplicationDbContext to the private field
+        _userManager = userManager;
         _context = context;
-    }
-
-    // Create User
-    public async Task<User> CreateAsync (User user)
-    {
-        // Add the new user to the DbSet and save changes
-        _context.Users.Add(user);
-        // Save changes to the database
-        await _context.SaveChangesAsync();
-        // Return the newly created user
-        return user;
     }
 
     // Read one User by their Identity ID
@@ -32,6 +24,8 @@ public class DbUserRespository: IUserRepository
     {
         // Load the user and their related financial records
         return await _context.Users
+            .AsNoTracking()
+            .AsSplitQuery()
             .Include(u => u.Incomes)
             .Include(u => u.Expenses)
             .Include(u => u.Budgets)
@@ -41,52 +35,43 @@ public class DbUserRespository: IUserRepository
     }
 
     // Read all Users
+    // Intended for authorized administrative use
     public async Task<IEnumerable<User>> ReadAllAsync()
     {
-        // Use Include to load related User and Category entities for all users
+        // Retrieve all users without loading related financial records
         return await _context.Users
-        .Include(u => u.Incomes)
-        .Include(u => u.Expenses)
-        .Include(u => u.Budgets)
-        .Include(u => u.SavingsGoals)
-        .Include(u => u.Categories)
-        .ToListAsync();
+            .AsNoTracking()
+            .ToListAsync();
     }
 
     // Update User
-    public async Task<User?> UpdateAsync(string oldId, User user)
+    public async Task<User?> UpdateAsync(string id, User user)
     {
         // Find the existing user by its ID
-        var existing = await _context.Users.FindAsync(oldId);
+        var existing = await _userManager.FindByIdAsync(id);
+
         // If the user does not exist, return null
         if (existing is null)
         {
             return null;
         }
+
         // Update the properties of the existing user with the new values
         existing.FirstName = user.FirstName;
         existing.MiddleName = user.MiddleName;
         existing.LastName = user.LastName;
 
         // Save changes to the database and return the updated user
-        await _context.SaveChangesAsync();
+        var result = await _userManager.UpdateAsync(existing);
+
+        // Check if the update was successful
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(string.Join("; ", result.Errors.Select(e => e.Description)));
+        }
+
+        // Return the updated user
         return existing;
     }
 
-    // Delete User
-    public async Task<bool> DeleteAsync (string Id)
-    {
-        // Find the existing user by its ID
-        var existing = await _context.Users.FindAsync(Id);
-        // If the user does not exist, return false
-        if (existing is null)
-        {
-            return false;
-        }
-        
-        // Remove the existing user from the DbSet and save changes
-        _context.Users.Remove(existing);
-        await _context.SaveChangesAsync();
-        return true;
-    }
 }
