@@ -3,6 +3,10 @@ Fall 2026 // CSCI 3110 - Advanced Web Project
 
 Just because I'm lazy to type/think. Will edit README.md later
 
+# Project Proposal
+
+# User Stories 
+
 # Home/Dashboard
 - http://localhost:5081
 
@@ -60,10 +64,12 @@ possibly remove the "budget name" and just have the name be the budget month and
 - http://localhost:5081/savingsgoal/delete/
 
 # Savings Goal Contribution
-- http://localhost:5081/savingsgoalcontribution
-- http://localhost:5081/savingsgoalcontribution/details
-- http://localhost:5081/savingsgoalcontribution/create
-- http://localhost:5081/savingsgoalcontribution/edit/
-- http://localhost:5081/savingsgoalcontribution/delete/
+- http://localhost:5081/savingscontribution
+- http://localhost:5081/savingscontribution/details
+- http://localhost:5081/savingscontribution/create
+- http://localhost:5081/savingscontribution/edit/
+- http://localhost:5081/savingscontribution/delete/
 
-# Notification (if we have time)
+# Notifications (if we have time)
+
+# AI Disclosure
