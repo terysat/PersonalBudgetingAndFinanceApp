@@ -1,0 +1,95 @@
+
+@* Receives a collection of savings goals from the controller. *@
+@model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.SavingsGoal>
+
+@{
+    // Set the browser page title.
+    ViewData["Title"] = "Savings Goals";
+}
+
+@* Display the page heading. *@
+<h1>Savings Goals</h1>
+
+<p>View and manage your personal savings goals.</p>
+
+@* Link to the form for creating a new savings goal. *@
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Create Savings Goal
+</a>
+
+@* Check whether the user has any savings goals. *@
+@if (!Model.Any())
+{
+    @* Display a message when no records exist. *@
+    <div class="alert alert-info">
+        You do not have any savings goals yet.
+        Create a savings goal to get started.
+    </div>
+}
+else
+{
+    @* Display all savings goals in a responsive table. *@
+    <div class="table-responsive">
+
+        <table class="table table-striped table-bordered">
+
+            @* Define the table column headings. *@
+            <thead>
+                <tr>
+                    <th>Goal Name</th>
+                    <th>Target Amount</th>
+                    <th>Initial Amount</th>
+                    <th>Target Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @* Loop through each savings goal. *@
+                @foreach (var goal in Model)
+                {
+                    <tr>
+                        @* Display the goal name. *@
+                        <td>@goal.GoalName</td>
+
+                        @* Format the target amount as currency. *@
+                        <td>@goal.GoalAmount.ToString("C")</td>
+
+                        @* Format the initial amount as currency. *@
+                        <td>@goal.InitialAmount.ToString("C")</td>
+
+                        @* Display the target date. *@
+                        <td>@goal.TargetDate.ToString("d")</td>
+
+                        <td>
+                            @* View the selected savings goal. *@
+                            <a asp-action="Details"
+                               asp-route-id="@goal.SavingsGoalId"
+                               class="btn btn-info btn-sm">
+                                Details
+                            </a>
+
+                            @* Edit the selected savings goal. *@
+                            <a asp-action="Edit"
+                               asp-route-id="@goal.SavingsGoalId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            @* Open the delete confirmation page. *@
+                            <a asp-action="Delete"
+                               asp-route-id="@goal.SavingsGoalId"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+}

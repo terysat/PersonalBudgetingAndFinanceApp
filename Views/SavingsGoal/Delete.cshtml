@@ -1,0 +1,96 @@
+
+@* Receives the savings goal selected for deletion. *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.SavingsGoal
+
+@{
+    // Set the browser page title.
+    ViewData["Title"] = "Delete Savings Goal";
+}
+
+<h1>Delete Savings Goal</h1>
+
+@* Warn the user that deleting the goal is permanent. *@
+<div class="alert alert-danger">
+
+    <strong>Warning:</strong>
+
+    Are you sure you want to delete this savings goal?
+
+    Associated savings contributions will also be deleted.
+
+</div>
+
+<hr />
+
+@* Display the information for the goal being deleted. *@
+<dl class="row">
+
+    @* Display the goal name. *@
+    <dt class="col-sm-3">
+        Goal Name
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.GoalName
+    </dd>
+
+    @* Display the target amount. *@
+    <dt class="col-sm-3">
+        Target Amount
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.GoalAmount.ToString("C")
+    </dd>
+
+    @* Display the initial amount. *@
+    <dt class="col-sm-3">
+        Initial Amount
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.InitialAmount.ToString("C")
+    </dd>
+
+    @* Display the target date. *@
+    <dt class="col-sm-3">
+        Target Date
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.TargetDate.ToString("d")
+    </dd>
+
+    @* Display the optional description. *@
+    <dt class="col-sm-3">
+        Description
+    </dt>
+
+    <dd class="col-sm-9">
+        @(string.IsNullOrWhiteSpace(Model.GoalDescription)
+            ? "No description provided."
+            : Model.GoalDescription)
+    </dd>
+
+</dl>
+
+@* Submit the selected goal ID to the Delete POST action.
+   A GET request only displays the confirmation page.
+   A POST request performs the actual deletion. *@
+<form asp-action="Delete"
+      asp-route-id="@Model.SavingsGoalId"
+      method="post">
+
+    @* Confirm permanent deletion of the savings goal. *@
+    <button type="submit"
+            class="btn btn-danger">
+        Confirm Delete
+    </button>
+
+    @* Cancel deletion and return to the Index view. *@
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
