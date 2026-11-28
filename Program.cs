@@ -31,6 +31,47 @@ builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "RequestVerificationToken";
 });
+// Configure Identity cookie authentication responses.
+// API requests receive HTTP status codes instead of
+// redirects to HTML login or access-denied pages.
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    // Handle requests from unauthenticated users.
+    options.Events.OnRedirectToLogin = context =>
+    {
+        // Return HTTP 401 for REST API requests.
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode =
+                StatusCodes.Status401Unauthorized;
+
+            return Task.CompletedTask;
+        }
+
+        // Preserve normal MVC login redirects.
+        context.Response.Redirect(context.RedirectUri);
+
+        return Task.CompletedTask;
+    };
+
+    // Handle requests from users without sufficient permission.
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        // Return HTTP 403 for REST API requests.
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode =
+                StatusCodes.Status403Forbidden;
+
+            return Task.CompletedTask;
+        }
+
+        // Preserve normal MVC access-denied redirects.
+        context.Response.Redirect(context.RedirectUri);
+
+        return Task.CompletedTask;
+    };
+});
 
 // Register the existing application repositories.
 builder.Services.AddScoped<IUserRepository, DbUserRepository>();
