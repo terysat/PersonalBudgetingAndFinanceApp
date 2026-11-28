@@ -1,0 +1,36 @@
+@* Define the model this View will use *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.User
+
+<h2>My Profile</h2>
+
+@* Display the users information *@
+<div>
+    @* Display the user's first name *@
+    <p>
+        <strong>First Name:</strong> @Model.FirstName
+    </p>
+
+    @* Display the user's middle name *@
+    <p>
+        <strong>Middle Name:</strong> @Model.MiddleName
+    </p>
+
+    @* Display the user's last name *@
+    <p>
+        <strong>Last Name:</strong> @Model.LastName
+    </p>
+
+    @* Display the user's email address *@
+    <p>
+        <strong>Email:</strong> @Model.Email
+    </p>
+</div>
+
+@* Link to the Edit GET method for the user's profile *@
+<a asp-action="Edit">Edit Profile</a>
+
+@* Link to Identity account management *@
+<a asp-area="Identity" asp-page="/Account/Manage/Index">Manage Account</a>
+
+@* Return to the user's dashboard *@
+<a asp-controller="Dashboard" asp-action="Index">Back to Dashboard</a>
