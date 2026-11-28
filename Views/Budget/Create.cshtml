@@ -1,7 +1,9 @@
-@* Define the model this View will use*@
+@* Define the model this View will use *@
 @model PersonalBudgetingAndFinanceApp.Models.Entities.Budget
 
 @{
+    ViewData["Title"] = "Create Budget";
+
     // Get the current year
     var currentYear = DateTime.Today.Year;
 
@@ -9,74 +11,98 @@
     var months = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.MonthNames.Take(12);
 }
 
-<h2>Create Budget</h2>
+<h2 class="mb-3">Create Budget</h2>
 
 @* Create a form that sends data to the Create POST method *@
 <form asp-action="Create" method="post">
 
-    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks*@
+    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
     @Html.AntiForgeryToken()
 
     @* Display all validation errors *@
-    <div asp-validation-summary="All"></div>
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
     @* Input for the budget name *@
-    <div>
-        <label asp-for="BudgetName">Name</label>
-        <input asp-for="BudgetName"/>
+    <div class="mb-3">
+        <label asp-for="BudgetName" class="form-label">Name</label>
+        <input asp-for="BudgetName" class="form-control" />
+
         @* Display validation errors for BudgetName *@
-        <span asp-validation-for="BudgetName"></span>
+        <span asp-validation-for="BudgetName" class="text-danger"></span>
     </div>
 
-    @* Label for the month dropdown *@
-    <label asp-for="Month">Month</label>
+    @* Month dropdown *@
+    <div class="mb-3">
 
-    @* Dropdown for the month *@
-    <select asp-for="Month">
+        @* Label for the month dropdown *@
+        <label asp-for="Month" class="form-label">Month</label>
 
-        @* Default option prompting the user to choose a month *@
-        <option value="">-- Select a Month --</option>
+        @* Dropdown for the month *@
+        <select asp-for="Month" class="form-select">
 
-        @* Loop through every Month name *@
-        @foreach (var month in months)
-        {
-            @* Display the month name *@
-            <option value="@month">@month</option>
-        }
-    </select>
-    @* Display errors if the no month is selected *@
-    <span asp-validation-for="Month"></span>
+            @* Default option prompting the user to choose a month *@
+            <option value="">-- Select a Month --</option>
 
-    @* Label for the Year dropdown *@
-    <label asp-for="Year">Year</label>
+            @* Loop through every month name *@
+            @foreach (var month in months)
+            {
+                @* Display the month name *@
+                <option value="@month">@month</option>
+            }
+        </select>
 
-    @* Dropdown for the year *@
-    <select asp-for="Year">
+        @* Display errors if no month is selected *@
+        <span asp-validation-for="Month" class="text-danger"></span>
+    </div>
 
-        @* Default option prompting the user to choose a year *@
-        <option value="">-- Select a Year --</option>
+    @* Year dropdown *@
+    <div class="mb-3">
 
-        @* Loop through the current year +5 *@
-        @for (int year = currentYear; year <= currentYear + 5; year++)
-        {
-            @* Display the year *@
-            <option value="@year">@year</option>
-        }
-    </select>
-    @* Display errors if the no year is selected *@
-    <span asp-validation-for="Year"></span>
+        @* Label for the year dropdown *@
+        <label asp-for="Year" class="form-label">Year</label>
+
+        @* Dropdown for the year *@
+        <select asp-for="Year" class="form-select">
+
+            @* Default option prompting the user to choose a year *@
+            <option value="">-- Select a Year --</option>
+
+            @* Loop through the current year + 5 *@
+            @for (int year = currentYear; year <= currentYear + 5; year++)
+            {
+                @* Display the year *@
+                <option value="@year">@year</option>
+            }
+        </select>
+
+        @* Display errors if no year is selected *@
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
 
     @* Input for expected income *@
-    <div>
-        <label asp-for="ExpectedIncome">Expected Income</label>
-        <input asp-for="ExpectedIncome" type="number" step="0.01" min="0" />
+    <div class="mb-3">
+        <label asp-for="ExpectedIncome" class="form-label">
+            Expected Income
+        </label>
+
+        <input asp-for="ExpectedIncome"
+               type="number"
+               step="0.01"
+               min="0"
+               class="form-control" />
+
         @* Display validation errors for ExpectedIncome *@
-        <span asp-validation-for="ExpectedIncome"></span>
+        <span asp-validation-for="ExpectedIncome" class="text-danger"></span>
     </div>
 
-    @* Submit the form to BudgetController's Create POST method*@
-    <button type="submit">Save Budget</button>
+    @* Submit the form to BudgetController's Create POST method *@
+    <button type="submit" class="btn btn-primary">
+        Save Budget
+    </button>
 
-    @* Return to the budget list *@
-    <a asp-action="Index">Back to Budgets</a>
+    @* Return to the budget list without saving *@
+    <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+        Cancel
+    </a>
+
 </form>

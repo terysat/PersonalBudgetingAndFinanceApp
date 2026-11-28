@@ -1,36 +1,44 @@
 @* Define the model this View will use *@
 @model PersonalBudgetingAndFinanceApp.Models.Entities.Budget
 
-<h2>Delete Budget</h2>
+@{
+    ViewData["Title"] = "Delete Budget";
+}
+
+<h2 class="mb-3">Delete Budget</h2>
 
 @* Ask the user to confirm before deleting the budget *@
-<h3>Are you sure you want to delete this budget?</h3>
+<div class="alert alert-warning">
+    Are you sure you want to delete this budget?
+</div>
 
 @* Display the budget information so the user knows what they are deleting *@
-<div>
+<div class="mb-4">
+
     @* Display the budget name *@
     <p>
-        <strong>Budget Name: </strong> @Model.BudgetName
+        <strong>Budget Name:</strong> @Model.BudgetName
     </p>
 
     @* Display the budget month *@
     <p>
-        <strong>Month: </strong> @Model.Month
+        <strong>Month:</strong> @Model.Month
     </p>
 
     @* Display the budget year *@
     <p>
-        <strong>Year: </strong> @Model.Year
+        <strong>Year:</strong> @Model.Year
     </p>
 
     @* Display the expected income amount as currency *@
     <p>
-        <strong>Expected Income: </strong> @Model.ExpectedIncome.ToString("C")
+        <strong>Expected Income:</strong> @Model.ExpectedIncome.ToString("C")
     </p>
+
 </div>
 
 @* Warn the user about related BudgetCategories *@
-<p>
+<p class="text-danger">
     Deleting this budget will also remove its assigned
     budget categories and their spending limits.
 </p>
@@ -45,9 +53,14 @@
     <input type="hidden" asp-for="BudgetId" />
 
     @* Submit the form to BudgetController's Delete POST method *@
-    <button type="submit">Delete Budget</button>
+    <button type="submit" class="btn btn-danger">
+        <i class="bi bi-trash me-1"></i>
+        Delete Budget
+    </button>
 
     @* Return to the budget list without deleting *@
-    <a asp-action="Index">Cancel</a>
+    <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+        Cancel
+    </a>
 
 </form>
