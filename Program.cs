@@ -116,6 +116,9 @@ app.UseAuthentication();
 // Check whether the user has permission to access a resource.
 app.UseAuthorization();
 
+// Map attribute-routed REST API controllers.
+app.MapControllers();
+
 // Configure static assets such as CSS and JavaScript.
 app.MapStaticAssets();
 
