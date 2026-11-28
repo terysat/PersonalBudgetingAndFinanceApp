@@ -15,7 +15,7 @@ builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfi
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
-builder.Services.AddScoped<IUserRepository, DbUserRespository>();
+builder.Services.AddScoped<IUserRepository, DbUserRepository>();
 builder.Services.AddScoped<IExpenseRepository, DbExpenseRespository>();
 builder.Services.AddScoped<IBudgetRepository, DbBudgetRepository>();
 builder.Services.AddScoped<IBudgetCategoryRepository, DbBudgetCategoryRepository>();

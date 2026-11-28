@@ -5,18 +5,15 @@ namespace PersonalBudgetingAndFinanceApp.Services;
 // Interface for User Repository
 public interface IUserRepository
 {
-    // Create User
-    Task<User> CreateAsync(User user);
+    // ASPNETCORE Identity User handles Create and delete User
 
     // Read One User
-    Task<User?> ReadAsync(string Id);
+    Task<User?> ReadAsync(string id);
 
     // Read All Users
+    // Intended for authorized administrative use
     Task<IEnumerable<User>> ReadAllAsync();
 
-    // Update User
-    Task<User?> UpdateAsync(string OldId, User user);
-
-    // Delete User
-    Task<bool> DeleteAsync(string Id);
+    // Update User Profile
+    Task<User?> UpdateAsync(string id, User user);
 }
