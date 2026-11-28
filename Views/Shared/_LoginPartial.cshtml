@@ -1,51 +1,80 @@
 
 @using Microsoft.AspNetCore.Identity
 @using PersonalBudgetingAndFinanceApp.Models.Entities
+
+@* Inject Identity services for managing user login information *@
 @inject SignInManager<User> SignInManager
 @inject UserManager<User> UserManager
 
 @* Navigation list for login, registration, and logout *@
-<ul class="navbar-nav">
+<ul class="navbar-nav align-items-lg-center gap-lg-2">
+
     @* Check if the current user is logged in *@
     @if (SignInManager.IsSignedIn(User))
     {
         @* Display the logged-in user's username *@
         <li class="nav-item">
-            <span class="nav-link">
+            <span class="nav-link d-flex align-items-center gap-2">
+
+                @* Bootstrap person icon *@
+                <i class="bi bi-person-circle"></i>
+
+                @* Display the username *@
                 Hello, @UserManager.GetUserName(User)!
+
             </span>
         </li>
 
         @* Logout form for signed-in users *@
         <li class="nav-item">
+
             @* Send a POST request to Identity's Logout page *@
             <form asp-area="Identity"
-            asp-page="/Account/Logout"
-            method="post">
-            <button type="submit" class="nav-link btn btn-link">Logout</button>
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                  method="post">
+
+                @* Security token to help prevent CSRF attacks *@
+                @Html.AntiForgeryToken()
+
+                @* Logout button styled with Bootstrap *@
+                <button type="submit"
+                        class="btn btn-outline-primary btn-sm">
+
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Logout
+
+                </button>
             </form>
         </li>
     }
     else
     {
-        @* Display Register and Login links when the user is NOT logged in *@
+        @* Display Register and Login links when user is NOT logged in *@
 
         @* Link to Identity's registration page *@
         <li class="nav-item">
             <a class="nav-link"
-            asp-area="Identity"
-            asp-page="/Account/Register">
+               asp-area="Identity"
+               asp-page="/Account/Register">
+
+                <i class="bi bi-person-plus me-1"></i>
                 Register
+
             </a>
         </li>
 
         @* Link to Identity's login page *@
         <li class="nav-item">
-            <a class="nav-link"
-            asp-area="Identity"
-            asp-page="/Account/Login">
+            <a class="btn btn-primary btn-sm"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+
+                <i class="bi bi-box-arrow-in-right me-1"></i>
                 Login
+
             </a>
         </li>
     }
+
 </ul>
