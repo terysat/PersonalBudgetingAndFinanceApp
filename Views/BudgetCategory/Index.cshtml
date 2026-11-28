@@ -1,61 +1,125 @@
-@* IEnumerable<BudgetCategory> allows us to display multiple budget categories*@
+@* IEnumerable<BudgetCategory> allows us to display multiple budget categories *@
 @model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.BudgetCategory>
 
-<h2>My Budget Categories</h2>
+@{
+    ViewData["Title"] = "Budget Categories";
+}
 
-@* Link to the Create GET method in BudgetCategoryController *@
-<a asp-action="Create">Add New Budget Category</a>
+@* ----------------------------------
+   SECTION 1: PAGE HEADER
+   ---------------------------------- *@
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+    <div>
+        <h2 class="mb-1">Budget Categories</h2>
+        <p class="text-muted mb-0">
+            View and manage your budget categories.
+        </p>
+    </div>
+
+    @* Link to the Create GET method in BudgetCategoryController *@
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>
+        Add Budget Category
+    </a>
+
+</div>
+
+@* ----------------------------------
+   SECTION 2: BUDGET CATEGORY LIST
+   ---------------------------------- *@
 
 @* Check if the user has any budget categories *@
 @if (!Model.Any())
 {
     @* Display a message if the user has no budget categories *@
-    <p> You have not added any budget categories yet. </p>
+    <div class="alert alert-info">
+        <h5>No budget categories found.</h5>
+        <p>You have not added any budget categories yet.</p>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Add Your First Budget Category
+        </a>
+    </div>
 }
 else
 {
     @* Create a table to display the user's budget categories *@
-    <table>
-        <thead>
-            <tr>
-                <th>Budget</th>
-                <th>Category</th>
-                <th>Budget Amount</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">Your Budget Categories</h5>
+        </div>
 
-        <tbody>
-            @* Loop through each budget category in the collection *@
-            @foreach (var budgetCategory in Model)
-            {
-                <tr>
-                    @* Display the related budget name*@
-                    <td>@budgetCategory.Budget?.BudgetName</td>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
 
-                    @* Display the related category name*@
-                    <td>@budgetCategory.Category?.CategoryName</td>
+                    <thead class="table-light">
+                        <tr>
+                            <th>Budget</th>
+                            <th>Category</th>
+                            <th>Budget Amount</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
 
-                    @* Display the budget amount as currency*@
-                    <td>@budgetCategory.BudgetAmount.ToString("C")</td>
+                    <tbody>
+                        @* Loop through each budget category in the collection *@
+                        @foreach (var budgetCategory in Model)
+                        {
+                            <tr>
+                                @* Display the related budget name *@
+                                <td>@budgetCategory.Budget?.BudgetName</td>
 
-                    @* Links to Details, Edit, and Delete for this budget category *@
-                    <td>
-                        <a asp-action="Details" 
-                            asp-route-budgetId="@budgetCategory.BudgetId"
-                            asp-route-categoryId="@budgetCategory.CategoryId">Details</a>
+                                @* Display the related category name *@
+                                <td>@budgetCategory.Category?.CategoryName</td>
 
-                        <a asp-action="Edit" 
-                            asp-route-budgetId="@budgetCategory.BudgetId"
-                            asp-route-categoryId="@budgetCategory.CategoryId">Edit</a>
+                                @* Display the budget amount as currency *@
+                                <td>@budgetCategory.BudgetAmount.ToString("C")</td>
 
-                        <a asp-action="Delete"
-                            asp-route-budgetId="@budgetCategory.BudgetId"
-                            asp-route-categoryId="@budgetCategory.CategoryId">Delete</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
+                                @* Links to Details, Edit, and Delete for this budget category *@
+                                <td class="text-center">
+                                    <div class="d-flex flex-wrap justify-content-center gap-2">
 
-    </table>
+                                        <a asp-action="Details"
+                                           asp-route-budgetId="@budgetCategory.BudgetId"
+                                           asp-route-categoryId="@budgetCategory.CategoryId"
+                                           class="btn btn-outline-secondary btn-sm">
+                                            Details
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-budgetId="@budgetCategory.BudgetId"
+                                           asp-route-categoryId="@budgetCategory.CategoryId"
+                                           class="btn btn-outline-primary btn-sm">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-budgetId="@budgetCategory.BudgetId"
+                                           asp-route-categoryId="@budgetCategory.CategoryId"
+                                           class="btn btn-outline-danger btn-sm">
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
 }
+
+@* Return to the financial dashboard *@
+<div class="mt-4">
+    <a asp-controller="Dashboard"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Back to Dashboard
+    </a>
+</div>
