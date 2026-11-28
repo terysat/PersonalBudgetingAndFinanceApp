@@ -38,7 +38,7 @@ public class DbUserRepository: IUserRepository
     // Intended for authorized administrative use
     public async Task<IEnumerable<User>> ReadAllAsync()
     {
-        // Use Include to load related User and Category entities for all users
+        // Retrieve all users without loading related financial records
         return await _context.Users
             .AsNoTracking()
             .ToListAsync();
