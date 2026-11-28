@@ -1,4 +1,3 @@
-
 @using PersonalBudgetingAndFinanceApp.Models.Entities
 
 @model Income
@@ -7,113 +6,117 @@
     ViewData["Title"] = "Add Income";
 }
 
-<div class="container mt-4">
+<h2 class="mb-3">Add Income</h2>
 
-    <h1>Add Income</h1>
+<p class="text-muted">
+    Enter the details for your new income record.
+</p>
 
-    <p class="text-muted">
-        Enter the details for your new income record.
-    </p>
+<div class="card shadow-sm">
+    <div class="card-body">
 
-    <div class="card shadow-sm">
-        <div class="card-body">
+        @* Create a form that sends data to the Create POST method *@
+        <form asp-controller="Income"
+              asp-action="Create"
+              method="post">
 
-            <form asp-controller="Income"
-                  asp-action="Create"
-                  method="post">
+            @* Security token to help prevent CSRF attacks *@
+            @Html.AntiForgeryToken()
 
-                @Html.AntiForgeryToken()
+            @* Display general validation errors *@
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
 
-                <div asp-validation-summary="ModelOnly"
-                     class="text-danger mb-3">
-                </div>
+            @* Input for the income source *@
+            <div class="mb-3">
+                <label asp-for="IncomeSource"
+                       class="form-label">
+                    Income Source
+                </label>
 
-                <div class="mb-3">
-                    <label asp-for="IncomeSource"
-                           class="form-label">
-                        Income Source
-                    </label>
+                <input asp-for="IncomeSource"
+                       class="form-control"
+                       placeholder="Example: Salary, Freelance, Investments" />
 
-                    <input asp-for="IncomeSource"
-                           class="form-control"
-                           placeholder="Example: Salary, Freelance, Investments" />
+                <span asp-validation-for="IncomeSource"
+                      class="text-danger">
+                </span>
+            </div>
 
-                    <span asp-validation-for="IncomeSource"
-                          class="text-danger">
-                    </span>
-                </div>
+            @* Input for the income amount *@
+            <div class="mb-3">
+                <label asp-for="IncomeAmount"
+                       class="form-label">
+                    Income Amount
+                </label>
 
-                <div class="mb-3">
-                    <label asp-for="IncomeAmount"
-                           class="form-label">
-                        Income Amount
-                    </label>
+                <input asp-for="IncomeAmount"
+                       type="number"
+                       step="0.01"
+                       min="0.01"
+                       class="form-control"
+                       placeholder="0.00" />
 
-                    <input asp-for="IncomeAmount"
-                           type="number"
-                           step="0.01"
-                           min="0.01"
-                           class="form-control"
-                           placeholder="0.00" />
+                <span asp-validation-for="IncomeAmount"
+                      class="text-danger">
+                </span>
+            </div>
 
-                    <span asp-validation-for="IncomeAmount"
-                          class="text-danger">
-                    </span>
-                </div>
+            @* Input for the date received *@
+            <div class="mb-3">
+                <label asp-for="IncomeDate"
+                       class="form-label">
+                    Date Received
+                </label>
 
-                <div class="mb-3">
-                    <label asp-for="IncomeDate"
-                           class="form-label">
-                        Date Received
-                    </label>
+                <input asp-for="IncomeDate"
+                       type="date"
+                       class="form-control" />
 
-                    <input asp-for="IncomeDate"
-                           type="date"
-                           class="form-control" />
+                <span asp-validation-for="IncomeDate"
+                      class="text-danger">
+                </span>
+            </div>
 
-                    <span asp-validation-for="IncomeDate"
-                          class="text-danger">
-                    </span>
-                </div>
+            @* Optional income description *@
+            <div class="mb-3">
+                <label asp-for="IncomeDescription"
+                       class="form-label">
+                    Description (Optional)
+                </label>
 
-                <div class="mb-3">
-                    <label asp-for="IncomeDescription"
-                           class="form-label">
-                        Description (Optional)
-                    </label>
+                <textarea asp-for="IncomeDescription"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter additional details about this income"></textarea>
 
-                    <textarea asp-for="IncomeDescription"
-                              class="form-control"
-                              rows="4"
-                              placeholder="Enter additional details about this income">
-                    </textarea>
+                <span asp-validation-for="IncomeDescription"
+                      class="text-danger">
+                </span>
+            </div>
 
-                    <span asp-validation-for="IncomeDescription"
-                          class="text-danger">
-                    </span>
-                </div>
+            <div class="d-flex flex-wrap gap-2">
 
-                <div class="d-flex gap-2">
+                @* Submit the form to the Create POST method *@
+                <button type="submit"
+                        class="btn btn-primary">
+                    Save Income
+                </button>
 
-                    <button type="submit"
-                            class="btn btn-primary">
-                        Save Income
-                    </button>
+                @* Return to the income list without saving *@
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
 
-                    <a asp-action="Index"
-                       class="btn btn-secondary">
-                        Cancel
-                    </a>
+            </div>
 
-                </div>
-
-            </form>
-
-        </div>
+        </form>
     </div>
-
 </div>
 
+@* Load client-side validation scripts *@
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
