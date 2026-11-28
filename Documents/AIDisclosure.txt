@@ -7,6 +7,8 @@ AI TOOLS USED: ChatGPT (MB)
 
 HOW THEY WERE USED:
 MB - Explain the errors I was getting so I could get a better understanding on how to correct the code
+TB - Styling:
+        _Layout.cshtml
 
 
 WHAT SPECIFIC INSIGHTS OR ASSISTANCE HAVE YOU GAINED?
