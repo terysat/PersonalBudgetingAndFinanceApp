@@ -1,36 +1,22 @@
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
-// class that connects budget and expense categories for budgets
+// Class that connects a budget and an expense category.
+// This is the join entity for the many-to-many relationship.
 public class BudgetCategory
 {
-    // // Primary key
-    // public int BudgetCategoryId {get; set;}
+    // Stores the spending limit assigned to this category
+    // within the selected budget.
+    public decimal BudgetAmount { get; set; }
 
-    // // Category name
-    // public string BudgetCategoryName {get; set;} = string.Empty;
+    // Foreign key that identifies the related expense category.
+    public int CategoryId { get; set; }
 
-    // Budget category spending limit
-    public decimal BudgetAmount {get; set;}
- 
- 
+    // Navigation property used to access the related category.
+    public Category? Category { get; set; }
 
-    // Budget <--> Category // needs BudgetCategory as join entity
+    // Foreign key that identifies the related budget.
+    public int BudgetId { get; set; }
 
-    // Category -> BudgetCategory
-    // Foreign key to Category
-    public int CategoryId {get; set;}
-    // Navigation property
-    public Category? Category {get; set;}
-
-    // Budget -> BudgetCategory
-    // Foreign key to Budget
-    public int BudgetId {get; set;}
-    // Navigation property
-    public Budget? Budget {get; set;}
-
-    
-    
-
+    // Navigation property used to access the related budget.
+    public Budget? Budget { get; set; }
 }
-
-// ********** NEED TO FINISH!!!! **************
