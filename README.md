@@ -7,8 +7,11 @@ Just because I'm lazy to type/think. Will edit README.md later
 
 # User Stories 
 
-# Home/Dashboard
+# Home
 - http://localhost:5081
+
+# Dashboard
+- http://localhost:5081/dashboard
 
 # User
 - http://localhost:5081/income/details
