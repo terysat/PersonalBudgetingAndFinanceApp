@@ -1,0 +1,84 @@
+
+@* Receives one savings goal from the controller. *@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.SavingsGoal
+
+@{
+    // Set the browser page title.
+    ViewData["Title"] = "Savings Goal Details";
+}
+
+<h1>Savings Goal Details</h1>
+
+<hr />
+
+@* Display the information associated with the selected goal. *@
+<dl class="row">
+
+    @* Display the goal name. *@
+    <dt class="col-sm-3">
+        Goal Name
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.GoalName
+    </dd>
+
+    @* Display the target savings amount. *@
+    <dt class="col-sm-3">
+        Target Amount
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.GoalAmount.ToString("C")
+    </dd>
+
+    @* Display the starting savings amount. *@
+    <dt class="col-sm-3">
+        Initial Amount
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.InitialAmount.ToString("C")
+    </dd>
+
+    @* Display the target completion date. *@
+    <dt class="col-sm-3">
+        Target Date
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.TargetDate.ToString("d")
+    </dd>
+
+    @* Display the optional goal description. *@
+    <dt class="col-sm-3">
+        Description
+    </dt>
+
+    <dd class="col-sm-9">
+        @(string.IsNullOrWhiteSpace(Model.GoalDescription)
+            ? "No description provided."
+            : Model.GoalDescription)
+    </dd>
+
+</dl>
+
+@* Navigate to the Edit view for this goal. *@
+<a asp-action="Edit"
+   asp-route-id="@Model.SavingsGoalId"
+   class="btn btn-warning">
+    Edit
+</a>
+
+@* Navigate to the Delete confirmation view. *@
+<a asp-action="Delete"
+   asp-route-id="@Model.SavingsGoalId"
+   class="btn btn-danger">
+    Delete
+</a>
+
+@* Return to the list of savings goals. *@
+<a asp-action="Index"
+   class="btn btn-secondary">
+    Back to List
+</a>

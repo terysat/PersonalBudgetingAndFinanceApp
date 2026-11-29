@@ -1,0 +1,42 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace PersonalBudgetingAndFinanceApp.Models.DTOs;
+
+// Defines the information accepted when creating
+// or updating a savings goal.
+public class SavingsGoalDto
+{
+    // Every savings goal must have a name.
+    [Required(ErrorMessage = "Goal name is required.")]
+    public string GoalName { get; set; } = string.Empty;
+
+    // The target savings amount must be greater than zero.
+    [Range(typeof(decimal), "0.01",
+        "79228162514264337593543950335",
+        ErrorMessage = "Goal amount must be greater than zero.")]
+    public decimal GoalAmount { get; set; }
+
+    // The starting savings amount cannot be negative.
+    [Range(typeof(decimal), "0",
+        "79228162514264337593543950335",
+        ErrorMessage = "Initial amount cannot be negative.")]
+    public decimal InitialAmount { get; set; }
+
+    // A target completion date is required.
+    [Required(ErrorMessage = "Target date is required.")]
+    public DateOnly? TargetDate { get; set; }
+
+    // Optional description of the savings goal.
+    public string? GoalDescription { get; set; }
+}
+
+// Defines the savings goal information returned by the API.
+// Ownership and navigation properties are not exposed.
+public record SavingsGoalResponseDto(
+    int SavingsGoalId,
+    string GoalName,
+    decimal GoalAmount,
+    decimal InitialAmount,
+    DateOnly TargetDate,
+    string? GoalDescription
+);

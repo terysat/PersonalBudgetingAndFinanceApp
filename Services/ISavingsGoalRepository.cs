@@ -2,21 +2,27 @@ using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 namespace PersonalBudgetingAndFinanceApp.Services;
 
-// Interface for SavingsGoal Repository
+// Interface defining the CRRUD operations for savings goals.
 public interface ISavingsGoalRepository
 {
-    // Create SavingsGoal
+    // Create a new savings goal.
     Task<SavingsGoal> CreateAsync(SavingsGoal savingsGoal);
 
-    // Read One SavingsGoal
-    Task<SavingsGoal?> ReadAsync(int Id);
+    // Read one savings goal belonging to the specified user.
+    // Returns null if the goal does not exist.
+    Task<SavingsGoal?> ReadAsync(int Id, string UserId);
 
-    // Read All SavingsGoals
-    Task<IEnumerable<SavingsGoal>> ReadAllAsync();
+    // Read all savings goals belonging to the specified user.
+    Task<IEnumerable<SavingsGoal>> ReadAllAsync(string UserId);
 
-    // Update SavingsGoal
-    Task<SavingsGoal?> UpdateAsync(int OldId, SavingsGoal savingsGoal);
+    // Update an existing savings goal belonging to the user.
+    // Returns null if the goal does not exist.
+    Task<SavingsGoal?> UpdateAsync(
+        int OldId,
+        string UserId,
+        SavingsGoal savingsGoal);
 
-    // Delete SavingsGoal
-    Task<bool> DeleteAsync(int Id);
+    // Delete a savings goal belonging to the user.
+    // Returns false if the goal does not exist.
+    Task<bool> DeleteAsync(int Id, string UserId);
 }
