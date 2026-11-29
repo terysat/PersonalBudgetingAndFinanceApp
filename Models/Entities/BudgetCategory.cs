@@ -25,8 +25,4 @@ public class BudgetCategory
     public int BudgetId {get; set;}
     // Navigation property
     public Budget? Budget {get; set;}
-
-    
-    
-
 }

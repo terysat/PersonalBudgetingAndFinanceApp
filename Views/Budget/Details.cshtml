@@ -1,69 +1,150 @@
 @* Define the model this View will use *@
 @model PersonalBudgetingAndFinanceApp.Models.Entities.Budget
 
-<h2>Budget Details</h2>
+@{
+    ViewData["Title"] = "Budget Details";
+}
+
+<h2 class="mb-3">Budget Details</h2>
 
 @* Display the budget information *@
-<div>
+<div class="mb-4">
+
     @* Display the budget name *@
     <p>
-        <strong>Budget Name: </strong> @Model.BudgetName
+        <strong>Budget Name:</strong> @Model.BudgetName
     </p>
 
     @* Display the budget month *@
     <p>
-        <strong>Month: </strong> @Model.Month
+        <strong>Month:</strong> @Model.Month
     </p>
 
     @* Display the budget year *@
     <p>
-        <strong>Year: </strong> @Model.Year
+        <strong>Year:</strong> @Model.Year
     </p>
 
-    @* Display the expected income amount as currency *@
+    @* Display expected income as currency *@
     <p>
         <strong>Expected Income:</strong> @Model.ExpectedIncome.ToString("C")
     </p>
+
 </div>
 
-@* Display categories assigned to this budget *@
-<h3>Budget Categories</h3>
+@* ----------------------------------
+   BUDGET CATEGORIES
+   ---------------------------------- *@
+
+<h3 class="mb-3">Budget Categories</h3>
 
 @* Check the categories assigned to this budget *@
 @if (!Model.BudgetCategories.Any())
 {
-    <p>No categories have been assigned to this budget yet.</p>
+    <p class="text-muted">
+        No categories have been assigned to this budget yet.
+    </p>
 }
 else
 {
-    <table>
-        <thead>
-            <tr>
-                <th>Category</th>
-                <th>Budget Amount</th>
-            </tr>
-        </thead>
+    @* Display assigned budget categories *@
+    <div class="table-responsive mb-4">
+        <table class="table table-striped table-hover align-middle">
 
-        <tbody>
-            @* Loop through each budget category in the collection *@
-            @foreach (var budgetCategory in Model.BudgetCategories)
-            {
+            <thead class="table-light">
                 <tr>
-                    @* Display the budget category name *@
-                    <td>@budgetCategory.Category?.CategoryName</td>
-                    @* Display the budget amount as a currency *@
-                    <td>@budgetCategory.BudgetAmount.ToString("C")</td>
+                    <th>Category</th>
+                    <th>Budget Amount</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+
+            <tbody>
+                @* Loop through each budget category *@
+                @foreach (var budgetCategory in Model.BudgetCategories)
+                {
+                    <tr>
+                        @* Display the category name *@
+                        <td>@budgetCategory.Category?.CategoryName</td>
+
+                        @* Display the budget amount as currency *@
+                        <td>@budgetCategory.BudgetAmount.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
 }
 
+@* ----------------------------------
+   AJAX - BUDGET SPENDING PROGRESS
+   ---------------------------------- *@
+
+
+@* ----------------------------------
+   AJAX - BUDGET SPENDING PROGRESS
+   ---------------------------------- *@
+
+<div id="budgetProgressApp"
+     data-api-base="@Url.Content("~/api/budgets")"
+     data-budget-id="@Model.BudgetId">
+
+    <h3 class="mb-3">Budget vs. Actual Spending</h3>
+
+    @* Button to refresh spending progress *@
+    <button type="button"
+            id="loadBudgetProgress"
+            class="btn btn-primary mb-3">
+        Refresh Spending Progress
+    </button>
+
+    @* Display loading messages or errors *@
+    <p id="budgetProgressMessage" role="status"></p>
+
+    @* Table populated by JavaScript *@
+    <div class="table-responsive mb-4">
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col">Budgeted</th>
+                    <th scope="col">Actual Spent</th>
+                    <th scope="col">Remaining</th>
+                    <th scope="col">Progress</th>
+                </tr>
+            </thead>
+
+            <tbody id="budgetProgressRows">
+                @* JavaScript adds the category rows here *@
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
 @* Link to the Edit GET method for this budget *@
-<a asp-action="Edit" asp-route-id="@Model.BudgetId">Edit</a>
+<a asp-action="Edit"
+   asp-route-id="@Model.BudgetId"
+   class="btn btn-primary">
+    <i class="bi bi-pencil me-1"></i>
+    Edit
+</a>
 
 @* Link to the Delete GET method for this budget *@
-<a asp-action="Delete" asp-route-id="@Model.BudgetId">Delete Budget</a>
+<a asp-action="Delete"
+   asp-route-id="@Model.BudgetId"
+   class="btn btn-outline-danger">
+    <i class="bi bi-trash me-1"></i>
+    Delete Budget
+</a>
 
-@* Return to the budget List *@
-<a asp-action="Index">Back to Budgets</a>
+@* Return to the budget list *@
+<a asp-action="Index" class="btn btn-outline-secondary">
+    Back to Budgets
+</a>
+
+@section Scripts {
+    <script type="module" src="~/js/budgetProgress.js" asp-append-version="true"></script>
+}
