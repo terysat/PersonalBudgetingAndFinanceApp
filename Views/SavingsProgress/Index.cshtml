@@ -21,58 +21,66 @@
         g.HasValidTarget && !g.IsCompleted);
 }
 
+@* Load the existing custom savings progress styling. *@
 <link rel="stylesheet"
       href="~/css/savings-progress.css"
       asp-append-version="true" />
 
+@* ----------------------------------
+   SECTION 1: PAGE HEADER
+   ---------------------------------- *@
+
 @* Page heading and navigation buttons. *@
-<div class="d-flex justify-content-between
-            align-items-center flex-wrap gap-2 mb-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
     <div>
-        <h1>Savings Progress</h1>
+        <h2 class="mb-1">Savings Progress</h2>
 
         <p class="text-muted mb-0">
             Track your savings goals and contributions.
         </p>
     </div>
 
-    <div>
+    <div class="d-flex flex-wrap gap-2">
+
+        @* Return to the SavingsGoal Index page. *@
         <a asp-controller="SavingsGoal"
            asp-action="Index"
            class="btn btn-outline-primary">
-
             Manage Savings Goals
         </a>
 
+        @* Create a new savings goal. *@
         <a asp-controller="SavingsGoal"
            asp-action="Create"
-           class="btn btn-success">
-
-            Create Savings Goal
+           class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Savings Goal
         </a>
+
     </div>
 </div>
+
+@* ----------------------------------
+   SECTION 2: SAVINGS PROGRESS
+   ---------------------------------- *@
 
 @* Handle users who have not created any savings goals. *@
 @if (!goals.Any())
 {
-    <div class="savings-empty-state">
+    <div class="alert alert-info">
+        <h5>No Savings Goals Yet</h5>
 
-        <h2>No Savings Goals Yet</h2>
-
-        <p class="text-muted">
+        <p>
             Create your first savings goal to begin
             tracking your financial progress.
         </p>
 
         <a asp-controller="SavingsGoal"
            asp-action="Create"
-           class="btn btn-success">
-
-            Create Your First Goal
+           class="btn btn-primary">
+            Add Your First Savings Goal
         </a>
-
     </div>
 }
 else
@@ -82,7 +90,6 @@ else
 
         <div class="col-md-6 col-xl-3">
             <div class="savings-summary-card">
-
                 <div class="savings-label">
                     Total Target
                 </div>
@@ -90,13 +97,11 @@ else
                 <div class="savings-value">
                     @totalTarget.ToString("C2")
                 </div>
-
             </div>
         </div>
 
         <div class="col-md-6 col-xl-3">
             <div class="savings-summary-card">
-
                 <div class="savings-label">
                     Total Contributed
                 </div>
@@ -104,13 +109,11 @@ else
                 <div class="savings-value text-primary">
                     @totalContributed.ToString("C2")
                 </div>
-
             </div>
         </div>
 
         <div class="col-md-6 col-xl-3">
             <div class="savings-summary-card">
-
                 <div class="savings-label">
                     Total Saved
                 </div>
@@ -118,13 +121,11 @@ else
                 <div class="savings-value text-success">
                     @totalSaved.ToString("C2")
                 </div>
-
             </div>
         </div>
 
         <div class="col-md-6 col-xl-3">
             <div class="savings-summary-card">
-
                 <div class="savings-label">
                     Total Remaining
                 </div>
@@ -132,7 +133,6 @@ else
                 <div class="savings-value">
                     @totalRemaining.ToString("C2")
                 </div>
-
             </div>
         </div>
 
@@ -143,7 +143,6 @@ else
 
         <div class="col-md-3">
             <div class="savings-summary-card">
-
                 <div class="savings-label">
                     Total Goals
                 </div>
@@ -151,13 +150,11 @@ else
                 <div class="savings-value">
                     @goals.Count
                 </div>
-
             </div>
         </div>
 
         <div class="col-md-3">
             <div class="savings-summary-card">
-
                 <div class="savings-label">
                     Active Goals
                 </div>
@@ -165,13 +162,11 @@ else
                 <div class="savings-value text-primary">
                     @activeGoals
                 </div>
-
             </div>
         </div>
 
         <div class="col-md-3">
             <div class="savings-summary-card">
-
                 <div class="savings-label">
                     Completed Goals
                 </div>
@@ -179,13 +174,11 @@ else
                 <div class="savings-value text-success">
                     @completedGoals
                 </div>
-
             </div>
         </div>
 
         <div class="col-md-3">
             <div class="savings-summary-card">
-
                 <div class="savings-label">
                     Total Initial Savings
                 </div>
@@ -193,13 +186,16 @@ else
                 <div class="savings-value">
                     @totalInitial.ToString("C2")
                 </div>
-
             </div>
         </div>
 
     </div>
 
-    <h2 class="mb-3">Your Savings Goals</h2>
+    @* ----------------------------------
+       SECTION 3: INDIVIDUAL SAVINGS GOALS
+       ---------------------------------- *@
+
+    <h3 class="mb-3">Your Savings Goals</h3>
 
     @* Display one progress card for each savings goal. *@
     <div class="row g-4">
@@ -230,8 +226,7 @@ else
                 <div class="savings-goal-card">
 
                     @* Goal name and current status. *@
-                    <div class="d-flex justify-content-between
-                                align-items-start mb-2">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
 
                         <h3 class="h5">
                             @goal.GoalName
@@ -240,12 +235,10 @@ else
                         <span class="badge @statusClass">
                             @goal.Status
                         </span>
-
                     </div>
 
                     @* Display the optional goal description. *@
-                    @if (!string.IsNullOrWhiteSpace(
-                        goal.GoalDescription))
+                    @if (!string.IsNullOrWhiteSpace(goal.GoalDescription))
                     {
                         <p class="text-muted">
                             @goal.GoalDescription
@@ -258,8 +251,7 @@ else
                     </p>
 
                     @* Display the actual completion percentage. *@
-                    <div class="d-flex
-                                justify-content-between mb-2">
+                    <div class="d-flex justify-content-between mb-2">
 
                         <strong>
                             Savings Progress
@@ -268,7 +260,6 @@ else
                         <strong>
                             @goal.PercentComplete.ToString("N2")%
                         </strong>
-
                     </div>
 
                     @* Accessible progress bar.
@@ -283,7 +274,6 @@ else
                         <div class="progress-bar @progressClass"
                              style="width: @progressWidth">
                         </div>
-
                     </div>
 
                     @* Display the calculated financial values. *@
@@ -344,7 +334,6 @@ else
                                     @goal.ExcessAmount.ToString("C2")
                                 </div>
                             }
-
                         </div>
                     }
                     else if (!goal.HasContributions)
@@ -361,15 +350,13 @@ else
                         <a asp-action="Details"
                            asp-route-id="@goal.SavingsGoalId"
                            class="btn btn-primary">
-
                             View Progress
                         </a>
 
                         <a asp-controller="SavingsGoal"
                            asp-action="Edit"
                            asp-route-id="@goal.SavingsGoalId"
-                           class="btn btn-outline-secondary">
-
+                           class="btn btn-outline-primary">
                             Edit Goal
                         </a>
 
@@ -377,16 +364,26 @@ else
                            asp-action="Delete"
                            asp-route-id="@goal.SavingsGoalId"
                            class="btn btn-outline-danger">
-
                             Delete Goal
                         </a>
 
                     </div>
 
                 </div>
-
             </div>
         }
-
     </div>
 }
+
+@* ----------------------------------
+   SECTION 4: DASHBOARD NAVIGATION
+   ---------------------------------- *@
+
+@* Return to the financial dashboard. *@
+<div class="mt-4">
+    <a asp-controller="Dashboard"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Back to Dashboard
+    </a>
+</div>
