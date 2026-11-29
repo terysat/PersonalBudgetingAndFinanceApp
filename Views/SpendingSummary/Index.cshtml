@@ -1,0 +1,604 @@
+
+@using System.Text.Json
+@model PersonalBudgetingAndFinanceApp.Models.ViewModels.SpendingSummaryViewModel
+
+@{
+    ViewData["Title"] = "Spending Summary";
+
+    // Serialize the ViewModel for use by JavaScript.
+    // The default JSON encoder escapes HTML-sensitive characters.
+    var chartData = JsonSerializer.Serialize(
+        Model,
+        new JsonSerializerOptions
+        {
+            PropertyNamingPolicy =
+                JsonNamingPolicy.CamelCase
+        });
+
+    // Determine the appropriate balance text color.
+    string balanceClass = Model.NetBalance >= 0
+        ? "text-success"
+        : "text-danger";
+}
+
+<link rel="stylesheet"
+      href="~/css/spending-summary.css"
+      asp-append-version="true" />
+
+@* Page heading. *@
+<div class="mb-4">
+
+    <h1>Spending Summary</h1>
+
+    <p class="text-muted">
+        Review your income, expenses, and spending trends.
+    </p>
+
+</div>
+
+@* Display reporting validation errors. *@
+<div asp-validation-summary="All"
+     class="text-danger">
+</div>
+
+@* Reporting filters. *@
+<div class="summary-panel mb-4">
+
+    <h2 class="h5 mb-3">Report Filters</h2>
+
+    <form asp-controller="SpendingSummary"
+          asp-action="Index"
+          method="get">
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-3">
+
+                <label for="startDate" class="form-label">
+                    Start Date
+                </label>
+
+                <input type="date"
+                       id="startDate"
+                       name="startDate"
+                       value="@Model.StartDate.ToString("yyyy-MM-dd")"
+                       class="form-control"
+                       required />
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label for="endDate" class="form-label">
+                    End Date
+                </label>
+
+                <input type="date"
+                       id="endDate"
+                       name="endDate"
+                       value="@Model.EndDate.ToString("yyyy-MM-dd")"
+                       class="form-control"
+                       required />
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label for="period" class="form-label">
+                    Group By
+                </label>
+
+                <select id="period"
+                        name="period"
+                        class="form-select">
+
+                    <option value="daily"
+                            selected="@(Model.Period == "daily")">
+                        Daily
+                    </option>
+
+                    <option value="weekly"
+                            selected="@(Model.Period == "weekly")">
+                        Weekly
+                    </option>
+
+                    <option value="monthly"
+                            selected="@(Model.Period == "monthly")">
+                        Monthly
+                    </option>
+
+                    <option value="yearly"
+                            selected="@(Model.Period == "yearly")">
+                        Yearly
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Generate Report
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Reset
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+@* Display the selected reporting dates. *@
+<p class="text-muted">
+
+    Reporting Period:
+
+    <strong>
+        @Model.StartDate.ToString("MMM dd, yyyy")
+        -
+        @Model.EndDate.ToString("MMM dd, yyyy")
+    </strong>
+
+</p>
+
+@* Financial summary cards. *@
+<div class="row g-3 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                Total Income
+            </div>
+
+            <div class="summary-value text-success">
+                @Model.TotalIncome.ToString("C2")
+            </div>
+
+            <small class="text-muted">
+                @Model.IncomeCount income records
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                Total Expenses
+            </div>
+
+            <div class="summary-value text-danger">
+                @Model.TotalExpenses.ToString("C2")
+            </div>
+
+            <small class="text-muted">
+                @Model.ExpenseCount expense records
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                Net Balance
+            </div>
+
+            <div class="summary-value @balanceClass">
+                @Model.NetBalance.ToString("C2")
+            </div>
+
+            <small class="text-muted">
+                Income minus expenses
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                Savings Rate
+            </div>
+
+            <div class="summary-value @balanceClass">
+
+                @(Model.HasSavingsRate
+                    ? Model.SavingsRate.ToString("N2") + "%"
+                    : "N/A")
+
+            </div>
+
+            <small class="text-muted">
+                Percentage of income remaining
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+@* Handle reporting periods without financial records. *@
+@if (!Model.HasData)
+{
+    <div class="summary-empty-state">
+
+        <h2>No Financial Records Found</h2>
+
+        <p class="text-muted">
+            No income or expense records were found
+            within the selected date range.
+        </p>
+
+        <p>
+            Select another date range or add
+            income and expense records.
+        </p>
+
+    </div>
+}
+else
+{
+    @* Display a warning if expenses exceed income. *@
+    @if (Model.NetBalance < 0)
+    {
+        <div class="alert alert-warning">
+
+            Your expenses exceed your income by
+            @Math.Abs(Model.NetBalance).ToString("C2")
+            during this reporting period.
+
+        </div>
+    }
+
+    @* Chart containers. *@
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-6">
+
+            <div class="summary-panel">
+
+                <h2 class="h5">
+                    Income vs. Expenses
+                </h2>
+
+                <div class="chart-container">
+
+                    <canvas id="incomeExpenseChart"
+                            role="img"
+                            aria-label="Income and expense comparison">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="summary-panel">
+
+                <h2 class="h5">
+                    Spending by Category
+                </h2>
+
+                @if (Model.TotalExpenses > 0 &&
+                     Model.CategorySummaries.All(c =>
+                         c.TotalAmount >= 0))
+                {
+                    <div class="chart-container">
+
+                        <canvas id="categoryChart"
+                                role="img"
+                                aria-label="Spending by expense category">
+                        </canvas>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="summary-empty-state">
+
+                        No positive spending distribution
+                        is available for this period.
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    @* Financial trends over time. *@
+    <div class="summary-panel mb-4">
+
+        <h2 class="h5">
+            Financial Trends
+        </h2>
+
+        <div class="chart-container trend-chart">
+
+            <canvas id="trendChart"
+                    role="img"
+                    aria-label="Income and expense trends">
+            </canvas>
+
+        </div>
+
+    </div>
+
+    @* Expense category summary table. *@
+    <div class="summary-panel mb-4">
+
+        <h2 class="h5 mb-3">
+            Expense Summary by Category
+        </h2>
+
+        @if (!Model.CategorySummaries.Any())
+        {
+            <p class="text-muted">
+                No expenses were recorded.
+            </p>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table table-striped align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Transactions</th>
+                            <th class="text-end">Amount</th>
+                            <th class="text-end">Percentage</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var category in Model.CategorySummaries)
+                        {
+                            <tr>
+
+                                <td>
+                                    @category.CategoryName
+                                </td>
+
+                                <td>
+                                    @category.TransactionCount
+                                </td>
+
+                                <td class="text-end">
+                                    @category.TotalAmount.ToString("C2")
+                                </td>
+
+                                <td class="text-end">
+
+                                    @(Model.TotalExpenses > 0
+                                        ? category.Percentage.ToString("N2") + "%"
+                                        : "N/A")
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+
+                            <th>Total</th>
+
+                            <th>@Model.ExpenseCount</th>
+
+                            <th class="text-end">
+                                @Model.TotalExpenses.ToString("C2")
+                            </th>
+
+                            <th class="text-end">
+                                @(Model.TotalExpenses > 0
+                                    ? "100%"
+                                    : "N/A")
+                            </th>
+
+                        </tr>
+                    </tfoot>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+    @* Income summary grouped by source. *@
+    <div class="summary-panel mb-4">
+
+        <h2 class="h5 mb-3">
+            Income Summary by Source
+        </h2>
+
+        @if (!Model.IncomeSources.Any())
+        {
+            <p class="text-muted">
+                No income was recorded.
+            </p>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Income Source</th>
+                            <th>Transactions</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var source in Model.IncomeSources)
+                        {
+                            <tr>
+
+                                <td>@source.IncomeSource</td>
+
+                                <td>@source.TransactionCount</td>
+
+                                <td class="text-end">
+                                    @source.TotalAmount.ToString("C2")
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+
+                            <th>Total</th>
+
+                            <th>@Model.IncomeCount</th>
+
+                            <th class="text-end">
+                                @Model.TotalIncome.ToString("C2")
+                            </th>
+
+                        </tr>
+                    </tfoot>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+    @* Detailed financial totals by time interval. *@
+    <div class="summary-panel mb-4">
+
+        <h2 class="h5 mb-3">
+            Financial Summary by Time Period
+        </h2>
+
+        <div class="table-responsive">
+
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Period</th>
+                        <th class="text-end">Income</th>
+                        <th class="text-end">Expenses</th>
+                        <th class="text-end">Net Balance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var period in Model.PeriodSummaries)
+                    {
+                        <tr>
+
+                            <td>@period.PeriodLabel</td>
+
+                            <td class="text-end text-success">
+                                @period.TotalIncome.ToString("C2")
+                            </td>
+
+                            <td class="text-end text-danger">
+                                @period.TotalExpenses.ToString("C2")
+                            </td>
+
+                            <td class="text-end @(period.NetBalance >= 0
+                                ? "text-success"
+                                : "text-danger")">
+
+                                @period.NetBalance.ToString("C2")
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+                <tfoot>
+                    <tr>
+
+                        <th>Total</th>
+
+                        <th class="text-end">
+                            @Model.TotalIncome.ToString("C2")
+                        </th>
+
+                        <th class="text-end">
+                            @Model.TotalExpenses.ToString("C2")
+                        </th>
+
+                        <th class="text-end @balanceClass">
+                            @Model.NetBalance.ToString("C2")
+                        </th>
+
+                    </tr>
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </div>
+}
+
+@* Provide financial report data to the JavaScript file. *@
+<script id="spendingSummaryData"
+        type="application/json">
+
+    @Html.Raw(chartData)
+
+</script>
+
+@* Load Chart.js before the custom JavaScript file. *@
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js">
+    </script>
+
+    <script src="~/js/spending-summary.js"
+            asp-append-version="true">
+    </script>
+
+}

@@ -37,7 +37,23 @@
                              asp-controller="SavingsProgress"
                             asp-action="Index">
 
-            Savings Progress
+                            @* Display the spending summary navigation link
+                             only for authenticated users. *@
+                        @if (User.Identity?.IsAuthenticated == true)
+{
+                        <li class="nav-item">
+
+                          <a class="nav-link text-dark"
+                          asp-area=""
+                          asp-controller="SpendingSummary"
+                          asp-action="Index">
+
+        </a>
+
+    </li>
+}
+
+            
 
         </a>
 

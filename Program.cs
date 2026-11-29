@@ -96,6 +96,12 @@ builder.Services.AddScoped<
     ISavingsProgressService,
     SavingsProgressService>();
 
+// Register the spending summary reporting service.
+// A new service instance is created for each HTTP request.
+builder.Services.AddScoped<
+    ISpendingSummaryService,
+    SpendingSummaryService>();
+
 // Build the web application.
 var app = builder.Build();
 

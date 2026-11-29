@@ -1,0 +1,110 @@
+
+/*
+           SPENDING SUMMARY STYLES
+           
+    */
+
+/* Financial summary cards. */
+.summary-card {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Financial summary labels. */
+.summary-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* Main financial values. */
+.summary-value {
+    color: #212529;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+/* Panels containing charts, tables, and filters. */
+.summary-panel {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 24px;
+    height: 100%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Standard chart container. */
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    margin-top: 20px;
+}
+
+/* Larger financial trend chart. */
+.trend-chart {
+    height: 380px;
+}
+
+/* Empty financial report message. */
+.summary-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #f8f9fa;
+    border: 1px dashed #ced4da;
+    border-radius: 12px;
+}
+
+/* Financial table headings. */
+.summary-panel thead th {
+    background-color: #f8f9fa;
+    white-space: nowrap;
+}
+
+/* Financial table totals. */
+.summary-panel tfoot {
+    border-top: 2px solid #dee2e6;
+    font-weight: 700;
+}
+
+/* Keep currency values on a single line. */
+.summary-panel td.text-end,
+.summary-panel th.text-end {
+    white-space: nowrap;
+}
+
+/* Responsive styling for mobile devices. */
+@media (max-width: 576px) {
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    .summary-panel {
+        padding: 16px;
+    }
+
+    .summary-value {
+        font-size: 1.4rem;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+
+    .trend-chart {
+        height: 320px;
+    }
+
+    .summary-empty-state {
+        padding: 25px 15px;
+    }
+}
