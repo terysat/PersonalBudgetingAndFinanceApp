@@ -76,6 +76,54 @@ else
     </div>
 }
 
+@* ----------------------------------
+   AJAX - BUDGET SPENDING PROGRESS
+   ---------------------------------- *@
+
+
+@* ----------------------------------
+   AJAX - BUDGET SPENDING PROGRESS
+   ---------------------------------- *@
+
+<div id="budgetProgressApp"
+     data-api-base="@Url.Content("~/api/budgets")"
+     data-budget-id="@Model.BudgetId">
+
+    <h3 class="mb-3">Budget vs. Actual Spending</h3>
+
+    @* Button to refresh spending progress *@
+    <button type="button"
+            id="loadBudgetProgress"
+            class="btn btn-primary mb-3">
+        Refresh Spending Progress
+    </button>
+
+    @* Display loading messages or errors *@
+    <p id="budgetProgressMessage" role="status"></p>
+
+    @* Table populated by JavaScript *@
+    <div class="table-responsive mb-4">
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col">Budgeted</th>
+                    <th scope="col">Actual Spent</th>
+                    <th scope="col">Remaining</th>
+                    <th scope="col">Progress</th>
+                </tr>
+            </thead>
+
+            <tbody id="budgetProgressRows">
+                @* JavaScript adds the category rows here *@
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
 @* Link to the Edit GET method for this budget *@
 <a asp-action="Edit"
    asp-route-id="@Model.BudgetId"
@@ -96,3 +144,7 @@ else
 <a asp-action="Index" class="btn btn-outline-secondary">
     Back to Budgets
 </a>
+
+@section Scripts {
+    <script type="module" src="~/js/budgetProgress.js" asp-append-version="true"></script>
+}

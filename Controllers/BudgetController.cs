@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PersonalBudgetingAndFinanceApp.Models.Entities;
 using PersonalBudgetingAndFinanceApp.Services;
+using PersonalBudgetingAndFinanceApp.Models.ViewModels;
 
 namespace PersonalBudgetingAndFinanceApp.Controllers;
 
@@ -14,13 +15,13 @@ public class BudgetController : Controller
     private readonly IBudgetRepository _budgetRepo;
 
     // Constructor for BudgetController
-    public BudgetController(IBudgetRepository budgetRepo)
+    public BudgetController(IBudgetRepository budgetRepo, IExpenseRepository expenseRepo)
     {
         _budgetRepo = budgetRepo;
     }
 
     /* ----------------------------------------
-                        DETAILS
+                        INDEX
     ------------------------------------------- */
 
     // Index - display all budgets for the logged-in user
@@ -44,6 +45,10 @@ public class BudgetController : Controller
         // Return the view with all the user's budgets
         return View(userBudgets);
     }
+
+    /* ----------------------------------------
+                        DETAILS
+    ------------------------------------------- */
 
     // Details - display one budget
     public async Task<IActionResult> Details(int id)
@@ -307,4 +312,8 @@ public class BudgetController : Controller
         // Redirect to Index
         return RedirectToAction("Index", "Budget"); 
     }
+
+    
+
+    
 }
