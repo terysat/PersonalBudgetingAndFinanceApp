@@ -90,6 +90,11 @@ builder.Services.AddScoped<ISavingsGoalRepository, DbSavingsGoalRepository>();
 // when its implementation is completed.
 // builder.Services.AddScoped<ISavingsContributionRepository, DbSavingsContributionRepository>();
 
+// Register the savings progress calculation service.
+// Scoped creates one service instance per HTTP request.
+builder.Services.AddScoped<
+    ISavingsProgressService,
+    SavingsProgressService>();
 
 // Build the web application.
 var app = builder.Build();
