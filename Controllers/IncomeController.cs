@@ -1,4 +1,3 @@
-
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -59,15 +58,25 @@ public class IncomeController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Income income)
     {
+        // Get the logged-in user's ID
+        var userId = GetUserId();
+
+        // Assign the logged-in user's ID
+        income.UserId = userId;
+
+        // Remove any previous validation error for UserId
+        ModelState.Remove("UserId");
+
+        // Check if submitted information is valid
         if (!ModelState.IsValid)
         {
             return View(income);
         }
 
-        income.UserId = GetUserId();
-
+        // Save the income
         await _incomeRepository.CreateAsync(income);
 
+        // Redirect to Index
         return RedirectToAction(nameof(Index));
     }
 

@@ -1,4 +1,3 @@
-
 @using PersonalBudgetingAndFinanceApp.Models.Entities
 
 @model Income
@@ -7,92 +6,103 @@
     ViewData["Title"] = "Delete Income";
 }
 
-<div class="container mt-4">
+<h2 class="mb-3">Delete Income</h2>
 
-    <h1>Delete Income</h1>
+@* Warn the user before deleting the income record *@
+<div class="alert alert-warning">
+    <strong>Warning!</strong>
+    Are you sure you want to permanently delete this income record?
+</div>
 
-    <div class="alert alert-warning">
-        <strong>Warning!</strong>
+@* Display the income information before deletion *@
+<div class="card shadow-sm">
 
-        Are you sure you want to permanently delete this income record?
+    <div class="card-header">
+        <h5 class="mb-0">Income Information</h5>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card-body">
 
-        <div class="card-header">
-            <h5 class="mb-0">Income Information</h5>
-        </div>
+        <dl class="row">
 
-        <div class="card-body">
+            @* Display the income ID *@
+            <dt class="col-sm-4">
+                Income ID
+            </dt>
 
-            <dl class="row">
+            <dd class="col-sm-8">
+                @Model.IncomeId
+            </dd>
 
-                <dt class="col-sm-4">
-                    Income ID
-                </dt>
+            @* Display the income source *@
+            <dt class="col-sm-4">
+                Income Source
+            </dt>
 
-                <dd class="col-sm-8">
-                    @Model.IncomeId
-                </dd>
+            <dd class="col-sm-8">
+                @Model.IncomeSource
+            </dd>
 
-                <dt class="col-sm-4">
-                    Income Source
-                </dt>
+            @* Display the income amount *@
+            <dt class="col-sm-4">
+                Income Amount
+            </dt>
 
-                <dd class="col-sm-8">
-                    @Model.IncomeSource
-                </dd>
+            <dd class="col-sm-8 text-danger fw-bold">
+                @Model.IncomeAmount.ToString("C")
+            </dd>
 
-                <dt class="col-sm-4">
-                    Income Amount
-                </dt>
+            @* Display the date received *@
+            <dt class="col-sm-4">
+                Date Received
+            </dt>
 
-                <dd class="col-sm-8 text-danger fw-bold">
-                    @Model.IncomeAmount.ToString("C")
-                </dd>
+            <dd class="col-sm-8">
+                @Model.IncomeDate.ToString("MM/dd/yyyy")
+            </dd>
 
-                <dt class="col-sm-4">
-                    Date Received
-                </dt>
+            @* Display the optional description *@
+            <dt class="col-sm-4">
+                Description
+            </dt>
 
-                <dd class="col-sm-8">
-                    @Model.IncomeDate.ToString("MM/dd/yyyy")
-                </dd>
+            <dd class="col-sm-8">
+                @(string.IsNullOrWhiteSpace(Model.IncomeDescription)
+                    ? "No description provided."
+                    : Model.IncomeDescription)
+            </dd>
 
-                <dt class="col-sm-4">
-                    Description
-                </dt>
+        </dl>
 
-                <dd class="col-sm-8">
-                    @(string.IsNullOrWhiteSpace(Model.IncomeDescription)
-                        ? "No description provided."
-                        : Model.IncomeDescription)
-                </dd>
+        <hr />
 
-            </dl>
+        @* Create a form that sends data to the Delete POST method *@
+        <form asp-controller="Income"
+              asp-action="Delete"
+              asp-route-id="@Model.IncomeId"
+              method="post">
 
-            <hr />
+            @* Security token to help prevent CSRF attacks *@
+            @Html.AntiForgeryToken()
 
-            <form asp-controller="Income"
-                  asp-action="Delete"
-                  asp-route-id="@Model.IncomeId"
-                  method="post">
+            <div class="d-flex flex-wrap gap-2">
 
-                @Html.AntiForgeryToken()
-
+                @* Confirm deletion of the income record *@
                 <button type="submit"
                         class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i>
                     Confirm Delete
                 </button>
 
+                @* Return to the income list without deleting *@
                 <a asp-action="Index"
-                   class="btn btn-secondary">
+                   class="btn btn-outline-secondary">
                     Cancel
                 </a>
 
-            </form>
+            </div>
 
-        </div>
+        </form>
+
     </div>
-
 </div>

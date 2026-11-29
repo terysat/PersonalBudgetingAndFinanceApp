@@ -1,53 +1,118 @@
-@* IEnumerable<Category> allows us to display multiple categories*@
+@* IEnumerable<Category> allows us to display multiple categories *@
 @model IEnumerable<PersonalBudgetingAndFinanceApp.Models.Entities.Category>
 
-<h2> My Expense Categories</h2>
+@{
+    ViewData["Title"] = "Categories";
+}
 
-@* Link to Create GET method in CategoryController *@
-<a asp-action="Create">Add New Expense Category</a>
+@* ----------------------------------
+   SECTION 1: PAGE HEADER
+   ---------------------------------- *@
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+    <div>
+        <h2 class="mb-1">Categories</h2>
+        <p class="text-muted mb-0">
+            View and manage your expense categories.
+        </p>
+    </div>
+
+    @* Link to Create GET method in CategoryController *@
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>
+        Add Category
+    </a>
+
+</div>
+
+@* ----------------------------------
+   SECTION 2: CATEGORY LIST
+   ---------------------------------- *@
 
 @* Check if the user has any categories *@
 @if (!Model.Any())
 {
     @* Display a message if the user has no categories *@
-    <p> You have not added any categories yet. </p>
+    <div class="alert alert-info">
+        <h5>No categories found.</h5>
+        <p>You have not added any categories yet.</p>
 
-    @* Return to the category list *@
-    <a asp-action="Index">Back to Categories</a>
+        <a asp-action="Create" class="btn btn-primary">
+            Add Your First Category
+        </a>
+    </div>
 }
 else
 {
     @* Create a table to display the user's categories *@
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">Your Categories</h5>
+        </div>
 
-        <tbody>
-            @* Loop through each category in the collection *@
-            @foreach (var category in Model)
-            {
-                <tr>
-                    @* Display the category name*@
-                    <td>@category.CategoryName</td>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
 
-                    @* Display the category description*@
-                    <td>@category.CategoryDescription</td>
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
 
-                    @* Links to Details, Edit, and Delete for this category *@
-                    <td>
-                        <a asp-action="Details" asp-route-id="@category.CategoryId">Details</a>
+                    <tbody>
+                        @* Loop through each category in the collection *@
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+                                @* Display the category name *@
+                                <td>@category.CategoryName</td>
 
-                        <a asp-action="Edit" asp-route-id="@category.CategoryId">Edit</a>
+                                @* Display the category description *@
+                                <td>@category.CategoryDescription</td>
 
-                        <a asp-action="Delete" asp-route-id="@category.CategoryId">Delete</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                                @* Links to Details, Edit, and Delete *@
+                                <td class="text-center">
+                                    <div class="d-flex flex-wrap justify-content-center gap-2">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@category.CategoryId"
+                                           class="btn btn-outline-secondary btn-sm">
+                                            Details
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@category.CategoryId"
+                                           class="btn btn-outline-primary btn-sm">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@category.CategoryId"
+                                           class="btn btn-outline-danger btn-sm">
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
 }
+
+@* Return to the financial dashboard *@
+<div class="mt-4">
+    <a asp-controller="Dashboard"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Back to Dashboard
+    </a>
+</div>

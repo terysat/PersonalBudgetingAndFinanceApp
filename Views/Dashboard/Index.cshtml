@@ -1,5 +1,11 @@
-@* Define the model this View will use*@
+
+@* Define the model this View will use *@
 @model PersonalBudgetingAndFinanceApp.Models.Entities.User
+
+@* Set the browser tab title *@
+@{
+    ViewData["Title"] = "Dashboard";
+}
 
 @* Calculate the user's financial totals *@
 @{
@@ -8,74 +14,246 @@
     var balance = totalIncome - totalExpenses;
 }
 
-<h2>My Dashboard</h2>
+@* ----------------------------------
+   SECTION 1: DASHBOARD HEADER
+   ---------------------------------- *@
 
-@* Welcome the logged-in user *@
-<h3>Welcome, @Model.FirstName!</h3>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
-@* Display the user's financial summary *@
-<div>
-    @* Display the total income *@
-    <p>
-        <strong>Total Income:</strong> @totalIncome.ToString("C")
-    </p>
+    <div>
+        @* Welcome the logged-in user *@
+        <h2 class="fw-bold mb-1">Dashboard</h2>
 
-    @* Display the total expenses *@
-    <p>
-        <strong>Total Expenses:</strong> @totalExpenses.ToString("C")
-    </p>
+        <p class="text-muted mb-0">
+            Welcome back, @Model.FirstName!
+            Here's your financial overview.
+        </p>
+    </div>
 
-    @* Display the income minus expense *@
-    <p>
-        <strong>Income Minus Expenses:</strong> @balance.ToString("C")
-    </p>
+    @* Link to create a new expense *@
+    <a asp-controller="Expense"
+       asp-action="Create"
+       class="btn btn-primary">
 
-    @* Display the total budgets *@
-    <p>
-        <strong>Total Budgets:</strong> @Model.Budgets.Count
-    </p>
+        <i class="bi bi-plus-lg me-1"></i>
+        Add Expense
+    </a>
 
-    @* Display the total savings goals *@
-    <p>
-        <strong>Total Savings Goals:</strong> @Model.SavingsGoals.Count
-    </p>
-
-    @* Display the total categories *@
-    <p>
-        <strong>Total Categories:</strong> @Model.Categories.Count
-    </p>
 </div>
 
-@* Navigation links to the user's financial records *@
-<h3>Manage My Finances</h3>
 
-<div>
+@* ----------------------------------
+   SECTION 2: FINANCIAL SUMMARY CARDS
+   ---------------------------------- *@
 
-    @* Link to the user's income records *@
-    <p>
-        <a asp-controller="Income" asp-action="Index">My Income</a>
-    </p>
+<div class="row g-3 mb-4">
 
-    @* Link to the user's expense records *@
-    <p>
-        <a asp-controller="Expense" asp-action="Index">My Expenses</a>
-    </p>
+    @* Total Income Card *@
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body p-4">
 
-    @* Link to the user's budget records *@
-    <p>
-        <a asp-controller="Budget" asp-action="Index">My Budgets</a>
-    </p>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="text-muted mb-0">Total Income</h6>
 
-    @* Link to the user's savings goal records *@
-    <p>
-        <a asp-controller="SavingsGoal" asp-action="Index">My Savings Goals</a>
-    </p>
+                    <i class="bi bi-cash-stack fs-4 text-success"></i>
+                </div>
 
-    @* Link to the user's category records *@
-    <p>
-        <a asp-controller="Category" asp-action="Index">My Categories</a>
-    </p>
+                <h3 class="fw-bold mb-0">
+                    @totalIncome.ToString("C")
+                </h3>
+
+            </div>
+        </div>
+    </div>
+
+    @* Total Expenses Card *@
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="text-muted mb-0">Total Expenses</h6>
+
+                    <i class="bi bi-receipt fs-4 text-danger"></i>
+                </div>
+
+                <h3 class="fw-bold mb-0">
+                    @totalExpenses.ToString("C")
+                </h3>
+
+            </div>
+        </div>
+    </div>
+
+    @* Remaining Balance Card *@
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="text-muted mb-0">Remaining Balance</h6>
+
+                    <i class="bi bi-wallet2 fs-4"
+                       style="color: var(--primary-blue);"></i>
+                </div>
+
+                <h3 class="fw-bold mb-0">
+                    @balance.ToString("C")
+                </h3>
+
+            </div>
+        </div>
+    </div>
+
 </div>
 
-@* Link to the user's profile *@
-<a asp-controller="User" asp-action="Details">My Profile</a>
+
+@* ----------------------------------
+   SECTION 3: FINANCIAL RECORD COUNTS
+   ---------------------------------- *@
+
+<div class="row g-3 mb-4">
+
+    @* Total Budgets *@
+    <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center p-4">
+
+                <i class="bi bi-wallet2 fs-3"
+                   style="color: var(--primary-blue);"></i>
+
+                <h3 class="fw-bold mt-2">
+                    @Model.Budgets.Count
+                </h3>
+
+                <p class="text-muted mb-0">Total Budgets</p>
+
+            </div>
+        </div>
+    </div>
+
+    @* Total Savings Goals *@
+    <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center p-4">
+
+                <i class="bi bi-piggy-bank fs-3"
+                   style="color: var(--primary-blue);"></i>
+
+                <h3 class="fw-bold mt-2">
+                    @Model.SavingsGoals.Count
+                </h3>
+
+                <p class="text-muted mb-0">Savings Goals</p>
+
+            </div>
+        </div>
+    </div>
+
+    @* Total Categories *@
+    <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center p-4">
+
+                <i class="bi bi-tags fs-3"
+                   style="color: var(--primary-blue);"></i>
+
+                <h3 class="fw-bold mt-2">
+                    @Model.Categories.Count
+                </h3>
+
+                <p class="text-muted mb-0">Total Categories</p>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@* ----------------------------------
+   SECTION 4: MANAGE FINANCES
+   ---------------------------------- *@
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <h4 class="fw-bold mb-3">Manage My Finances</h4>
+
+        <p class="text-muted">
+            Quickly access and manage your financial records.
+        </p>
+
+        <div class="row g-3">
+
+            @* Income Page *@
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Income"
+                   asp-action="Index"
+                   class="btn btn-outline-primary w-100">
+
+                    <i class="bi bi-cash-stack me-2"></i>
+                    My Income
+                </a>
+            </div>
+
+            @* Expenses Page *@
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Expense"
+                   asp-action="Index"
+                   class="btn btn-outline-primary w-100">
+
+                    <i class="bi bi-receipt me-2"></i>
+                    My Expenses
+                </a>
+            </div>
+
+            @* Budgets Page *@
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Budget"
+                   asp-action="Index"
+                   class="btn btn-outline-primary w-100">
+
+                    <i class="bi bi-wallet2 me-2"></i>
+                    My Budgets
+                </a>
+            </div>
+
+            @* Savings Goals Page *@
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="SavingsGoal"
+                   asp-action="Index"
+                   class="btn btn-outline-primary w-100">
+
+                    <i class="bi bi-piggy-bank me-2"></i>
+                    My Savings Goals
+                </a>
+            </div>
+
+            @* Categories Page *@
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Category"
+                   asp-action="Index"
+                   class="btn btn-outline-primary w-100">
+
+                    <i class="bi bi-tags me-2"></i>
+                    My Categories
+                </a>
+            </div>
+
+            @* User Profile Page *@
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="User"
+                   asp-action="Details"
+                   class="btn btn-outline-primary w-100">
+
+                    <i class="bi bi-person-circle me-2"></i>
+                    My Profile
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
