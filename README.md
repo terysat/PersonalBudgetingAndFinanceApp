@@ -1,78 +1,92 @@
 # PersonalBudgetingAndFinanceApp
-Fall 2026 // CSCI 3110 - Advanced Web Project
 
-Just because I'm lazy to type/think. Will edit README.md later
+## Project Overview
 
-# Project Proposal
+## Technologies Used
+- C#/.NET 10
+- ASP.NET Core MVC
+- Entity Framework Core
+- SQLite
+- ASP.NET Core Identity
+- Razor Views (CSHTML)
+- HTML/CSS
+- Bootstrap 5
+- Bootstrap Icons
+- Javascript/AJAX
+- Git/GitHub
 
-# User Stories 
+## Features
+### User Authentication and Profiles
+- User registration and login
+- Secure authentication using ASP.NET Core Identity
+- User Profile management
+- User-Specific financial information
+### Dashboard
+- View an overview of financial information
+- Display total income and expenses
+- View current financial balance
+- Navigate to financial management features
+### Income Management
 
-# Home
-- http://localhost:5081
+### Expense Management
+- Add expenses
+- View expense history
+- Edit and delete expenses
+- Assign expenses to categories
+- Track spending
+### Category Management
+- Create custom spending categories
+- View and edit categories
+- Organize expenses by category
+### Budget Management
+- Create monthly budgets
+- Set expected income
+- Assign spending categories to budgets
+- Set budget amoubnts for individual categories
+- Edit and delete budgets
+### Savings Goals and Contributions
+- Create personal savings goals
+- Set target savings amounts
+- Record savings contributions
+- Monitor progress toward savings targets
+## Project Architecture
 
-# Dashboard
-- http://localhost:5081/dashboard
+### MVC Design Pattern
 
-# User
-- http://localhost:5081/income/details
-- http://localhost:5081/income/edit/
+### Respository Pattern
 
+### Database Design and Relationships
 
-# Income
-- http://localhost:5081/income
-- http://localhost:5081/income/details
-- http://localhost:5081/income/create
-- http://localhost:5081/income/edit/
-- http://localhost:5081/income/delete/
+## REST API & AJAX
 
-# Category
-- http://localhost:5081/category
-- http://localhost:5081/category/details
-- http://localhost:5081/category/create
-- http://localhost:5081/category/edit/
-- http://localhost:5081/category/delete/
-Add cancel to Create category 
-remove "Expense" from category
-delete category button still shows even though there is an error message
+### API Endpoints
 
-# Expense
-- http://localhost:5081/expense
-- http://localhost:5081/expense/details
-- http://localhost:5081/expense/create
-- http://localhost:5081/expense/edit/
-- http://localhost:5081/expense/delete/
+### AJAX Functionality
 
+## Installation & Setup
 
-# Budget Category
-- http://localhost:5081/budgetcategory
-- http://localhost:5081/budgetcategory/details
-- http://localhost:5081/budgetcategory/create
-- http://localhost:5081/budgetcategory/edit/
-- http://localhost:5081/budgetcategory/delete/
+### Prerequisites
 
+### Clone the Repository
 
-# Budget
-- http://localhost:5081/budget
-- http://localhost:5081/budget/details
-- http://localhost:5081/budget/create
-- http://localhost:5081/budget/edit/
-- http://localhost:5081/budget/delete/
-possibly remove the "budget name" and just have the name be the budget month and year
+### Database Setup
 
-# Savings Goal
-- http://localhost:5081/savingsgoal
-- http://localhost:5081/savingsgoal/details
-- http://localhost:5081/savingsgoal/create
-- http://localhost:5081/savingsgoal/edit/
-- http://localhost:5081/savingsgoal/delete/
+### Run the Application
 
-# Savings Goal Contribution
-- http://localhost:5081/savingscontribution
-- http://localhost:5081/savingscontribution/details
-- http://localhost:5081/savingscontribution/create
-- http://localhost:5081/savingscontribution/edit/
-- http://localhost:5081/savingscontribution/delete/
+## How to Use the Application
 
-# Notifications (if we have time)
+## Screenshots
 
-# AI Disclosure
+## Project Requirements
+
+## Team Members & Contributions
+Michael Bobbitt
+Terysa Brewer
+
+Fall 2026 | CSCI 3110 - Advanced Web Project
+
+## Known Issues & Limitations
+
+## Future Improvements
+
+## Acknowledgements
