@@ -23,8 +23,8 @@
 
 @* Load the existing custom savings progress styling. *@
 <link rel="stylesheet"
-      href="~/css/savings-progress.css"
-      asp-append-version="true" />
+    href="~/css/savings-progress.css"
+    asp-append-version="true" />
 
 @* ----------------------------------
    SECTION 1: PAGE HEADER
@@ -45,17 +45,15 @@
 
         @* Return to the SavingsGoal Index page. *@
         <a asp-controller="SavingsGoal"
-           asp-action="Index"
-           class="btn btn-outline-primary">
-            Manage Savings Goals
+            asp-action="Index"
+            class="btn btn-outline-primary">Manage Savings Goals
         </a>
 
         @* Create a new savings goal. *@
         <a asp-controller="SavingsGoal"
-           asp-action="Create"
-           class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i>
-            Add Savings Goal
+            asp-action="Create"
+            class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Add Savings Goal
         </a>
 
     </div>
@@ -265,14 +263,14 @@ else
                     @* Accessible progress bar.
                        Width is capped at 100 percent. *@
                     <div class="progress savings-progress-bar mb-3"
-                         role="progressbar"
-                         aria-label="Savings goal progress"
-                         aria-valuenow="@goal.ProgressBarPercent.ToString(CultureInfo.InvariantCulture)"
-                         aria-valuemin="0"
-                         aria-valuemax="100">
+                        role="progressbar"
+                        aria-label="Savings goal progress"
+                        aria-valuenow="@goal.ProgressBarPercent.ToString(CultureInfo.InvariantCulture)"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
 
                         <div class="progress-bar @progressClass"
-                             style="width: @progressWidth">
+                            style="width: @progressWidth">
                         </div>
                     </div>
 
@@ -348,27 +346,22 @@ else
                     <div class="d-flex flex-wrap gap-2 mt-3">
 
                         <a asp-action="Details"
-                           asp-route-id="@goal.SavingsGoalId"
-                           class="btn btn-primary">
-                            View Progress
+                            asp-route-id="@goal.SavingsGoalId"
+                            class="btn btn-primary">View Progress
                         </a>
 
                         <a asp-controller="SavingsGoal"
-                           asp-action="Edit"
-                           asp-route-id="@goal.SavingsGoalId"
-                           class="btn btn-outline-primary">
-                            Edit Goal
+                            asp-action="Edit"
+                            asp-route-id="@goal.SavingsGoalId"
+                            class="btn btn-outline-primary">Edit Goal
                         </a>
 
                         <a asp-controller="SavingsGoal"
-                           asp-action="Delete"
-                           asp-route-id="@goal.SavingsGoalId"
-                           class="btn btn-outline-danger">
-                            Delete Goal
+                            asp-action="Delete"
+                            asp-route-id="@goal.SavingsGoalId"
+                            class="btn btn-outline-danger">Delete Goal
                         </a>
-
                     </div>
-
                 </div>
             </div>
         }
@@ -376,14 +369,13 @@ else
 }
 
 @* ----------------------------------
-   SECTION 4: DASHBOARD NAVIGATION
+        DASHBOARD NAVIGATION
    ---------------------------------- *@
 
 @* Return to the financial dashboard. *@
 <div class="mt-4">
     <a asp-controller="Dashboard"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
-        Back to Dashboard
+        asp-action="Index"
+        class="btn btn-outline-secondary">Back to Dashboard
     </a>
 </div>

@@ -62,22 +62,17 @@
 
 @* Navigate to the Edit view for this goal *@
 <a asp-action="Edit"
-   asp-route-id="@Model.SavingsGoalId"
-   class="btn btn-primary">
-    <i class="bi bi-pencil me-1"></i>
-    Edit
+    asp-route-id="@Model.SavingsGoalId"
+    class="btn btn-primary">
+    <i class="bi bi-pencil me-1"></i>Edit
 </a>
 
 @* Navigate to the Delete confirmation view *@
 <a asp-action="Delete"
-   asp-route-id="@Model.SavingsGoalId"
-   class="btn btn-outline-danger">
-    <i class="bi bi-trash me-1"></i>
-    Delete
+    asp-route-id="@Model.SavingsGoalId"
+    class="btn btn-outline-danger">
+    <i class="bi bi-trash me-1"></i>Delete
 </a>
 
 @* Return to the list of savings goals *@
-<a asp-action="Index"
-   class="btn btn-outline-secondary">
-    Back to Savings Goals
-</a>
+<a asp-action="Index"class="btn btn-outline-secondary">Back to Savings Goals</a>

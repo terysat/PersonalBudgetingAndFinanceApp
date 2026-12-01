@@ -69,8 +69,8 @@
 
 @* Create a form that sends data to the Delete POST method *@
 <form asp-action="Delete"
-      asp-route-id="@Model.SavingsGoalId"
-      method="post">
+    asp-route-id="@Model.SavingsGoalId"
+    method="post">
 
     @* Security token to help prevent CSRF attacks *@
     @Html.AntiForgeryToken()
@@ -80,13 +80,10 @@
 
     @* Confirm permanent deletion of the savings goal *@
     <button type="submit" class="btn btn-danger">
-        <i class="bi bi-trash me-1"></i>
-        Confirm Delete
+        <i class="bi bi-trash me-1"></i>Confirm Delete
     </button>
 
     @* Cancel deletion and return to Index *@
-    <a asp-action="Index" class="btn btn-outline-secondary ms-2">
-        Cancel
-    </a>
+    <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
 
 </form>
