@@ -34,9 +34,9 @@ public class SavingsProgressController : Controller
             ClaimTypes.NameIdentifier);
     }
 
-    /* ==========================================
+    /*
                  SAVINGS PROGRESS INDEX
-       ========================================== */
+    */
 
     // GET: /SavingsProgress
     //
@@ -65,9 +65,9 @@ public class SavingsProgressController : Controller
         return View(progress);
     }
 
-    /* ==========================================
+    /* 
                 SAVINGS PROGRESS DETAILS
-       ========================================== */
+     */
 
     // GET: /SavingsProgress/Details/5
     //
@@ -100,4 +100,31 @@ public class SavingsProgressController : Controller
         // to Views/SavingsProgress/Details.cshtml.
         return View(progress);
     }
+
+/*
+          AJAX SAVINGS PROGRESS
+*/
+
+[HttpGet]
+public async Task<IActionResult> ProgressData()
+{
+    // Retrieve the authenticated user's ID.
+    var userId = GetUserId();
+
+    // Reject unauthorized requests.
+    if (string.IsNullOrWhiteSpace(userId))
+    {
+        return Unauthorized();
+    }
+
+    // Retrieve current savings progress.
+    var progress = await _progressService
+        .GetAllProgressAsync(userId);
+
+    // Identify the expected AJAX response.
+    Response.Headers["X-Savings-Progress"] = "1";
+
+    // Return only the savings progress content.
+    return PartialView("_ProgressContent", progress);
+}
 }
