@@ -85,7 +85,7 @@ public class BudgetCategoryController : Controller
     // GET: /BudgetCategory/Create - display the form to create a new budget category
     // [HttpGet] attribute indicates that this action responds to GET requests
     [HttpGet]
-    public async Task<IActionResult> Create()
+    public async Task<IActionResult> Create(int? budgetId)
     {
         // Get the logged-in user's ID
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -104,8 +104,21 @@ public class BudgetCategoryController : Controller
         ViewData["budgets"] = budgets.Where(b => b.UserId == userId);
         ViewData["categories"] = categories.Where(c => c.UserId == userId);
 
-        // Return the view for creating a new budget category
-        return View();
+        // Make sure the selected budget belongs to the logged-in user
+        if (budgetId.HasValue &&
+            !budgets.Any(b => b.BudgetId == budgetId.Value && b.UserId == userId))
+        {
+            return NotFound();
+        }
+
+        // Create a model with the selected budget ID
+        var budgetCategory = new BudgetCategory
+        {
+            BudgetId = budgetId ?? 0
+        };
+
+        // Return the view with the budget preselected
+        return View(budgetCategory);
     }
 
     // POST: /BudgetCategory/Create - handle the form submission to create a new budget category
@@ -191,8 +204,8 @@ public class BudgetCategoryController : Controller
         // Save the budget category using _budgetCategoryRepo.CreateAsync()
         await _budgetCategoryRepo.CreateAsync(budgetCategory);
         
-        // Redirect to Index
-        return RedirectToAction("Index", "BudgetCategory");
+        // Redirect to the associated budget's Details page
+        return RedirectToAction("Details", "Budget", new {id = budgetCategory});
         
     }
 
@@ -269,7 +282,7 @@ public class BudgetCategoryController : Controller
         await _budgetCategoryRepo.UpdateAsync(budgetId, categoryId, existingBudgetCategory);
 
         // Redirect to Index
-        return RedirectToAction("Index", "BudgetCategory");   
+        return RedirectToAction("Details", "Budget", new {id = budgetId});   
     }
 
     /* ----------------------------------------
@@ -346,10 +359,6 @@ public class BudgetCategoryController : Controller
         }
 
         // Redirect to Index
-        return RedirectToAction("Index", "BudgetCategory"); 
-
-
+        return RedirectToAction("Details", "Budget", new {id = budgetId}); 
     }
-
-
 }
