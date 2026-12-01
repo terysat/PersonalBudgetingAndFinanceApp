@@ -25,6 +25,11 @@
         <strong>Date:</strong> @Model.ExpenseDate
     </p>
 
+    @* Display the expense category *@
+    <p>
+        <strong>Category:</strong> @(Model.Category?.CategoryName ?? "Uncategorized")
+    </p>
+
     @* Display the expense description *@
     <p>
         <strong>Description:</strong> @Model.ExpenseDescription
@@ -41,14 +46,9 @@
     <input type="hidden" asp-for="ExpenseId" />
 
     @* Submit the form to ExpenseController's Delete POST method *@
-    <button type="submit" class="btn btn-danger">
-        <i class="bi bi-trash me-1"></i>
-        Delete Expense
-    </button>
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Delete Expense</button>
 
     @* Return to the expense list without deleting *@
-    <a asp-action="Index" class="btn btn-outline-secondary ms-2">
-        Cancel
-    </a>
+    <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
 
 </form>

@@ -20,6 +20,11 @@
         <strong>Date:</strong> @Model.ExpenseDate
     </p>
 
+    @* Display the expense category *@
+    <p>
+        <strong>Category:</strong> @(Model.Category?.CategoryName ?? "Uncategorized")
+    </p>
+
     @* Display the expense description *@
     <p>
         <strong>Description:</strong> @Model.ExpenseDescription
@@ -27,22 +32,10 @@
 </div>
 
 @* Link to the Edit GET method for this expense *@
-<a asp-action="Edit"
-   asp-route-id="@Model.ExpenseId"
-   class="btn btn-primary">
-    <i class="bi bi-pencil me-1"></i>
-    Edit
-</a>
+<a asp-action="Edit" asp-route-id="@Model.ExpenseId" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Edit</a>
 
 @* Link to the Delete GET method for this expense *@
-<a asp-action="Delete"
-   asp-route-id="@Model.ExpenseId"
-   class="btn btn-outline-danger">
-    <i class="bi bi-trash me-1"></i>
-    Delete Expense
-</a>
+<a asp-action="Delete"asp-route-id="@Model.ExpenseId" class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Delete Expense</a>
 
 @* Return to the expense list *@
-<a asp-action="Index" class="btn btn-outline-secondary">
-    Back to Expenses
-</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to Expenses</a>
