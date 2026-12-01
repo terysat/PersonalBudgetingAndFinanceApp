@@ -1,8 +1,26 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Welcome";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@* Welcome section *@
+<div class="text-center py-5">
+
+    @* Application heading and description *@
+    <h1 class="display-4">Welcome to BudgetTracker</h1>
+
+    <p class="lead">
+        Take control of your finances by tracking your income,
+        managing your expenses, creating monthly budgets,
+        and reaching your savings goals.
+    </p>
+
+    @* Login and Register buttons *@
+    <div class="mt-4">
+
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary btn-lg me-2">Login</a>
+
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-primary btn-lg">Register</a>
+
+    </div>
+
 </div>
