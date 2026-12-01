@@ -35,9 +35,9 @@ public class SavingsProgressViewModel
     public List<SavingsContributionViewModel> Contributions
         { get; set; } = new();
 
-    /* ==========================================
+    /*
                 PROGRESS CALCULATIONS
-       ========================================== */
+     */
 
     // Calculates the total amount saved.
     // Initial savings are included exactly once.
