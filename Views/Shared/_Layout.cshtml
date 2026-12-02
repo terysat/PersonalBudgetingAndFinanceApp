@@ -45,7 +45,14 @@
             <div class="container-fluid">
 
                 @* Application name and logo *@
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index"><i class="bi bi-bar-chart-fill me-2"></i>BudgetTracker</a>
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <i class="bi bi-bar-chart-fill me-2"></i>
+                    BudgetTracker
+
+                </a>
 
                 @* Mobile navigation toggle *@
                 <button class="navbar-toggler"
@@ -176,6 +183,28 @@
 
                             </li>
 
+                            @* ----------------------------------
+                               NEW - PART A:
+                               SPENDING INSIGHTS MOBILE NAVIGATION
+                               ---------------------------------- *@
+
+                            @* Allows mobile users to access
+                               spending insights, budget comparisons,
+                               and spending recommendations. *@
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                   asp-controller="SpendingInsights"
+                                   asp-action="Index">
+
+                                    Spending Insights
+
+                                </a>
+
+                            </li>
+
+                            @* END OF NEW PART A *@
+
                         </ul>
                     }
 
@@ -291,6 +320,26 @@
                         Spending Summary
 
                     </a>
+
+                    @* ----------------------------------
+                       NEW - PART B:
+                       SPENDING INSIGHTS DESKTOP SIDEBAR
+                       ---------------------------------- *@
+
+                    @* Spending Insights sidebar link.
+                       Displays spending recommendations,
+                       rising spending, high spending,
+                       and category budget comparisons. *@
+                    <a class="sidebar-link"
+                       asp-controller="SpendingInsights"
+                       asp-action="Index">
+
+                        <i class="bi bi-lightbulb me-2"></i>
+                        Spending Insights
+
+                    </a>
+
+                    @* END OF NEW PART B *@
 
                 </div>
 
