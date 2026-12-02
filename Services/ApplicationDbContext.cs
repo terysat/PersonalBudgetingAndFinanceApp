@@ -26,6 +26,11 @@ public class ApplicationDbContext : IdentityDbContext<User>
     {
         base.OnModelCreating(modelBuilder);
 
+        // Prevent users from creating duplicate budgets for the same month and year
+        modelBuilder.Entity<Budget>()
+            .HasIndex(b => new { b.UserId, b.Month, b.Year })
+            .IsUnique();
+
         // composite primary key for BudgetCategory (bc)
         // A BudgetCategory is uniquely identified by BOTH IDs
         modelBuilder.Entity<BudgetCategory>()

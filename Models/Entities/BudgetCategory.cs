@@ -4,8 +4,9 @@ namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 // class that connects budget and expense categories for budgets
 public class BudgetCategory
 {
-    // Budget category spending limit
-    [Range(typeof(decimal), "0.01", "999999999")]
+    // Budget category spending limit (a user can set a $0 spending limit on a category)
+    [Range(typeof(decimal), "0", "999999999.99",
+        ErrorMessage = "Budget amount cannot be negative.")]
     public decimal BudgetAmount {get; set;}
 
     /* ----------------------------------
@@ -16,12 +17,14 @@ public class BudgetCategory
 
     // Category -> BudgetCategory
     // Foreign key to Category
+    [Range(1, int.MaxValue, ErrorMessage = "Please select a category.")]
     public int CategoryId {get; set;}
     // Navigation property
     public Category? Category {get; set;}
 
     // Budget -> BudgetCategory
     // Foreign key to Budget
+    [Range(1, int.MaxValue, ErrorMessage = "Please select a budget.")]
     public int BudgetId {get; set;}
     // Navigation property
     public Budget? Budget {get; set;}

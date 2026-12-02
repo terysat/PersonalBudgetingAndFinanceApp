@@ -27,7 +27,7 @@ public class BudgetCategoryController : Controller
     }
 
     /* ----------------------------------------
-                    Read All/Read One
+                        INDEX
     ------------------------------------------- */
 
     // Index - display all budget categories for the logged-in user
@@ -52,6 +52,10 @@ public class BudgetCategoryController : Controller
         return View(userBudgetCategories);
 
     }
+
+    /* ----------------------------------------
+                        DETAILS
+    ------------------------------------------- */
 
     // Details - display one budget category
     public async Task<IActionResult> Details(int budgetId, int categoryId)
@@ -186,6 +190,24 @@ public class BudgetCategoryController : Controller
             ModelState.AddModelError("", "This category has already been added to this budget.");
         }
 
+        // Calculate the total amount already allocated to budget categories
+        decimal totalAllocated = budget.BudgetCategories
+            .Sum(bc => bc.BudgetAmount);
+
+        // Calculate the new total if this category is added
+        decimal newTotal = totalAllocated + budgetCategory.BudgetAmount;
+
+        // Calculate the remaining income available to allocate
+        decimal availableAmount = budget.ExpectedIncome - totalAllocated;
+
+        // Prevent allocations from exceeding expected income
+        if (newTotal > budget.ExpectedIncome)
+        {
+            ModelState.AddModelError("BudgetAmount",
+                $"This amount exceeds your available budget. " +
+                $"Available to allocate: {availableAmount:C}.");
+        }
+
         // Check if submitted information is valid
         if(!ModelState.IsValid)
         {
@@ -263,6 +285,38 @@ public class BudgetCategoryController : Controller
         if (existingBudgetCategory is null || existingBudgetCategory.Category?.UserId != userId || existingBudgetCategory.Budget?.UserId != userId)
         {
             return NotFound();
+        }
+
+        // The IDs are supplied through route parameters, not the bound model
+        ModelState.Remove(nameof(BudgetCategory.BudgetId));
+        ModelState.Remove(nameof(BudgetCategory.CategoryId));
+
+        // Retrieve the associated budget and its category allocations
+        var budget = await _budgetRepo.ReadAsync(budgetId);
+
+        // Make sure the budget exists and belongs to the logged-in user
+        if (budget is null || budget.UserId != userId)
+        {
+            return NotFound();
+        }
+
+        // Calculate total allocations, excluding the category being edited
+        decimal totalAllocated = budget.BudgetCategories
+            .Where(bc => bc.CategoryId != categoryId)
+            .Sum(bc => bc.BudgetAmount);
+
+        // Calculate the new total using the updated amount
+        decimal newTotal = totalAllocated + budgetCategory.BudgetAmount;
+
+        // Calculate the available amount
+        decimal availableAmount = budget.ExpectedIncome - totalAllocated;
+
+        // Prevent allocations from exceeding expected income
+        if (newTotal > budget.ExpectedIncome)
+        {
+            ModelState.AddModelError("BudgetAmount",
+                $"This amount exceeds your available budget. " +
+                $"Available to allocate: {availableAmount:C}.");
         }
 
         // Check if the submitted information is valid 

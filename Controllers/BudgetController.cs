@@ -137,6 +137,22 @@ public class BudgetController : Controller
             ModelState.AddModelError("Month", "Select a valid month");
         }
 
+        // Get all existing budgets
+        var budgets = await _budgetRepo.ReadAllAsync();
+
+        // Check if the user already has a budget for the selected month and year
+        bool budgetExists = budgets.Any(b =>
+            b.UserId == userId &&
+            b.Month == budget.Month &&
+            b.Year == budget.Year);
+
+        // Prevent duplicate monthly budgets
+        if (budgetExists)
+        {
+            ModelState.AddModelError("Month",
+                $"You already have a budget for {budget.Month} {budget.Year}.");
+        }
+
         // Check if submitted information is valid
         if (!ModelState.IsValid)
         {
@@ -230,10 +246,39 @@ public class BudgetController : Controller
         // Get the names of all 12 months
         var months = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.MonthNames.Take(12);
 
-        // CHeck if the selected month is valid
+        // Check if the selected month is valid
         if (!months.Contains(budget.Month))
         {
             ModelState.AddModelError("Month", "Select a valid month");
+        }
+
+        // Get all existing budgets
+        var budgets = await _budgetRepo.ReadAllAsync();
+
+        // Check if another budget exists for the selected month and year
+        bool budgetExists = budgets.Any(b =>
+            b.UserId == userId &&
+            b.Month == budget.Month &&
+            b.Year == budget.Year &&
+            b.BudgetId != id);
+
+        // Prevent duplicate monthly budgets
+        if (budgetExists)
+        {
+            ModelState.AddModelError("Month",
+                $"You already have a budget for {budget.Month} {budget.Year}.");
+        }
+
+        // Calculate the total amount already allocated to budget categories
+        decimal totalAllocated = existingBudget.BudgetCategories
+            .Sum(bc => bc.BudgetAmount);
+
+        // Prevent expected income from being reduced below existing allocations
+        if (budget.ExpectedIncome < totalAllocated)
+        {
+            ModelState.AddModelError("ExpectedIncome",
+                $"Expected income cannot be less than your existing " +
+                $"budget allocations of {totalAllocated:C}.");
         }
 
         // Check if submitted information is valid
