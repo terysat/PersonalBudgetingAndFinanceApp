@@ -8,18 +8,17 @@ public class SavingsGoalDto
 {
     // Every savings goal must have a name.
     [Required(ErrorMessage = "Goal name is required.")]
+    [StringLength(100)]
     public string GoalName { get; set; } = string.Empty;
 
     // The target savings amount must be greater than zero.
-    [Range(typeof(decimal), "0.01",
-        "79228162514264337593543950335",
-        ErrorMessage = "Goal amount must be greater than zero.")]
+    [Range(typeof(decimal), "0.01", "999999999999.99",
+        ErrorMessage = "Please enter a valid goal amount greater than zero.")]
     public decimal GoalAmount { get; set; }
 
     // The starting savings amount cannot be negative.
-    [Range(typeof(decimal), "0",
-        "79228162514264337593543950335",
-        ErrorMessage = "Initial amount cannot be negative.")]
+    [Range(typeof(decimal), "0", "999999999999.99",
+        ErrorMessage = "Please enter a valid, nonnegative initial amount.")]
     public decimal InitialAmount { get; set; }
 
     // A target completion date is required.
@@ -27,6 +26,7 @@ public class SavingsGoalDto
     public DateOnly? TargetDate { get; set; }
 
     // Optional description of the savings goal.
+    [StringLength(500)]
     public string? GoalDescription { get; set; }
 }
 

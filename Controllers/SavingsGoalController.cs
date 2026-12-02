@@ -1,4 +1,3 @@
-
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,19 +14,18 @@ public class SavingsGoalController : Controller
     private readonly ISavingsGoalRepository _repository;
 
     // Constructor receives the savings goal repository
-// through dependency injection.
-public SavingsGoalController(
-    ISavingsGoalRepository savingsGoalRepository)
-{
-   _repository = savingsGoalRepository;
-}
+    // through dependency injection.
+    public SavingsGoalController(
+        ISavingsGoalRepository savingsGoalRepository)
+    {
+    _repository = savingsGoalRepository;
+    }
 
     // Retrieves the ID of the currently authenticated user.
     // The user ID comes from Identity, not from a form.
     private string GetUserId()
     {
-        return User.FindFirstValue(
-            ClaimTypes.NameIdentifier)!;
+        return User.FindFirstValue(ClaimTypes.NameIdentifier)!;
     }
 
     // ==========================================
@@ -42,8 +40,7 @@ public SavingsGoalController(
         string userId = GetUserId();
 
         // Retrieve all savings goals belonging to that user.
-        var savingsGoals =
-            await _repository.ReadAllAsync(userId);
+        var savingsGoals = await _repository.ReadAllAsync(userId);
 
         // Pass the collection to the Index view.
         return View(savingsGoals);
@@ -84,7 +81,8 @@ public SavingsGoalController(
         // Initialize a new goal with today's date.
         var savingsGoal = new SavingsGoal
         {
-            TargetDate = DateOnly.FromDateTime(DateTime.Today)
+            // Default the target date to one month from today
+            TargetDate = DateOnly.FromDateTime(DateTime.Today.AddMonths(1))
         };
 
         // Display the Create view.
@@ -103,6 +101,14 @@ public SavingsGoalController(
         [Bind("GoalName,GoalAmount,InitialAmount,TargetDate,GoalDescription")]
         SavingsGoal savingsGoal)
     {
+        // Ensure the target date is in the future
+        if (savingsGoal.TargetDate <= DateOnly.FromDateTime(DateTime.Today))
+        {
+            ModelState.AddModelError(
+                nameof(SavingsGoal.TargetDate),
+                "The target date must be in the future.");
+        }
+        
         // Check whether the submitted data is valid.
         if (!ModelState.IsValid)
         {
@@ -208,8 +214,7 @@ public SavingsGoalController(
     public async Task<IActionResult> Delete(int id)
     {
         // Retrieve the goal selected for deletion.
-        var savingsGoal =
-            await _repository.ReadAsync(id, GetUserId());
+        var savingsGoal = await _repository.ReadAsync(id, GetUserId());
 
         // Return HTTP 404 if the record cannot be found.
         if (savingsGoal == null)
@@ -232,8 +237,7 @@ public SavingsGoalController(
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         // Attempt to delete the selected savings goal.
-        bool deleted =
-            await _repository.DeleteAsync(id, GetUserId());
+        bool deleted = await _repository.DeleteAsync(id, GetUserId());
 
         // Return HTTP 404 if the record no longer exists.
         if (!deleted)
