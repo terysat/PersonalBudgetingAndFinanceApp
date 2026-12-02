@@ -34,9 +34,9 @@
 
 @* Create a form that sends data to the Delete POST method *@
 <form asp-action="Delete"
-      asp-route-budgetId="@Model.BudgetId"
-      asp-route-categoryId="@Model.CategoryId"
-      method="post">
+    asp-route-budgetId="@Model.BudgetId"
+    asp-route-categoryId="@Model.CategoryId"
+    method="post">
 
     @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
     @Html.AntiForgeryToken()
@@ -46,13 +46,13 @@
 
     @* Submit the form to BudgetCategoryController's Delete POST method *@
     <button type="submit" class="btn btn-danger">
-        <i class="bi bi-trash me-1"></i>
-        Delete Budget Category
+        <i class="bi bi-trash me-1"></i>Delete Budget Category
     </button>
 
-    @* Return to the budget category list without deleting *@
-    <a asp-action="Index" class="btn btn-outline-secondary ms-2">
-        Cancel
-    </a>
+    @* Return to the associated budget without deleting *@
+    <a asp-controller="Budget"
+        asp-action="Details"
+        asp-route-id="@Model.BudgetId"
+        class="btn btn-outline-secondary ms-2">Cancel</a>
 
 </form>

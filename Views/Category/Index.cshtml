@@ -6,7 +6,7 @@
 }
 
 @* ----------------------------------
-   SECTION 1: PAGE HEADER
+            PAGE HEADER
    ---------------------------------- *@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -18,16 +18,48 @@
         </p>
     </div>
 
-    @* Link to Create GET method in CategoryController *@
-    <a asp-action="Create" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i>
-        Add Category
-    </a>
+    @* Category management buttons *@
+    <div class="d-flex flex-wrap gap-2">
 
+        @* Link to Create GET method in CategoryController *@
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Category
+        </a>
+
+        @* Form to add missing default categories *@
+        <form asp-action="AddDefaultCategories" method="post">
+
+            @* Security token to prevent CSRF attacks *@
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="btn btn-outline-primary">
+                <i class="bi bi-list-check me-1"></i>
+                Load Default Categories
+            </button>
+        </form>
+    </div>
 </div>
 
+@* Display confirmation after loading default categories *@
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+
+        <i class="bi bi-check-circle me-2"></i>
+        @message
+
+        <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+        </button>
+
+    </div>
+}
+
 @* ----------------------------------
-   SECTION 2: CATEGORY LIST
+            CATEGORY LIST
    ---------------------------------- *@
 
 @* Check if the user has any categories *@
@@ -79,20 +111,20 @@ else
                                     <div class="d-flex flex-wrap justify-content-center gap-2">
 
                                         <a asp-action="Details"
-                                           asp-route-id="@category.CategoryId"
-                                           class="btn btn-outline-secondary btn-sm">
+                                            asp-route-id="@category.CategoryId"
+                                            class="btn btn-outline-secondary btn-sm">
                                             Details
                                         </a>
 
                                         <a asp-action="Edit"
-                                           asp-route-id="@category.CategoryId"
-                                           class="btn btn-outline-primary btn-sm">
+                                            asp-route-id="@category.CategoryId"
+                                            class="btn btn-outline-primary btn-sm">
                                             Edit
                                         </a>
 
                                         <a asp-action="Delete"
-                                           asp-route-id="@category.CategoryId"
-                                           class="btn btn-outline-danger btn-sm">
+                                            asp-route-id="@category.CategoryId"
+                                            class="btn btn-outline-danger btn-sm">
                                             Delete
                                         </a>
 
@@ -111,8 +143,8 @@ else
 @* Return to the financial dashboard *@
 <div class="mt-4">
     <a asp-controller="Dashboard"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
+        asp-action="Index"
+        class="btn btn-outline-secondary">
         Back to Dashboard
     </a>
 </div>

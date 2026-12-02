@@ -103,7 +103,7 @@ public class BudgetController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create (
-        [Bind("BudgetName,Month,Year,ExpectedIncome")] Budget budget)
+        [Bind("Month,Year,ExpectedIncome")] Budget budget)
     {
         // Get the logged-in user's ID
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -121,6 +121,13 @@ public class BudgetController : Controller
         // This is necessary because the model state may have been validated before the UserId was set, leading to a validation error for a required field.
         ModelState.Remove("UserId");
 
+        // Automatically generate the budget name from the month and year
+        budget.BudgetName = $"{budget.Month} {budget.Year}";
+
+        // BudgetName was generated after model binding,
+        // so remove any previous validation errors for it
+        ModelState.Remove("BudgetName");
+
         // Get the names of all 12 months
         var months = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.MonthNames.Take(12);
 
@@ -128,6 +135,22 @@ public class BudgetController : Controller
         if (!months.Contains(budget.Month))
         {
             ModelState.AddModelError("Month", "Select a valid month");
+        }
+
+        // Get all existing budgets
+        var budgets = await _budgetRepo.ReadAllAsync();
+
+        // Check if the user already has a budget for the selected month and year
+        bool budgetExists = budgets.Any(b =>
+            b.UserId == userId &&
+            b.Month == budget.Month &&
+            b.Year == budget.Year);
+
+        // Prevent duplicate monthly budgets
+        if (budgetExists)
+        {
+            ModelState.AddModelError("Month",
+                $"You already have a budget for {budget.Month} {budget.Year}.");
         }
 
         // Check if submitted information is valid
@@ -180,7 +203,7 @@ public class BudgetController : Controller
     // [ValidateAntiForgeryToken] attribute helps prevent Cross-Site Request Forgery (CSRF) attacks
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, [Bind("BudgetId,BudgetName,Month,Year,ExpectedIncome")] Budget budget)
+    public async Task<IActionResult> Edit(int id, [Bind("BudgetId,Month,Year,ExpectedIncome")] Budget budget)
     {
         // Get the logged-in user's ID
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -213,13 +236,49 @@ public class BudgetController : Controller
         // This is necessary because the model state may have been validated before the UserId was set, leading to a validation error for a required field.
         ModelState.Remove("UserId");
 
+        // Automatically generate the budget name from the month and year
+        budget.BudgetName = $"{budget.Month} {budget.Year}";
+
+        // BudgetName was generated after model binding,
+        // so remove any previous validation errors for it
+        ModelState.Remove("BudgetName");
+
         // Get the names of all 12 months
         var months = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.MonthNames.Take(12);
 
-        // CHeck if the selected month is valid
+        // Check if the selected month is valid
         if (!months.Contains(budget.Month))
         {
             ModelState.AddModelError("Month", "Select a valid month");
+        }
+
+        // Get all existing budgets
+        var budgets = await _budgetRepo.ReadAllAsync();
+
+        // Check if another budget exists for the selected month and year
+        bool budgetExists = budgets.Any(b =>
+            b.UserId == userId &&
+            b.Month == budget.Month &&
+            b.Year == budget.Year &&
+            b.BudgetId != id);
+
+        // Prevent duplicate monthly budgets
+        if (budgetExists)
+        {
+            ModelState.AddModelError("Month",
+                $"You already have a budget for {budget.Month} {budget.Year}.");
+        }
+
+        // Calculate the total amount already allocated to budget categories
+        decimal totalAllocated = existingBudget.BudgetCategories
+            .Sum(bc => bc.BudgetAmount);
+
+        // Prevent expected income from being reduced below existing allocations
+        if (budget.ExpectedIncome < totalAllocated)
+        {
+            ModelState.AddModelError("ExpectedIncome",
+                $"Expected income cannot be less than your existing " +
+                $"budget allocations of {totalAllocated:C}.");
         }
 
         // Check if submitted information is valid

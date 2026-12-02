@@ -213,11 +213,28 @@ public class BudgetApiController : ControllerBase
             return BadRequest("Select a valid month.");
         }
 
+        // Get all existing budgets
+        var budgets = await _budgetRepo.ReadAllAsync();
+
+        // Check if the user already has a budget for the selected month and year
+        bool budgetExists = budgets.Any(b =>
+            b.UserId == userId &&
+            b.Month == newBudget.Month &&
+            b.Year == newBudget.Year);
+
+        // Prevent duplicate monthly budgets
+        if (budgetExists)
+        {
+            return Conflict(
+                $"You already have a budget for {newBudget.Month} {newBudget.Year}.");
+        }
+
 
         // Create a Budget entity using the request information
         var budget = new Budget
         {
-            BudgetName = newBudget.BudgetName,
+            // Automatically generate the budget name
+            BudgetName = $"{newBudget.Month} {newBudget.Year}",
             Month = newBudget.Month,
             Year = newBudget.Year,
             ExpectedIncome = newBudget.ExpectedIncome,
@@ -274,9 +291,37 @@ public class BudgetApiController : ControllerBase
             return BadRequest("Select a valid month.");
         }
 
+        // Get all existing budgets
+        var budgets = await _budgetRepo.ReadAllAsync();
+
+        // Check if another budget exists for the selected month and year
+        bool budgetExists = budgets.Any(b =>
+            b.UserId == userId &&
+            b.Month == updatedBudget.Month &&
+            b.Year == updatedBudget.Year &&
+            b.BudgetId != id);
+
+        // Prevent duplicate monthly budgets
+        if (budgetExists)
+        {
+            return Conflict(
+                $"You already have a budget for {updatedBudget.Month} {updatedBudget.Year}.");
+        }
+
+        // Calculate the total amount already allocated to budget categories
+        decimal totalAllocated = budget.BudgetCategories
+            .Sum(bc => bc.BudgetAmount);
+
+        // Prevent expected income from being reduced below existing allocations
+        if (updatedBudget.ExpectedIncome < totalAllocated)
+        {
+            return BadRequest(
+                $"Expected income cannot be less than your existing " +
+                $"budget allocations of {totalAllocated:C}.");
+        }
 
         // Update the budget properties with the new information
-        budget.BudgetName = updatedBudget.BudgetName;
+        budget.BudgetName = $"{updatedBudget.Month} {updatedBudget.Year}";
         budget.Month = updatedBudget.Month;
         budget.Year = updatedBudget.Year;
         budget.ExpectedIncome = updatedBudget.ExpectedIncome;

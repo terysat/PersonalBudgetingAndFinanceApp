@@ -87,23 +87,16 @@ else
                                     <div class="d-flex flex-wrap justify-content-center gap-2">
 
                                         <a asp-action="Details"
-                                           asp-route-id="@budget.BudgetId"
-                                           class="btn btn-outline-secondary btn-sm">
-                                            Details
-                                        </a>
+                                            asp-route-id="@budget.BudgetId"
+                                            class="btn btn-outline-secondary btn-sm">Details</a>
 
                                         <a asp-action="Edit"
-                                           asp-route-id="@budget.BudgetId"
-                                           class="btn btn-outline-primary btn-sm">
-                                            Edit
-                                        </a>
+                                            asp-route-id="@budget.BudgetId"
+                                            class="btn btn-outline-primary btn-sm">Edit</a>
 
                                         <a asp-action="Delete"
-                                           asp-route-id="@budget.BudgetId"
-                                           class="btn btn-outline-danger btn-sm">
-                                            Delete
-                                        </a>
-
+                                            asp-route-id="@budget.BudgetId"
+                                            class="btn btn-outline-danger btn-sm">Delete</a>
                                     </div>
                                 </td>
                             </tr>
@@ -119,8 +112,6 @@ else
 @* Return to the financial dashboard *@
 <div class="mt-4">
     <a asp-controller="Dashboard"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
-        Back to Dashboard
-    </a>
+        asp-action="Index"
+        class="btn btn-outline-secondary">Back to Dashboard</a>
 </div>

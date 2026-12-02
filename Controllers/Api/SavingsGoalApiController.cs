@@ -116,6 +116,15 @@ public class SavingsGoalApiController : ControllerBase
     public async Task<ActionResult<SavingsGoalResponseDto>> Create(
         [FromBody] SavingsGoalDto dto)
     {
+        // Ensure the target date is in the future.
+        if (!dto.TargetDate.HasValue ||
+            dto.TargetDate.Value <= DateOnly.FromDateTime(DateTime.Today))
+        {
+            ModelState.AddModelError(
+                nameof(dto.TargetDate),
+                "The target date must be in the future.");
+        }
+
         // Return HTTP 400 if validation fails.
         if (!ModelState.IsValid)
         {
@@ -161,6 +170,17 @@ public class SavingsGoalApiController : ControllerBase
         int id,
         [FromBody] SavingsGoalDto dto)
     {
+
+        // Ensure a valid target date was provided.
+        if (!dto.TargetDate.HasValue ||
+            dto.TargetDate.Value == default)
+        {
+            ModelState.AddModelError(
+                nameof(dto.TargetDate),
+                "Please enter a valid target date.");
+        }
+
+
         // Return HTTP 400 if validation fails.
         if (!ModelState.IsValid)
         {

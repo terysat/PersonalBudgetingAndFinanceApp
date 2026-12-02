@@ -27,8 +27,8 @@
 
 @* Load the existing custom savings progress styling. *@
 <link rel="stylesheet"
-      href="~/css/savings-progress.css"
-      asp-append-version="true" />
+    href="~/css/savings-progress.css"
+    asp-append-version="true" />
 
 @* ----------------------------------
    SECTION 1: PAGE HEADER
@@ -62,7 +62,7 @@
 </p>
 
 @* ----------------------------------
-   SECTION 2: GOAL COMPLETION
+            GOAL COMPLETION
    ---------------------------------- *@
 
 @* Display the main progress information. *@
@@ -82,14 +82,14 @@
 
     @* Display the calculated progress bar. *@
     <div class="progress savings-progress-bar mb-4"
-         role="progressbar"
-         aria-label="Savings goal completion"
-         aria-valuenow="@Model.ProgressBarPercent.ToString(CultureInfo.InvariantCulture)"
-         aria-valuemin="0"
-         aria-valuemax="100">
+        role="progressbar"
+        aria-label="Savings goal completion"
+        aria-valuenow="@Model.ProgressBarPercent.ToString(CultureInfo.InvariantCulture)"
+        aria-valuemin="0"
+        aria-valuemax="100">
 
         <div class="progress-bar @progressClass"
-             style="width: @progressWidth">
+            style="width: @progressWidth">
         </div>
 
     </div>
@@ -201,7 +201,7 @@
 </div>
 
 @* ----------------------------------
-   SECTION 3: PROGRESS CALCULATIONS
+        PROGRESS CALCULATIONS
    ---------------------------------- *@
 
 @* Display the calculations used for the progress information. *@
@@ -258,7 +258,75 @@
 </div>
 
 @* ----------------------------------
-   SECTION 4: CONTRIBUTION HISTORY
+        ADD SAVINGS CONTRIBUTION
+   ---------------------------------- *@
+
+<div class="savings-goal-card mb-4">
+
+    <h3 class="h5 mb-3">Add Contribution</h3>
+
+    <form id="contributionForm" method="post">
+
+        @* Identify the savings goal receiving the contribution *@
+        <input type="hidden"
+            id="savingsGodlId"
+            value="@Model.SavingsGoalId" />
+
+            @* Contribution amount *@
+        <div class="mb-3">
+            <label for="contributionAmount" class="form-label">
+                Amount ($)
+            </label>
+
+            <input type="number"
+                id="contributionAmount"
+                class="form-control"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required />
+        </div>
+
+        @* Contribution date *@
+        <div class="mb-3">
+            <label for="contributionDate" class="form-label">
+                Date
+            </label>
+
+            <input type="date"
+                id="contributionDate"
+                class="form-control"
+                value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                required />
+        </div>
+
+        @* Optional contribution description *@
+        <div class="mb-3">
+            <label for="contributionDescription" class="form-label">
+                Description (Optional)
+            </label>
+
+            <textarea id="contributionDescription"
+                class="form-control"
+                placeholder="Example: Paycheck savings"
+                rows="3"></textarea>
+        </div>
+
+        @* Display success or error messages *@
+        <div id="contributionMessage" role="status"></div>
+
+        @* Submit the contribution *@
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Contribution
+        </button>
+
+    </form>
+
+</div>
+
+@* ----------------------------------
+        CONTRIBUTION HISTORY
    ---------------------------------- *@
 
 <div class="savings-goal-card mb-4">
@@ -354,43 +422,37 @@
 
 </div>
 
-@* ----------------------------------
-   SECTION 5: NAVIGATION
-   ---------------------------------- *@
+@* -----------------------------------
+                NAVIGATION
+   ----------------------------------- *@
 
 @* Navigation buttons for existing savings goal actions. *@
 <div class="d-flex flex-wrap gap-2">
 
     @* Return to the Savings Progress Index page. *@
-    <a asp-action="Index"
-       class="btn btn-outline-secondary">
-        Back to Savings Progress
-    </a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to Savings Progress</a>
 
     @* Edit the selected savings goal. *@
     <a asp-controller="SavingsGoal"
-       asp-action="Edit"
-       asp-route-id="@Model.SavingsGoalId"
-       class="btn btn-primary">
-        <i class="bi bi-pencil me-1"></i>
-        Edit Savings Goal
+        asp-action="Edit"
+        asp-route-id="@Model.SavingsGoalId"
+        class="btn btn-primary">
+        <i class="bi bi-pencil me-1"></i>Edit Savings Goal
     </a>
 
     @* View the original savings goal details. *@
     <a asp-controller="SavingsGoal"
-       asp-action="Details"
-       asp-route-id="@Model.SavingsGoalId"
-       class="btn btn-outline-primary">
-        Savings Goal Details
+        asp-action="Details"
+        asp-route-id="@Model.SavingsGoalId"
+        class="btn btn-outline-primary">Savings Goal Details
     </a>
 
     @* Open the delete confirmation page. *@
     <a asp-controller="SavingsGoal"
-       asp-action="Delete"
-       asp-route-id="@Model.SavingsGoalId"
-       class="btn btn-outline-danger">
-        <i class="bi bi-trash me-1"></i>
-        Delete Savings Goal
+        asp-action="Delete"
+        asp-route-id="@Model.SavingsGoalId"
+        class="btn btn-outline-danger">
+        <i class="bi bi-trash me-1"></i>Delete Savings Goal
     </a>
 
 </div>

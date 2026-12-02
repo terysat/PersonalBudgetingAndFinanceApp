@@ -20,13 +20,9 @@
     </div>
 
     @* Link to the Create GET method in ExpenseController *@
-    <a asp-action="Create" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i>
-        Add Expense
-    </a>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Expense</a>
 
 </div>
-
 
 @* ----------------------------------
    SECTION 2: EXPENSE LIST
@@ -41,9 +37,7 @@
 
         <p>You have not added any expense records yet.</p>
 
-        <a asp-action="Create" class="btn btn-primary">
-            Add Your First Expense
-        </a>
+        <a asp-action="Create" class="btn btn-primary">Add Your First Expense</a>
     </div>
 }
 else
@@ -65,6 +59,7 @@ else
                         <tr>
                             <th>Date</th>
                             <th>Amount</th>
+                            <th>Category</th>
                             <th>Description</th>
                             <th class="text-center">Actions</th>
                         </tr>
@@ -83,6 +78,9 @@ else
                                     @expense.ExpenseAmount.ToString("C")
                                 </td>
 
+                                @* Display the expense category *@
+                                <td>@(expense.Category?.CategoryName ?? "Uncategorized")</td>
+
                                 @* Display the expense description *@
                                 <td>@expense.ExpenseDescription</td>
 
@@ -90,25 +88,9 @@ else
                                 <td class="text-center">
 
                                     <div class="d-flex flex-wrap justify-content-center gap-2">
-
-                                        <a asp-action="Details"
-                                           asp-route-id="@expense.ExpenseId"
-                                           class="btn btn-outline-secondary btn-sm">
-                                            Details
-                                        </a>
-
-                                        <a asp-action="Edit"
-                                           asp-route-id="@expense.ExpenseId"
-                                           class="btn btn-outline-primary btn-sm">
-                                            Edit
-                                        </a>
-
-                                        <a asp-action="Delete"
-                                           asp-route-id="@expense.ExpenseId"
-                                           class="btn btn-outline-danger btn-sm">
-                                            Delete
-                                        </a>
-
+                                        <a asp-action="Details" asp-route-id="@expense.ExpenseId" class="btn btn-outline-secondary btn-sm">Details</a>
+                                        <a asp-action="Edit" asp-route-id="@expense.ExpenseId" class="btn btn-outline-primary btn-sm">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@expense.ExpenseId" class="btn btn-outline-danger btn-sm">Delete</a>
                                     </div>
 
                                 </td>
@@ -140,9 +122,7 @@ else
 
 @* Return to the financial dashboard *@
 <div class="mt-4">
-    <a asp-controller="Dashboard"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
-        Back to Dashboard
-    </a>
+    <a asp-controller="Dashboard" 
+        asp-action="Index" 
+        class="btn btn-outline-secondary">Back to Dashboard</a>
 </div>

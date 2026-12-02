@@ -1,259 +1,630 @@
+@using System.Globalization
+@model PersonalBudgetingAndFinanceApp.Models.ViewModels.DashboardViewModel
 
-@* Define the model this View will use *@
-@model PersonalBudgetingAndFinanceApp.Models.Entities.User
-
-@* Set the browser tab title *@
 @{
     ViewData["Title"] = "Dashboard";
+
+    // Retrieve the selected month's name
+    string monthName = CultureInfo.InvariantCulture.DateTimeFormat
+        .GetMonthName(Model.SelectedMonth);
+
+    // Prevent the budget progress bar from exceeding 100%
+    string budgetProgressWidth = Math.Clamp(Model.BudgetPercentage, 0m, 100m)
+        .ToString(CultureInfo.InvariantCulture) + "%";
 }
 
-@* Calculate the user's financial totals *@
-@{
-    var totalIncome = Model.Incomes.Sum(i => i.IncomeAmount);
-    var totalExpenses = Model.Expenses.Sum(e => e.ExpenseAmount);
-    var balance = totalIncome - totalExpenses;
-}
+@* ----------------------------------------
+            SECTION 1: PAGE HEADER
+------------------------------------------- *@
 
-@* ----------------------------------
-   SECTION 1: DASHBOARD HEADER
-   ---------------------------------- *@
+<div class="mb-4">
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h2 class="mb-1">Dashboard</h2>
 
-    <div>
-        @* Welcome the logged-in user *@
-        <h2 class="fw-bold mb-1">Dashboard</h2>
+    @* Welcome the user by name if available *@
+    <p class="text-muted mb-0">
+        @if (!string.IsNullOrWhiteSpace(Model.FirstName))
+        {
+            <span>Welcome back, @Model.FirstName!</span>
+        }
+        else
+        {
+            <span>Welcome back!</span>
+        }
+        Here's your financial overview.
+    </p>
+</div>
 
-        <p class="text-muted mb-0">
-            Welcome back, @Model.FirstName!
-            Here's your financial overview.
-        </p>
+@* ----------------------------------------
+            MONTH AND YEAR FILTER
+------------------------------------------- *@
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <form asp-action="Index" method="get">
+
+            <div class="row align-items-end g-3">
+
+                @* Month selection *@
+                <div class="col-md-4">
+
+                    <label for="month" class="form-label">Month</label>
+
+                    <select id="month" name="month" class="form-select">
+
+                        @for (int month = 1; month <= 12; month++)
+                        {
+                            <option value="@month"
+                                selected="@(month == Model.SelectedMonth)">
+                                @CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(month)
+                            </option>
+                        }
+
+                    </select>
+                </div>
+
+                @* Year selection *@
+                <div class="col-md-4">
+                    <label for="year" class="form-label">Year</label>
+
+                    <input type="number"
+                        id="year"
+                        name="year"
+                        value="@Model.SelectedYear"
+                        min="2000"
+                        max="2100"
+                        class="form-control"
+                        required />
+
+                </div>
+
+                @* Filter and reset buttons *@
+                <div class="col-md-4">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-funnel me-1"></i>
+                        Apply Filter
+                    </button>
+
+                    <a asp-action="Index"
+                        class="btn btn-outline-secondary">
+                        Current Month
+                    </a>
+                </div>
+            </div>
+        </form>
     </div>
-
-    @* Link to create a new expense *@
-    <a asp-controller="Expense"
-       asp-action="Create"
-       class="btn btn-primary">
-
-        <i class="bi bi-plus-lg me-1"></i>
-        Add Expense
-    </a>
-
 </div>
 
 
-@* ----------------------------------
-   SECTION 2: FINANCIAL SUMMARY CARDS
-   ---------------------------------- *@
+@* ----------------------------------------
+            FINANCIAL OVERVIEW
+------------------------------------------- *@
+
+<h4 class="mb-3">@monthName @Model.SelectedYear Overview</h4>
 
 <div class="row g-3 mb-4">
 
-    @* Total Income Card *@
-    <div class="col-12 col-md-6 col-xl-4">
+    @* Total monthly income *@
+    <div class="col-md-4">
+
         <div class="card shadow-sm h-100">
-            <div class="card-body p-4">
+            <div class="card-body">
 
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="text-muted mb-0">Total Income</h6>
+                <h6 class="text-muted">
+                    <i class="bi bi-cash-stack me-2"></i>
+                    Total Income
+                </h6>
 
-                    <i class="bi bi-cash-stack fs-4 text-success"></i>
-                </div>
-
-                <h3 class="fw-bold mb-0">
-                    @totalIncome.ToString("C")
+                <h3 class="text-success">
+                    @Model.TotalIncome.ToString("C")
                 </h3>
+
+                <a asp-controller="Income"
+                    asp-action="Index"
+                    asp-route-month="@Model.SelectedMonth"
+                    asp-route-year="@Model.SelectedYear">
+                    View Income
+                </a>
 
             </div>
         </div>
+
     </div>
 
-    @* Total Expenses Card *@
-    <div class="col-12 col-md-6 col-xl-4">
+    @* Total monthly expenses *@
+    <div class="col-md-4">
+
         <div class="card shadow-sm h-100">
-            <div class="card-body p-4">
+            <div class="card-body">
 
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="text-muted mb-0">Total Expenses</h6>
+                <h6 class="text-muted">
+                    <i class="bi bi-receipt me-2"></i>
+                    Total Expenses
+                </h6>
 
-                    <i class="bi bi-receipt fs-4 text-danger"></i>
-                </div>
-
-                <h3 class="fw-bold mb-0">
-                    @totalExpenses.ToString("C")
+                <h3 class="text-danger">
+                    @Model.TotalExpenses.ToString("C")
                 </h3>
+
+                <a asp-controller="Expense"
+                    asp-action="Index"
+                    asp-route-month="@Model.SelectedMonth"
+                    asp-route-year="@Model.SelectedYear">
+                    View Expenses
+                </a>
 
             </div>
         </div>
+
     </div>
 
-    @* Remaining Balance Card *@
-    <div class="col-12 col-md-6 col-xl-4">
+    @* Monthly net cash flow *@
+    <div class="col-md-4">
+
         <div class="card shadow-sm h-100">
-            <div class="card-body p-4">
+            <div class="card-body">
 
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="text-muted mb-0">Remaining Balance</h6>
+                <h6 class="text-muted">
+                    <i class="bi bi-wallet2 me-2"></i>
+                    Net Cash Flow
+                </h6>
 
-                    <i class="bi bi-wallet2 fs-4"
-                       style="color: var(--primary-blue);"></i>
-                </div>
+                <h3 class="@(Model.NetCashFlow < 0
+                    ? "text-danger" : "text-success")">
+                    @Model.NetCashFlow.ToString("C")
 
-                <h3 class="fw-bold mb-0">
-                    @balance.ToString("C")
                 </h3>
 
+                <small class="text-muted">
+                    Income minus expenses
+                </small>
             </div>
         </div>
     </div>
-
 </div>
 
 
-@* ----------------------------------
-   SECTION 3: FINANCIAL RECORD COUNTS
-   ---------------------------------- *@
-
-<div class="row g-3 mb-4">
-
-    @* Total Budgets *@
-    <div class="col-12 col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body text-center p-4">
-
-                <i class="bi bi-wallet2 fs-3"
-                   style="color: var(--primary-blue);"></i>
-
-                <h3 class="fw-bold mt-2">
-                    @Model.Budgets.Count
-                </h3>
-
-                <p class="text-muted mb-0">Total Budgets</p>
-
-            </div>
-        </div>
-    </div>
-
-    @* Total Savings Goals *@
-    <div class="col-12 col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body text-center p-4">
-
-                <i class="bi bi-piggy-bank fs-3"
-                   style="color: var(--primary-blue);"></i>
-
-                <h3 class="fw-bold mt-2">
-                    @Model.SavingsGoals.Count
-                </h3>
-
-                <p class="text-muted mb-0">Savings Goals</p>
-
-            </div>
-        </div>
-    </div>
-
-    @* Total Categories *@
-    <div class="col-12 col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body text-center p-4">
-
-                <i class="bi bi-tags fs-3"
-                   style="color: var(--primary-blue);"></i>
-
-                <h3 class="fw-bold mt-2">
-                    @Model.Categories.Count
-                </h3>
-
-                <p class="text-muted mb-0">Total Categories</p>
-
-            </div>
-        </div>
-    </div>
-
-</div>
-
-
-@* ----------------------------------
-   SECTION 4: MANAGE FINANCES
-   ---------------------------------- *@
+@* ----------------------------------------
+                BUDGET OVERVIEW
+------------------------------------------- *@
 
 <div class="card shadow-sm mb-4">
 
-    <div class="card-body p-4">
+    <div class="card-header">
 
-        <h4 class="fw-bold mb-3">Manage My Finances</h4>
+        <h5 class="mb-0">
+            <i class="bi bi-wallet2 me-2"></i>
+            Monthly Budget
+        </h5>
 
-        <p class="text-muted">
-            Quickly access and manage your financial records.
-        </p>
+    </div>
 
-        <div class="row g-3">
+    <div class="card-body">
 
-            @* Income Page *@
-            <div class="col-12 col-md-6 col-lg-4">
+        @* Check whether a budget exists for the selected period *@
+        @if (Model.CurrentBudget is null)
+        {
+            <p class="text-muted">
+                You have not created a budget for
+                @monthName @Model.SelectedYear.
+            </p>
+
+            <a asp-controller="Budget"
+                asp-action="Create"
+                class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i>
+                Create Budget
+            </a>
+        }
+        else
+        {
+            <div class="row g-3 mb-3">
+
+                <div class="col-md-3">
+                    <small class="text-muted">Expected Income</small>
+                    <h5>@Model.CurrentBudget.ExpectedIncome.ToString("C")</h5>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Budgeted Amount</small>
+                    <h5>@Model.TotalBudgeted.ToString("C")</h5>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Actual Spending</small>
+                    <h5>@Model.TotalExpenses.ToString("C")</h5>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Remaining Budget</small>
+
+                    <h5 class="@(Model.RemainingBudget < 0
+                        ? "text-danger" : "text-success")">
+                        @Model.RemainingBudget.ToString("C")
+                    </h5>
+                </div>
+
+            </div>
+
+            @* Display overall budget progress *@
+            @if (Model.TotalBudgeted > 0)
+            {
+                <div class="progress mb-2" style="height: 20px;">
+
+                    <div class="progress-bar @(Model.BudgetPercentage > 100
+                         ? "bg-danger" : "bg-primary")"
+                         style="width: @budgetProgressWidth">
+                    </div>
+
+                </div>
+
+                <p class="text-muted">
+                    @Model.BudgetPercentage.ToString("F1")% of planned
+                    spending used.
+                </p>
+            }
+            else
+            {
+                <p class="text-muted">
+                    No spending limits have been allocated to this budget.
+                </p>
+            }
+
+            <a asp-controller="Budget"
+                asp-action="Details"
+                asp-route-id="@Model.CurrentBudget.BudgetId"
+                class="btn btn-outline-primary">
+                View Budget Details
+            </a>
+        }
+
+    </div>
+
+</div>
+
+
+@* ----------------------------------------
+            BUDGET NOTIFICATIONS
+------------------------------------------- *@
+
+@if (Model.BudgetWarnings.Any())
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="bi bi-bell me-2"></i>
+                Budget Notifications
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            @foreach (var warning in Model.BudgetWarnings)
+            {
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    @warning
+                </div>
+            }
+        </div>
+    </div>
+}
+
+
+@* ----------------------------------------
+            SPENDING BY CATEGORY
+------------------------------------------- *@
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header">
+
+        <h5 class="mb-0">
+            <i class="bi bi-pie-chart me-2"></i>
+            Spending by Category
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        @if (Model.TotalExpenses == 0)
+        {
+            <p class="text-muted mb-0">
+                No expenses have been recorded for this period.
+            </p>
+        }
+        else
+        {
+            @foreach (var category in Model.CategorySpending
+                .Where(c => c.TotalSpent > 0))
+            {
+                // Format percentage for the CSS progress bar
+                string spendingWidth = Math.Clamp(
+                    category.SpendingPercentage, 0m, 100m)
+                    .ToString(CultureInfo.InvariantCulture) + "%";
+
+                <div class="mb-3">
+
+                    <div class="d-flex justify-content-between">
+
+                        <span class="fw-bold">
+                            @category.CategoryName
+                        </span>
+
+                        <span>
+                            @category.TotalSpent.ToString("C")
+                            (@category.SpendingPercentage.ToString("F1")%)
+                        </span>
+
+                    </div>
+
+                    <div class="progress mt-2"
+                         style="height: 12px;">
+
+                        <div class="progress-bar @(category.IsOverBudget
+                             ? "bg-danger" : "bg-primary")"
+                             style="width: @spendingWidth">
+
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted">
+
+                        @category.ExpenseCount expense(s)
+
+                        @if (category.BudgetAmount.HasValue)
+                        {
+                            <span>
+                                | Budget:
+                                @category.BudgetAmount.Value.ToString("C")
+                            </span>
+                        }
+
+                    </small>
+
+                </div>
+            }
+        }
+
+        <a asp-controller="Category"
+            asp-action="Index"
+            class="btn btn-outline-primary mt-2">
+            View Categories
+        </a>
+
+    </div>
+
+</div>
+
+
+@* ----------------------------------------
+            SPENDING INSIGHTS
+------------------------------------------- *@
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header">
+
+        <h5 class="mb-0">
+            <i class="bi bi-lightbulb me-2"></i>
+            Spending Insights
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        @foreach (var insight in Model.SpendingInsights)
+        {
+            <div class="border-bottom pb-2 mb-3">
+
+                <p class="mb-0">
+                    <i class="bi bi-info-circle me-2"></i>
+                    @insight
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+@* ----------------------------------------
+            RECENT TRANSACTIONS
+------------------------------------------- *@
+
+<div class="row g-3 mb-4">
+
+    @* Recent income records *@
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-header d-flex
+                justify-content-between align-items-center">
+
+                <h5 class="mb-0">Recent Income</h5>
+
                 <a asp-controller="Income"
-                   asp-action="Index"
-                   class="btn btn-outline-primary w-100">
-
-                    <i class="bi bi-cash-stack me-2"></i>
-                    My Income
+                    asp-action="Create"
+                    class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Add Income
                 </a>
+
             </div>
 
-            @* Expenses Page *@
-            <div class="col-12 col-md-6 col-lg-4">
-                <a asp-controller="Expense"
-                   asp-action="Index"
-                   class="btn btn-outline-primary w-100">
+            <div class="card-body">
 
-                    <i class="bi bi-receipt me-2"></i>
-                    My Expenses
+                @if (!Model.RecentIncome.Any())
+                {
+                    <p class="text-muted">
+                        No income recorded for this period.
+                    </p>
+                }
+                else
+                {
+                    @foreach (var income in Model.RecentIncome)
+                    {
+                        <div class="d-flex justify-content-between
+                            align-items-center border-bottom pb-2 mb-3">
+
+                            <div>
+
+                                <a asp-controller="Income"
+                                    asp-action="Details"
+                                    asp-route-id="@income.IncomeId"
+                                    class="fw-bold">
+                                    @income.IncomeSource
+                                </a>
+
+                                <br />
+
+                                <small class="text-muted">
+                                    @income.IncomeDate
+                                </small>
+
+                            </div>
+
+                            <span class="text-success fw-bold">
+                                +@income.IncomeAmount.ToString("C")
+                            </span>
+
+                        </div>
+                    }
+                }
+
+                <a asp-controller="Income"
+                    asp-action="Index"
+                    asp-route-month="@Model.SelectedMonth"
+                    asp-route-year="@Model.SelectedYear"
+                    class="btn btn-outline-secondary btn-sm">
+                    View Income Records
                 </a>
-            </div>
 
-            @* Budgets Page *@
-            <div class="col-12 col-md-6 col-lg-4">
-                <a asp-controller="Budget"
-                   asp-action="Index"
-                   class="btn btn-outline-primary w-100">
-
-                    <i class="bi bi-wallet2 me-2"></i>
-                    My Budgets
-                </a>
-            </div>
-
-            @* Savings Goals Page *@
-            <div class="col-12 col-md-6 col-lg-4">
-                <a asp-controller="SavingsGoal"
-                   asp-action="Index"
-                   class="btn btn-outline-primary w-100">
-
-                    <i class="bi bi-piggy-bank me-2"></i>
-                    My Savings Goals
-                </a>
-            </div>
-
-            @* Categories Page *@
-            <div class="col-12 col-md-6 col-lg-4">
-                <a asp-controller="Category"
-                   asp-action="Index"
-                   class="btn btn-outline-primary w-100">
-
-                    <i class="bi bi-tags me-2"></i>
-                    My Categories
-                </a>
-            </div>
-
-            @* User Profile Page *@
-            <div class="col-12 col-md-6 col-lg-4">
-                <a asp-controller="User"
-                   asp-action="Details"
-                   class="btn btn-outline-primary w-100">
-
-                    <i class="bi bi-person-circle me-2"></i>
-                    My Profile
-                </a>
             </div>
 
         </div>
+
+    </div>
+
+
+    @* Recent expense records *@
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-header d-flex
+                justify-content-between align-items-center">
+
+                <h5 class="mb-0">Recent Expenses</h5>
+
+                <a asp-controller="Expense"
+                    asp-action="Create"
+                    class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Add Expense
+                </a>
+
+            </div>
+
+            <div class="card-body">
+
+                @if (!Model.RecentExpenses.Any())
+                {
+                    <p class="text-muted">
+                        No expenses recorded for this period.
+                    </p>
+                }
+                else
+                {
+                    @foreach (var expense in Model.RecentExpenses)
+                    {
+                        // Retrieve the category name from the dashboard
+                        var categoryName = Model.CategorySpending
+                            .FirstOrDefault(c =>
+                                c.CategoryId == expense.CategoryId)
+                            ?.CategoryName ?? "Uncategorized";
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center border-bottom
+                                    pb-2 mb-3">
+
+                            <div>
+
+                                <a asp-controller="Expense"
+                                    asp-action="Details"
+                                    asp-route-id="@expense.ExpenseId"
+                                    class="fw-bold">
+                                    @categoryName
+                                </a>
+
+                                <br />
+
+                                <small class="text-muted">
+                                    @expense.ExpenseDate
+                                </small>
+
+                            </div>
+
+                            <span class="text-danger fw-bold">
+                                -@expense.ExpenseAmount.ToString("C")
+                            </span>
+
+                        </div>
+                    }
+                }
+                <a asp-controller="Expense"
+                    asp-action="Index"
+                    asp-route-month="@Model.SelectedMonth"
+                    asp-route-year="@Model.SelectedYear"
+                    class="btn btn-outline-secondary btn-sm">
+                    View Expense Records
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* ----------------------------------------
+                SAVINGS GOALS
+------------------------------------------- *@
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+
+        <h5 class="mb-0">
+            <i class="bi bi-piggy-bank me-2"></i>
+            Savings Goals
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+        <h3>@Model.SavingsGoals.Count</h3>
+
+        <p class="text-muted">
+            Total savings goals
+        </p>
+
+        <a asp-controller="SavingsGoal"
+            asp-action="Create"
+            class="btn btn-primary">
+            Add Savings Goal
+        </a>
+
+        <a asp-controller="SavingsProgress"
+            asp-action="Index"
+            class="btn btn-outline-primary">
+            View Savings Progress
+        </a>
     </div>
 </div>

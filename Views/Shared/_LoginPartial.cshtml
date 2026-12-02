@@ -12,17 +12,61 @@
     @* Check if the current user is logged in *@
     @if (SignInManager.IsSignedIn(User))
     {
-        @* Display the logged-in user's username *@
-        <li class="nav-item">
-            <span class="nav-link d-flex align-items-center gap-2">
+        @* Retrieve the logged-in user's information *@
+        var currentUser = await UserManager.GetUserAsync(User);
 
-                @* Bootstrap person icon *@
+        @* Display the user's first name or username if no name exists *@
+        var displayName = string.IsNullOrWhiteSpace(currentUser?.FirstName)
+            ? UserManager.GetUserName(User)
+            : currentUser.FirstName;
+
+        @* User profile dropdown menu *@
+        <li class="nav-item dropdown">
+
+            @* Display the logged-in user's name *@
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
                 <i class="bi bi-person-circle"></i>
+                Hello, @displayName!
+            </a>
 
-                @* Display the username *@
-                Hello, @UserManager.GetUserName(User)!
+            @* User account navigation options *@
+            <ul class="dropdown-menu dropdown-menu-end">
 
-            </span>
+                @* Link to the custom user profile *@
+                <li>
+                    <a class="dropdown-item"
+                    asp-area=""
+                    asp-controller="User"
+                    asp-action="Details">
+                    <i class="bi bi-person me-2"></i>
+                    My Profile
+                    </a>
+                </li>
+
+                @* Link to Identity account settings *@
+                <li>
+                    <a class="dropdown-item"
+                    asp-area="Identity"
+                    asp-page="/Account/Manage/Index">
+                    <i class="bi bi-gear me-2"></i>
+                    Account Settings
+                    </a>
+                </li>
+
+                @* Link to change the user's password *@
+                <li>
+                    <a class="dropdown-item"
+                    asp-area="Identity"
+                    asp-page="/Account/Manage/ChangePassword">
+                    <i class="bi bi-lock me-2"></i>
+                    Change Password
+                    </a>
+                </li>
+            </ul>
         </li>
 
         @* Logout form for signed-in users *@
@@ -30,20 +74,18 @@
 
             @* Send a POST request to Identity's Logout page *@
             <form asp-area="Identity"
-                  asp-page="/Account/Logout"
-                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
-                  method="post">
+                asp-page="/Account/Logout"
+                asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                method="post">
 
                 @* Security token to help prevent CSRF attacks *@
                 @Html.AntiForgeryToken()
 
                 @* Logout button styled with Bootstrap *@
                 <button type="submit"
-                        class="btn btn-outline-primary btn-sm">
-
+                    class="btn btn-outline-primary btn-sm">
                     <i class="bi bi-box-arrow-right me-1"></i>
                     Logout
-
                 </button>
             </form>
         </li>
@@ -55,24 +97,18 @@
         @* Link to Identity's registration page *@
         <li class="nav-item">
             <a class="nav-link"
-               asp-area="Identity"
-               asp-page="/Account/Register">
-
-                <i class="bi bi-person-plus me-1"></i>
-                Register
-
+                asp-area="Identity"
+                asp-page="/Account/Register">
+                <i class="bi bi-person-plus me-1"></i>Register
             </a>
         </li>
 
         @* Link to Identity's login page *@
         <li class="nav-item">
             <a class="btn btn-primary btn-sm"
-               asp-area="Identity"
-               asp-page="/Account/Login">
-
-                <i class="bi bi-box-arrow-in-right me-1"></i>
-                Login
-
+                asp-area="Identity"
+                asp-page="/Account/Login">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Login
             </a>
         </li>
     }

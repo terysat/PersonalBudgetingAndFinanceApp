@@ -22,15 +22,6 @@
     @* Display all validation errors *@
     <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
-    @* Input for the budget name *@
-    <div class="mb-3">
-        <label asp-for="BudgetName" class="form-label">Name</label>
-        <input asp-for="BudgetName" class="form-control" />
-
-        @* Display validation errors for BudgetName *@
-        <span asp-validation-for="BudgetName" class="text-danger"></span>
-    </div>
-
     @* Month dropdown *@
     <div class="mb-3">
 
@@ -86,10 +77,10 @@
         </label>
 
         <input asp-for="ExpectedIncome"
-               type="number"
-               step="0.01"
-               min="0"
-               class="form-control" />
+            type="number"
+            step="0.01"
+            min="0"
+            class="form-control" />
 
         @* Display validation errors for ExpectedIncome *@
         <span asp-validation-for="ExpectedIncome" class="text-danger"></span>

@@ -23,19 +23,19 @@
 
             @* Display model-level validation errors *@
             <div asp-validation-summary="ModelOnly"
-                 class="text-danger mb-3"></div>
+                class="text-danger mb-3"></div>
 
             @* Goal Name input field *@
             <div class="mb-3">
                 <label asp-for="GoalName" class="form-label"></label>
 
                 <input asp-for="GoalName"
-                       class="form-control"
-                       placeholder="Example: Emergency Fund" />
+                    class="form-control"
+                    placeholder="Example: Emergency Fund" />
 
                 @* Display errors if the goal name is missing *@
                 <span asp-validation-for="GoalName"
-                      class="text-danger"></span>
+                    class="text-danger"></span>
             </div>
 
             @* Target Amount input field *@
@@ -46,15 +46,15 @@
                     <span class="input-group-text">$</span>
 
                     <input asp-for="GoalAmount"
-                           type="number"
-                           min="0.01"
-                           step="0.01"
-                           class="form-control" />
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        class="form-control" />
                 </div>
 
                 @* Display errors if the target amount is invalid *@
                 <span asp-validation-for="GoalAmount"
-                      class="text-danger"></span>
+                    class="text-danger"></span>
             </div>
 
             @* Initial Amount input field *@
@@ -65,15 +65,15 @@
                     <span class="input-group-text">$</span>
 
                     <input asp-for="InitialAmount"
-                           type="number"
-                           min="0"
-                           step="0.01"
-                           class="form-control" />
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        class="form-control" />
                 </div>
 
                 @* Display errors if the initial amount is invalid *@
                 <span asp-validation-for="InitialAmount"
-                      class="text-danger"></span>
+                    class="text-danger"></span>
             </div>
 
             @* Target Date input field *@
@@ -81,12 +81,12 @@
                 <label asp-for="TargetDate" class="form-label"></label>
 
                 <input asp-for="TargetDate"
-                       type="date"
-                       class="form-control" />
+                    type="date"
+                    class="form-control" />
 
                 @* Display target date validation errors *@
                 <span asp-validation-for="TargetDate"
-                      class="text-danger"></span>
+                    class="text-danger"></span>
             </div>
 
             @* Optional description input field *@
@@ -94,12 +94,12 @@
                 <label asp-for="GoalDescription" class="form-label"></label>
 
                 <textarea asp-for="GoalDescription"
-                          class="form-control"
-                          rows="4"
-                          placeholder="Describe your savings goal"></textarea>
+                    class="form-control"
+                    rows="4"
+                    placeholder="Describe your savings goal"></textarea>
 
                 <span asp-validation-for="GoalDescription"
-                      class="text-danger"></span>
+                    class="text-danger"></span>
             </div>
 
             @* Submit and save the new savings goal *@
@@ -108,10 +108,7 @@
             </button>
 
             @* Cancel creation and return to Index *@
-            <a asp-action="Index" class="btn btn-outline-secondary ms-2">
-                Cancel
-            </a>
-
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
         </form>
     </div>
 </div>

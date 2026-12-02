@@ -294,4 +294,34 @@ public class CategoryController : Controller
         // Redirect to Index
         return RedirectToAction("Index", "Category"); 
     }
+
+    /* ----------------------------------
+            ADD DEFAULT CATEGORIES
+    ------------------------------------- */
+
+    // POST: Add missing default categories for the logged-in user
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddDefaultCategories()
+    {
+        // Retrieve the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        // Ensure the user is authenticated
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Challenge();
+        }
+
+        // Add any missing default categories
+        int addedCount = await _categoryRepo.AddDefaultCategoriesAsync(userId);
+
+        // Store a message to display after redirecting
+        TempData["SuccessMessage"] = addedCount > 0
+            ? $"{addedCount} default categories added successfully."
+            : "You already have all default categories.";
+
+        // Return to the category list
+        return RedirectToAction(nameof(Index));
+    }
 }

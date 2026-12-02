@@ -107,62 +107,62 @@ public class UserController : Controller
 
 
     
-// POST: /User/Edit - handle the form submission
-// [HttpPost] attribute indicates that this action responds to POST requests
-// [ValidateAntiForgeryToken] helps prevent CSRF attacks
-[HttpPost]
-[ValidateAntiForgeryToken]
-public async Task<IActionResult> Edit(EditUserViewModel model)
-{
-    // Get the logged-in user's ID
-    var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-
-    // Make sure the user is authenticated
-    if (userId is null)
+    // POST: /User/Edit - handle the form submission
+    // [HttpPost] attribute indicates that this action responds to POST requests
+    // [ValidateAntiForgeryToken] helps prevent CSRF attacks
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(EditUserViewModel model)
     {
-        return Challenge();
-    }
+        // Get the logged-in user's ID
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 
-    // Check if submitted information is valid
-    if (!ModelState.IsValid)
-    {
-        // Return the view with the ViewModel to display validation errors
-        return View(model);
-    }
-
-    // Create a User object with the updated profile information
-    var user = new User
-    {
-        FirstName = model.FirstName,
-        MiddleName = model.MiddleName,
-        LastName = model.LastName
-    };
-
-    try
-    {
-        // Update the existing user using the repository
-        var updated = await _userRepo.UpdateAsync(userId, user);
-
-        // Make sure the user was updated successfully
-        if (updated is null)
+        // Make sure the user is authenticated
+        if (userId is null)
         {
-            return NotFound();
+            return Challenge();
         }
-    }
-    catch (InvalidOperationException)
-    {
-        // Display an error if the update fails
-        ModelState.AddModelError(
-            string.Empty,
-            "Unable to update your profile");
 
-        // Return the ViewModel to display the error
-        return View(model);
-    }
+        // Check if submitted information is valid
+        if (!ModelState.IsValid)
+        {
+            // Return the view with the ViewModel to display validation errors
+            return View(model);
+        }
 
-    // Redirect to the user's profile
-    return RedirectToAction("Details", "User");
-}
+        // Create a User object with the updated profile information
+        var user = new User
+        {
+            FirstName = model.FirstName,
+            MiddleName = model.MiddleName,
+            LastName = model.LastName
+        };
+
+        try
+        {
+            // Update the existing user using the repository
+            var updated = await _userRepo.UpdateAsync(userId, user);
+
+            // Make sure the user was updated successfully
+            if (updated is null)
+            {
+                return NotFound();
+            }
+        }
+        catch (InvalidOperationException)
+        {
+            // Display an error if the update fails
+            ModelState.AddModelError(
+                string.Empty,
+                "Unable to update your profile");
+
+            // Return the ViewModel to display the error
+            return View(model);
+        }
+
+        // Redirect to the user's profile
+        return RedirectToAction("Details", "User");
+    }
 
 
     /* ----------------------------------------
