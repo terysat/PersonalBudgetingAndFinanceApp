@@ -102,6 +102,9 @@ builder.Services.AddScoped<
     ISpendingSummaryService,
     SpendingSummaryService>();
 
+builder.Services.AddScoped<SpendingInsightsService>();
+
+
 // Build the web application.
 var app = builder.Build();
 
