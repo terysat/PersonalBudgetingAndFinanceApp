@@ -90,10 +90,11 @@
         <label asp-for="BudgetAmount" class="form-label">Amount</label>
 
         <input asp-for="BudgetAmount"
-                type="number"
-                step="0.01"
-                min="0.01"
-                class="form-control" />
+            type="number"
+            step="0.01"
+            min="0"
+            required
+            class="form-control" />
 
         @* Display validation errors for BudgetAmount *@
         <span asp-validation-for="BudgetAmount" class="text-danger"></span>
@@ -110,13 +111,17 @@
         <a asp-controller="Budget" 
             asp-action="Details" 
             asp-route-id="@Model.BudgetId" 
-            class="btn btn-outline-secondary ms-2">Cancel</a>
+            class="btn btn-outline-secondary ms-2">
+            Cancel
+        </a>
     }
     else
     {
         <a asp-controller="Budget" 
             asp-action="Index" 
-            class="btn btn-outline-secondary ms-2">Cancel</a>
+            class="btn btn-outline-secondary ms-2">
+            Cancel
+        </a>
     }
 
 </form>

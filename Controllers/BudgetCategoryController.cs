@@ -130,7 +130,7 @@ public class BudgetCategoryController : Controller
     // [ValidateAntiForgeryToken] attribute helps prevent Cross-Site Request Forgery (CSRF) attacks
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(BudgetCategory budgetCategory)
+    public async Task<IActionResult> Create([Bind("BudgetId,CategoryId,BudgetAmount")] BudgetCategory budgetCategory)
     {
         // Get the logged-in user's ID
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -227,7 +227,7 @@ public class BudgetCategoryController : Controller
         await _budgetCategoryRepo.CreateAsync(budgetCategory);
         
         // Redirect to the associated budget's Details page
-        return RedirectToAction("Details", "Budget", new {id = budgetCategory});
+        return RedirectToAction("Details", "Budget", new {id = budgetCategory.BudgetId});
         
     }
 
@@ -333,9 +333,15 @@ public class BudgetCategoryController : Controller
         existingBudgetCategory.BudgetAmount = budgetCategory.BudgetAmount;
 
         // Save the updated budget category using the repository
-        await _budgetCategoryRepo.UpdateAsync(budgetId, categoryId, existingBudgetCategory);
+        var updated = await _budgetCategoryRepo.UpdateAsync(budgetId, categoryId, existingBudgetCategory);
 
-        // Redirect to Index
+        // Make sure the budget category was successfully updated
+        if (updated is null)
+        {
+            return NotFound();
+        }
+
+        // Redirect to the associated budget's Details page
         return RedirectToAction("Details", "Budget", new {id = budgetId});   
     }
 

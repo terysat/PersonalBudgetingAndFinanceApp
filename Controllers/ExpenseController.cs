@@ -119,15 +119,6 @@ public class ExpenseController : Controller
             return Challenge();
         }
 
-        // Find the selected category
-        var category = await _categoryRepo.ReadAsync(expense.CategoryId);
-
-        // Makes sure the category exists AND belongs to this user
-        if (category is null || category.UserId != userId)
-        {
-            return NotFound();
-        }
-
         // Assign the logged-in user's ID
         expense.UserId = userId;
 
@@ -146,6 +137,15 @@ public class ExpenseController : Controller
 
             // Return the view with the expense model to display validation errors
             return View(expense);
+        }
+
+        // Find the selected category
+        var category = await _categoryRepo.ReadAsync(expense.CategoryId);
+
+        // Make sure the category exists AND belongs to this user
+        if (category is null || category.UserId != userId)
+        {
+            return NotFound();
         }
 
         // Save the expense using _expenseRepo.CreateAsync()
@@ -223,15 +223,6 @@ public class ExpenseController : Controller
             return NotFound();
         }
 
-        // Find the selected category
-        var category = await _categoryRepo.ReadAsync(expense.CategoryId);
-
-        // Make sure the category exists AND belongs to this user
-        if (category is null || category.UserId != userId)
-        {
-            return NotFound();
-        }
-
         // Assign the logged-in users ID
         expense.UserId = userId;
 
@@ -250,6 +241,15 @@ public class ExpenseController : Controller
 
             // Return the view with the expense model to display validation errors
             return View(expense);
+        }
+
+        // Find the selected category
+        var category = await _categoryRepo.ReadAsync(expense.CategoryId);
+
+        // Make sure the category exists AND belongs to this user
+        if (category is null || category.UserId != userId)
+        {
+            return NotFound();
         }
 
         // Update the expense using the repository

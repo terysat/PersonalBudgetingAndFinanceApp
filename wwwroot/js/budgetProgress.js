@@ -76,13 +76,20 @@ function addProgressRow(category) {
     const progressBar = document.createElement("div");
 
     // Display red if over budget, green otherwise
-    progressBar.className = category.percentage > 100
+    progressBar.className = category.remaining < 0
         ? "progress-bar bg-danger"
         : "progress-bar bg-success";
 
     // Limit the progress bar width to 100%
     const percentage = Number(category.percentage);
-    const barWidth = Math.min(100, Math.max(0, percentage));
+
+    // Check whether the category has a $0 spending limit
+    const zeroBudget = Number(category.budgetAmount) === 0;
+
+    // Display a full progress bar if spending exceeds a $0 budget
+    const barWidth = zeroBudget && category.actualSpent > 0
+        ? 100
+        : Math.min(100, Math.max(0, percentage));
 
     progressBar.style.width = `${barWidth}%`;
     progressBar.setAttribute("role", "progressbar");
@@ -92,7 +99,12 @@ function addProgressRow(category) {
 
     // Display the percentage spent
     const percentageLabel = document.createElement("small");
-    percentageLabel.textContent = `${percentage.toFixed(1)}% spent`;
+
+    percentageLabel.textContent = zeroBudget
+        ? (category.actualSpent > 0
+            ? "Over budget (no spending allowed)"
+            : "No spending allowed")
+        : `${percentage.toFixed(1)}% spent`;
 
     progress.appendChild(progressBar);
     progressCell.append(progress, percentageLabel);

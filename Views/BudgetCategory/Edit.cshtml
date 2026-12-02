@@ -30,7 +30,8 @@
         <input asp-for="BudgetAmount"
             type="number"
             step="0.01"
-            min="0.01"
+            min="0"
+            required
             class="form-control" />
 
         @* Display validation errors for BudgetAmount *@
@@ -46,6 +47,8 @@
     <a asp-controller="Budget" 
         asp-action="Details" 
         asp-route-id="@Model.BudgetId" 
-        class="btn btn-outline-secondary ms-2">Cancel</a>
+        class="btn btn-outline-secondary ms-2">
+        Cancel
+    </a>
 
 </form>
