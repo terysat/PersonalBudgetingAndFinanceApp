@@ -75,6 +75,24 @@ namespace PersonalBudgetingAndFinanceApp.Areas.Identity.Pages.Account
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
+            // User's first name
+            [Required]
+            [StringLength(128)]
+            [Display(Name = "First Name")]
+            public string FirstName { get; set; } = string.Empty;
+
+            // User's optional middle name
+            [StringLength(128)]
+            [Display(Name = "Middle Name")]
+            public string? MiddleName { get; set; }
+
+            // User's last name
+            [Required]
+            [StringLength(128)]
+            [Display(Name = "Last Name")]
+            public string LastName { get; set; } = string.Empty;
+
+            // Email handled by Identity
             [Required]
             [EmailAddress]
             [Display(Name = "Email")]
@@ -114,6 +132,11 @@ namespace PersonalBudgetingAndFinanceApp.Areas.Identity.Pages.Account
             if (ModelState.IsValid)
             {
                 var user = CreateUser();
+
+                // Assign the user's name information to the new account
+                user.FirstName = Input.FirstName;
+                user.MiddleName = Input.MiddleName;
+                user.LastName = Input.LastName;
 
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
