@@ -85,10 +85,14 @@ namespace PersonalBudgetingAndFinanceApp.Areas.Identity.Pages.Account
             [Display(Name = "First Name")]
             public string FirstName { get; set; } = string.Empty;
 
+            #nullable enable annotations
+
             // User's optional middle name
             [StringLength(128)]
             [Display(Name = "Middle Name")]
             public string? MiddleName { get; set; }
+
+            #nullable disable annotations
 
             // User's last name
             [Required]
