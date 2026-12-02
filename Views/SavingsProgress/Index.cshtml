@@ -1,24 +1,8 @@
-
 @using System.Globalization
 @model IEnumerable<PersonalBudgetingAndFinanceApp.Models.ViewModels.SavingsProgressViewModel>
 
 @{
     ViewData["Title"] = "Savings Progress";
-
-    // Convert the model into a list for repeated calculations.
-    var goals = Model.ToList();
-
-    // Calculate overall savings statistics.
-    decimal totalTarget = goals.Sum(g => g.GoalAmount);
-    decimal totalInitial = goals.Sum(g => g.InitialAmount);
-    decimal totalContributed = goals.Sum(g => g.TotalContributed);
-    decimal totalSaved = goals.Sum(g => g.TotalSaved);
-    decimal totalRemaining = goals.Sum(g => g.RemainingAmount);
-
-    // Count completed and active savings goals.
-    int completedGoals = goals.Count(g => g.IsCompleted);
-    int activeGoals = goals.Count(g =>
-        g.HasValidTarget && !g.IsCompleted);
 }
 
 @* Load the existing custom savings progress styling. *@
@@ -28,6 +12,7 @@
 
 @* ----------------------------------
    SECTION 1: PAGE HEADER
+   ORIGINAL CODE
    ---------------------------------- *@
 
 @* Page heading and navigation buttons. *@
@@ -62,328 +47,106 @@
 </div>
 
 @* ----------------------------------
-   SECTION 2: SAVINGS PROGRESS
+   SECTION 2: AJAX REFRESH CONTROLS
+   NEW CODE
    ---------------------------------- *@
 
-@* Handle users who have not created any savings goals. *@
-@if (!goals.Any())
-{
-    <div class="alert alert-info">
-        <h5>No Savings Goals Yet</h5>
+@* Store the URL for the AJAX controller endpoint. *@
+<div id="savings-refresh"
+     data-url="@Url.Action("ProgressData", "SavingsProgress")"
+     class="mb-3">
 
-        <p>
-            Create your first savings goal to begin
-            tracking your financial progress.
-        </p>
+    @* Refresh savings progress without reloading the page. *@
+    <button id="refresh-progress"
+            type="button"
+            class="btn btn-outline-primary">
 
-        <a asp-controller="SavingsGoal"
-           asp-action="Create"
-           class="btn btn-primary">
-            Add Your First Savings Goal
-        </a>
-    </div>
-}
-else
-{
-    @* Overall savings summary cards. *@
-    <div class="row g-3 mb-4">
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Refresh Progress
 
-        <div class="col-md-6 col-xl-3">
-            <div class="savings-summary-card">
-                <div class="savings-label">
-                    Total Target
-                </div>
+    </button>
 
-                <div class="savings-value">
-                    @totalTarget.ToString("C2")
-                </div>
-            </div>
-        </div>
+    @* Display loading and successful refresh messages. *@
+    <span id="progress-status"
+          role="status"
+          aria-live="polite"
+          class="ms-2">
+    </span>
 
-        <div class="col-md-6 col-xl-3">
-            <div class="savings-summary-card">
-                <div class="savings-label">
-                    Total Contributed
-                </div>
-
-                <div class="savings-value text-primary">
-                    @totalContributed.ToString("C2")
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-            <div class="savings-summary-card">
-                <div class="savings-label">
-                    Total Saved
-                </div>
-
-                <div class="savings-value text-success">
-                    @totalSaved.ToString("C2")
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-            <div class="savings-summary-card">
-                <div class="savings-label">
-                    Total Remaining
-                </div>
-
-                <div class="savings-value">
-                    @totalRemaining.ToString("C2")
-                </div>
-            </div>
-        </div>
-
+    @* Display errors when an AJAX request fails. *@
+    <div id="progress-error"
+         role="alert"
+         class="alert alert-danger mt-2"
+         hidden>
     </div>
 
-    @* Display additional savings statistics. *@
-    <div class="row g-3 mb-4">
+</div>
 
-        <div class="col-md-3">
-            <div class="savings-summary-card">
-                <div class="savings-label">
-                    Total Goals
-                </div>
+@* ----------------------------------
+   SECTION 3: SAVINGS PROGRESS
+   ORIGINAL CONTENT USING NEW PARTIAL VIEW
+   ---------------------------------- *@
 
-                <div class="savings-value">
-                    @goals.Count
-                </div>
-            </div>
-        </div>
+@*
+    The original savings progress content is now
+    rendered through _ProgressContent.cshtml.
 
-        <div class="col-md-3">
-            <div class="savings-summary-card">
-                <div class="savings-label">
-                    Active Goals
-                </div>
+    The partial view contains:
 
-                <div class="savings-value text-primary">
-                    @activeGoals
-                </div>
-            </div>
-        </div>
+    - Total target amount
+    - Total initial amount
+    - Total contributed
+    - Total saved
+    - Total remaining
+    - Total number of savings goals
+    - Active savings goals
+    - Completed savings goals
+    - Individual savings goal cards
+    - Completion percentages
+    - Progress bars
+    - Contribution counts
+    - Goal status messages
+    - Empty savings goal messages
+    - Individual goal navigation buttons
 
-        <div class="col-md-3">
-            <div class="savings-summary-card">
-                <div class="savings-label">
-                    Completed Goals
-                </div>
+    JavaScript replaces only this section when
+    the Refresh Progress button is clicked.
+*@
 
-                <div class="savings-value text-success">
-                    @completedGoals
-                </div>
-            </div>
-        </div>
+<div id="progress-content"
+     aria-busy="false">
 
-        <div class="col-md-3">
-            <div class="savings-summary-card">
-                <div class="savings-label">
-                    Total Initial Savings
-                </div>
+    <partial name="_ProgressContent"
+             model="Model" />
 
-                <div class="savings-value">
-                    @totalInitial.ToString("C2")
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    @* ----------------------------------
-       SECTION 3: INDIVIDUAL SAVINGS GOALS
-       ---------------------------------- *@
-
-    <h3 class="mb-3">Your Savings Goals</h3>
-
-    @* Display one progress card for each savings goal. *@
-    <div class="row g-4">
-
-        @foreach (var goal in goals)
-        {
-            // Use invariant culture for CSS percentage values.
-            string progressWidth =
-                goal.ProgressBarPercent.ToString(
-                    CultureInfo.InvariantCulture) + "%";
-
-            // Choose a progress bar color based on completion.
-            string progressClass = goal.IsCompleted
-                ? "bg-success"
-                : "bg-primary";
-
-            // Choose a status badge color.
-            string statusClass = !goal.HasValidTarget
-                ? "bg-danger"
-                : goal.IsCompleted
-                    ? "bg-success"
-                    : goal.TotalSaved <= 0
-                        ? "bg-secondary"
-                        : "bg-primary";
-
-            <div class="col-lg-6">
-
-                <div class="savings-goal-card">
-
-                    @* Goal name and current status. *@
-                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-
-                        <h3 class="h5">
-                            @goal.GoalName
-                        </h3>
-
-                        <span class="badge @statusClass">
-                            @goal.Status
-                        </span>
-                    </div>
-
-                    @* Display the optional goal description. *@
-                    @if (!string.IsNullOrWhiteSpace(goal.GoalDescription))
-                    {
-                        <p class="text-muted">
-                            @goal.GoalDescription
-                        </p>
-                    }
-
-                    <p class="small text-muted">
-                        Target Date:
-                        @goal.TargetDate.ToString("MMM dd, yyyy")
-                    </p>
-
-                    @* Display the actual completion percentage. *@
-                    <div class="d-flex justify-content-between mb-2">
-
-                        <strong>
-                            Savings Progress
-                        </strong>
-
-                        <strong>
-                            @goal.PercentComplete.ToString("N2")%
-                        </strong>
-                    </div>
-
-                    @* Accessible progress bar.
-                       Width is capped at 100 percent. *@
-                    <div class="progress savings-progress-bar mb-3"
-                         role="progressbar"
-                         aria-label="Savings goal progress"
-                         aria-valuenow="@goal.ProgressBarPercent.ToString(CultureInfo.InvariantCulture)"
-                         aria-valuemin="0"
-                         aria-valuemax="100">
-
-                        <div class="progress-bar @progressClass"
-                             style="width: @progressWidth">
-                        </div>
-                    </div>
-
-                    @* Display the calculated financial values. *@
-                    <dl class="savings-financial-details">
-
-                        <dt>Target Amount</dt>
-                        <dd>
-                            @goal.GoalAmount.ToString("C2")
-                        </dd>
-
-                        <dt>Initial Amount</dt>
-                        <dd>
-                            @goal.InitialAmount.ToString("C2")
-                        </dd>
-
-                        <dt>Total Contributed</dt>
-                        <dd>
-                            @goal.TotalContributed.ToString("C2")
-                        </dd>
-
-                        <dt>Total Saved</dt>
-                        <dd class="text-success fw-bold">
-                            @goal.TotalSaved.ToString("C2")
-                        </dd>
-
-                        <dt>Remaining Amount</dt>
-                        <dd>
-                            @goal.RemainingAmount.ToString("C2")
-                        </dd>
-
-                        <dt>Contributions</dt>
-                        <dd>
-                            @goal.ContributionCount
-                        </dd>
-
-                    </dl>
-
-                    @* Handle goals with invalid target amounts. *@
-                    @if (!goal.HasValidTarget)
-                    {
-                        <div class="alert alert-warning">
-                            Update the goal with a target
-                            amount greater than zero.
-                        </div>
-                    }
-                    else if (goal.IsCompleted)
-                    {
-                        @* Display completed goal information. *@
-                        <div class="alert alert-success">
-
-                            Congratulations!
-                            Your savings goal is complete.
-
-                            @if (goal.ExcessAmount > 0)
-                            {
-                                <div>
-                                    Amount above target:
-                                    @goal.ExcessAmount.ToString("C2")
-                                </div>
-                            }
-                        </div>
-                    }
-                    else if (!goal.HasContributions)
-                    {
-                        @* Handle goals without contributions. *@
-                        <div class="alert alert-light border">
-                            No contributions have been recorded.
-                        </div>
-                    }
-
-                    @* Navigation to details and existing MVC actions. *@
-                    <div class="d-flex flex-wrap gap-2 mt-3">
-
-                        <a asp-action="Details"
-                           asp-route-id="@goal.SavingsGoalId"
-                           class="btn btn-primary">
-                            View Progress
-                        </a>
-
-                        <a asp-controller="SavingsGoal"
-                           asp-action="Edit"
-                           asp-route-id="@goal.SavingsGoalId"
-                           class="btn btn-outline-primary">
-                            Edit Goal
-                        </a>
-
-                        <a asp-controller="SavingsGoal"
-                           asp-action="Delete"
-                           asp-route-id="@goal.SavingsGoalId"
-                           class="btn btn-outline-danger">
-                            Delete Goal
-                        </a>
-
-                    </div>
-
-                </div>
-            </div>
-        }
-    </div>
-}
+</div>
 
 @* ----------------------------------
    SECTION 4: DASHBOARD NAVIGATION
+   ORIGINAL CODE
    ---------------------------------- *@
 
 @* Return to the financial dashboard. *@
 <div class="mt-4">
+
     <a asp-controller="Dashboard"
        asp-action="Index"
        class="btn btn-outline-secondary">
         Back to Dashboard
     </a>
+
 </div>
+
+@* ----------------------------------
+   SECTION 5: AJAX JAVASCRIPT
+   NEW CODE
+   ---------------------------------- *@
+
+@section Scripts {
+
+    @* Load the savings progress AJAX functionality. *@
+    <script src="~/js/savings-progress.js"
+            asp-append-version="true">
+    </script>
+
+}
