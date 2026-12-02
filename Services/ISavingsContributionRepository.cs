@@ -2,21 +2,31 @@ using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 namespace PersonalBudgetingAndFinanceApp.Services;
 
-// Interface for SavingsContribution Repository
+// Defines CRRUD operations for savings contributions.
 public interface ISavingsContributionRepository
 {
-    // Create SavingsContribution
-    Task<SavingsContribution> CreateAsync(SavingsContribution savingsContribution);
+    // Create a savings contribution.
+    Task<SavingsContribution?> CreateAsync(
+        SavingsContribution savingsContribution,
+        string userId);
 
-    // Read One SavingsContribution
-    Task<SavingsContribution?> ReadAsync(int Id);
+    // Read one savings contribution.
+    Task<SavingsContribution?> ReadAsync(
+        int id,
+        string userId);
 
-    // Read All SavingsContributions
-    Task<IEnumerable<SavingsContribution>> ReadAllAsync();
+    // Read all savings contributions.
+    Task<IEnumerable<SavingsContribution>> ReadAllAsync(
+        string userId);
 
-    // Update SavingsContribution
-    Task<SavingsContribution?> UpdateAsync(int OldId, SavingsContribution savingsContribution);
+    // Update a savings contribution.
+    Task<SavingsContribution?> UpdateAsync(
+        int oldId,
+        string userId,
+        SavingsContribution savingsContribution);
 
-    // Delete SavingsContribution
-    Task<bool> DeleteAsync(int Id);
+    // Delete a savings contribution.
+    Task<bool> DeleteAsync(
+        int id,
+        string userId);
 }
