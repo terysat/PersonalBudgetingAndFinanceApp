@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 // class for expense and budget categories
@@ -7,10 +9,13 @@ public class Category
     public int CategoryId {get; set;}
 
     // Category name
-    public string CategoryName {get; set;} = string.Empty;
+    [Required(ErrorMessage = "Please enter a category name.")]
+    [StringLength(100)]
+    public string CategoryName { get; set; } = string.Empty;
 
     // Optional description
-    public string? CategoryDescription {get; set;}
+    [StringLength(500)]
+    public string? CategoryDescription { get; set; }
 
     /* ----------------------------------
                 Relationships

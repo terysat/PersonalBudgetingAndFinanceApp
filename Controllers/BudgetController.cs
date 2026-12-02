@@ -103,7 +103,7 @@ public class BudgetController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create (
-        [Bind("BudgetName,Month,Year,ExpectedIncome")] Budget budget)
+        [Bind("Month,Year,ExpectedIncome")] Budget budget)
     {
         // Get the logged-in user's ID
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -120,6 +120,13 @@ public class BudgetController : Controller
         // UserId was assigned after model binding, so clear any previous validation error for it
         // This is necessary because the model state may have been validated before the UserId was set, leading to a validation error for a required field.
         ModelState.Remove("UserId");
+
+        // Automatically generate the budget name from the month and year
+        budget.BudgetName = $"{budget.Month} {budget.Year}";
+
+        // BudgetName was generated after model binding,
+        // so remove any previous validation errors for it
+        ModelState.Remove("BudgetName");
 
         // Get the names of all 12 months
         var months = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.MonthNames.Take(12);
@@ -180,7 +187,7 @@ public class BudgetController : Controller
     // [ValidateAntiForgeryToken] attribute helps prevent Cross-Site Request Forgery (CSRF) attacks
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, [Bind("BudgetId,BudgetName,Month,Year,ExpectedIncome")] Budget budget)
+    public async Task<IActionResult> Edit(int id, [Bind("BudgetId,Month,Year,ExpectedIncome")] Budget budget)
     {
         // Get the logged-in user's ID
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -212,6 +219,13 @@ public class BudgetController : Controller
         // UserID was assigned after model binding, so clear any previous validation error for it
         // This is necessary because the model state may have been validated before the UserId was set, leading to a validation error for a required field.
         ModelState.Remove("UserId");
+
+        // Automatically generate the budget name from the month and year
+        budget.BudgetName = $"{budget.Month} {budget.Year}";
+
+        // BudgetName was generated after model binding,
+        // so remove any previous validation errors for it
+        ModelState.Remove("BudgetName");
 
         // Get the names of all 12 months
         var months = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.MonthNames.Take(12);

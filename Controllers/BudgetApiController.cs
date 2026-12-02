@@ -217,7 +217,8 @@ public class BudgetApiController : ControllerBase
         // Create a Budget entity using the request information
         var budget = new Budget
         {
-            BudgetName = newBudget.BudgetName,
+            // Automatically generate the budget name
+            BudgetName = $"{newBudget.Month} {newBudget.Year}",
             Month = newBudget.Month,
             Year = newBudget.Year,
             ExpectedIncome = newBudget.ExpectedIncome,
@@ -276,7 +277,7 @@ public class BudgetApiController : ControllerBase
 
 
         // Update the budget properties with the new information
-        budget.BudgetName = updatedBudget.BudgetName;
+        budget.BudgetName = $"{updatedBudget.Month} {updatedBudget.Year}";
         budget.Month = updatedBudget.Month;
         budget.Year = updatedBudget.Year;
         budget.ExpectedIncome = updatedBudget.ExpectedIncome;
