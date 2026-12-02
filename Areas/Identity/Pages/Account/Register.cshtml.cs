@@ -19,6 +19,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using PersonalBudgetingAndFinanceApp.Models.Entities;
+using PersonalBudgetingAndFinanceApp.Services;
 
 namespace PersonalBudgetingAndFinanceApp.Areas.Identity.Pages.Account
 {
@@ -30,13 +31,15 @@ namespace PersonalBudgetingAndFinanceApp.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<User> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
+        private readonly ICategoryRepository _categoryRepo;
 
         public RegisterModel(
             UserManager<User> userManager,
             IUserStore<User> userStore,
             SignInManager<User> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            ICategoryRepository categoryRepo)
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -44,6 +47,7 @@ namespace PersonalBudgetingAndFinanceApp.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            _categoryRepo = categoryRepo;
         }
 
         /// <summary>
@@ -144,6 +148,9 @@ namespace PersonalBudgetingAndFinanceApp.Areas.Identity.Pages.Account
 
                 if (result.Succeeded)
                 {
+                    // Create default expense categories for the newly registered user
+                    await _categoryRepo.AddDefaultCategoriesAsync(user.Id);
+
                     _logger.LogInformation("User created a new account with password.");
 
                     var userId = await _userManager.GetUserIdAsync(user);
