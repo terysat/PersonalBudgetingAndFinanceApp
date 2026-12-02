@@ -155,6 +155,29 @@
 
                             </li>
 
+                            @* ----------------------------------
+                               NEW - PART A:
+                               SAVINGS CONTRIBUTIONS
+                               MOBILE NAVIGATION
+                               ---------------------------------- *@
+
+                            @* Allows mobile users to create,
+                               view, edit, and delete contributions
+                               toward their savings goals. *@
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                   asp-controller="SavingsContribution"
+                                   asp-action="Index">
+
+                                    Savings Contributions
+
+                                </a>
+
+                            </li>
+
+                            @* END OF SAVINGS CONTRIBUTIONS PART A *@
+
                             @* Savings Progress navigation *@
                             <li class="nav-item">
 
@@ -184,7 +207,7 @@
                             </li>
 
                             @* ----------------------------------
-                               NEW - PART A:
+                               EXISTING:
                                SPENDING INSIGHTS MOBILE NAVIGATION
                                ---------------------------------- *@
 
@@ -203,7 +226,7 @@
 
                             </li>
 
-                            @* END OF NEW PART A *@
+                            @* END OF SPENDING INSIGHTS NAVIGATION *@
 
                         </ul>
                     }
@@ -299,6 +322,26 @@
 
                     </a>
 
+                    @* ----------------------------------
+                       NEW - PART B:
+                       SAVINGS CONTRIBUTIONS
+                       DESKTOP SIDEBAR
+                       ---------------------------------- *@
+
+                    @* Savings Contributions sidebar link.
+                       Allows authenticated users to manage
+                       contributions toward savings goals. *@
+                    <a class="sidebar-link"
+                       asp-controller="SavingsContribution"
+                       asp-action="Index">
+
+                        <i class="bi bi-cash-coin me-2"></i>
+                        Savings Contributions
+
+                    </a>
+
+                    @* END OF SAVINGS CONTRIBUTIONS PART B *@
+
                     @* Savings Progress sidebar link *@
                     <a class="sidebar-link"
                        asp-controller="SavingsProgress"
@@ -322,7 +365,7 @@
                     </a>
 
                     @* ----------------------------------
-                       NEW - PART B:
+                       EXISTING:
                        SPENDING INSIGHTS DESKTOP SIDEBAR
                        ---------------------------------- *@
 
@@ -339,7 +382,7 @@
 
                     </a>
 
-                    @* END OF NEW PART B *@
+                    @* END OF SPENDING INSIGHTS SIDEBAR *@
 
                 </div>
 
@@ -404,7 +447,8 @@
 
     @* Load page-specific JavaScript.
        Allows Spending Summary to load Chart.js
-       and spending-summary.js. *@
+       and spending-summary.js. Also supports
+       Savings Progress AJAX and form validation. *@
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
