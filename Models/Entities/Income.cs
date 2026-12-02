@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace PersonalBudgetingAndFinanceApp.Models.Entities;
 
 // class for user income
-public class Income
+public class Income : IValidatableObject
 {
     // Primary key
     public int IncomeId {get; set;}
@@ -21,6 +21,7 @@ public class Income
     public DateOnly IncomeDate {get; set;}
     
     // Optional description
+    [StringLength(500)]
     public string? IncomeDescription {get; set;}
 
     /* ----------------------------------
@@ -34,4 +35,21 @@ public class Income
     public string UserId {get; set;} = string.Empty;
     // Navigation property
     public User? User {get; set;}
+
+    /* ----------------------------------
+            VALIDATION
+    ------------------------------------- */
+
+    // Validate the income information
+    public IEnumerable<ValidationResult> Validate(
+        ValidationContext validationContext)
+    {
+        // Ensure a valid income date was provided
+        if (IncomeDate == default)
+        {
+            yield return new ValidationResult(
+                "Please enter a valid income date.",
+                new[] { nameof(IncomeDate) });
+        }
+    }
 }
