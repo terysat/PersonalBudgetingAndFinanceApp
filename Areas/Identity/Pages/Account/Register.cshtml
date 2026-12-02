@@ -15,7 +15,8 @@
 
             @* First name *@
             <div class="form-floating mb-3">
-                <input asp-for="Input.FirstName" asp-all-route-dataclass="form-control" autocomplete="given-name" placeholder="First Name" />
+                <input asp-for="Input.FirstName" 
+                class="form-control" autocomplete="given-name" placeholder="First Name" />
                 <label asp-for="Input.FirstName"></label>
                 <span asp-validation-for="Input.FirstName" class="text-danger"></span>
             </div>
