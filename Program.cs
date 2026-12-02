@@ -86,9 +86,10 @@ builder.Services.AddScoped<IIncomeRepository, IncomeRepository>();
 // through dependency injection.
 builder.Services.AddScoped<ISavingsGoalRepository, DbSavingsGoalRepository>();
 
-// Savings contribution repository registration can be enabled
-// when its implementation is completed.
-// builder.Services.AddScoped<ISavingsContributionRepository, DbSavingsContributionRepository>();
+// Register the savings contribution repository.
+builder.Services.AddScoped<
+    ISavingsContributionRepository,
+    DbSavingsContributionRepository>();
 
 // Register the savings progress calculation service.
 // Scoped creates one service instance per HTTP request.
@@ -101,6 +102,9 @@ builder.Services.AddScoped<
 builder.Services.AddScoped<
     ISpendingSummaryService,
     SpendingSummaryService>();
+
+builder.Services.AddScoped<SpendingInsightsService>();
+
 
 // Build the web application.
 var app = builder.Build();

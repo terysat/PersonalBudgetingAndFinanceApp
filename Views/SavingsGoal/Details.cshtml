@@ -2,77 +2,138 @@
 @model PersonalBudgetingAndFinanceApp.Models.Entities.SavingsGoal
 
 @{
-    // Set the browser page title
     ViewData["Title"] = "Savings Goal Details";
 }
 
-<h2 class="mb-3">Savings Goal Details</h2>
+<h2 class="mb-3">
+    Savings Goal Details
+</h2>
 
-@* Display the information associated with the selected goal *@
+<!-- Display savings goal information -->
+
 <dl class="row mb-4">
 
-    @* Display the goal name *@
     <dt class="col-sm-3">
         Goal Name
     </dt>
 
     <dd class="col-sm-9">
+
         @Model.GoalName
+
     </dd>
 
-    @* Display the target savings amount *@
     <dt class="col-sm-3">
         Target Amount
     </dt>
 
     <dd class="col-sm-9">
+
         @Model.GoalAmount.ToString("C")
+
     </dd>
 
-    @* Display the starting savings amount *@
     <dt class="col-sm-3">
         Initial Amount
     </dt>
 
     <dd class="col-sm-9">
+
         @Model.InitialAmount.ToString("C")
+
     </dd>
 
-    @* Display the target completion date *@
     <dt class="col-sm-3">
         Target Date
     </dt>
 
     <dd class="col-sm-9">
+
         @Model.TargetDate.ToString("d")
+
     </dd>
 
-    @* Display the optional goal description *@
     <dt class="col-sm-3">
         Description
     </dt>
 
     <dd class="col-sm-9">
+
         @(string.IsNullOrWhiteSpace(Model.GoalDescription)
             ? "No description provided."
             : Model.GoalDescription)
+
     </dd>
 
 </dl>
 
-@* Navigate to the Edit view for this goal *@
-<a asp-action="Edit"
-    asp-route-id="@Model.SavingsGoalId"
-    class="btn btn-primary">
-    <i class="bi bi-pencil me-1"></i>Edit
-</a>
+<!-- Savings goal action buttons -->
 
-@* Navigate to the Delete confirmation view *@
-<a asp-action="Delete"
-    asp-route-id="@Model.SavingsGoalId"
-    class="btn btn-outline-danger">
-    <i class="bi bi-trash me-1"></i>Delete
-</a>
+<div class="d-flex flex-wrap gap-2">
 
-@* Return to the list of savings goals *@
-<a asp-action="Index"class="btn btn-outline-secondary">Back to Savings Goals</a>
+    <!-- NEW: Add a contribution to this goal -->
+
+    <a asp-controller="SavingsContribution"
+       asp-action="Create"
+       asp-route-savingsGoalId="@Model.SavingsGoalId"
+       class="btn btn-success">
+
+        <i class="bi bi-plus-circle me-1"></i>
+        Add Contribution
+
+    </a>
+
+    <!-- NEW: View all contributions -->
+
+    <a asp-controller="SavingsContribution"
+       asp-action="Index"
+       class="btn btn-outline-success">
+
+        <i class="bi bi-piggy-bank me-1"></i>
+        View Contributions
+
+    </a>
+
+    <!-- NEW: View savings progress -->
+
+    <a asp-controller="SavingsProgress"
+       asp-action="Index"
+       class="btn btn-outline-info">
+
+        <i class="bi bi-graph-up-arrow me-1"></i>
+        Savings Progress
+
+    </a>
+
+    <!-- Existing Edit button -->
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.SavingsGoalId"
+       class="btn btn-primary">
+
+        <i class="bi bi-pencil me-1"></i>
+        Edit
+
+    </a>
+
+    <!-- Existing Delete button -->
+
+    <a asp-action="Delete"
+       asp-route-id="@Model.SavingsGoalId"
+       class="btn btn-outline-danger">
+
+        <i class="bi bi-trash me-1"></i>
+        Delete
+
+    </a>
+
+    <!-- Existing Back button -->
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+
+        Back to Savings Goals
+
+    </a>
+
+</div>

@@ -1,0 +1,102 @@
+@model PersonalBudgetingAndFinanceApp.Models.Entities.SavingsContribution
+
+@{
+    ViewData["Title"] = "Add Savings Contribution";
+}
+
+<div class="container-fluid py-4">
+
+    <h1 class="mb-3">
+
+        <i class="bi bi-plus-circle me-2"></i>
+        Add Savings Contribution
+
+    </h1>
+
+    <p class="text-muted">
+
+        Record money contributed toward one of your
+        savings goals.
+
+    </p>
+
+    @if (ViewBag.HasSavingsGoals != true)
+    {
+        <div class="alert alert-warning">
+
+            <h5>No Savings Goals Available</h5>
+
+            <p>
+                You must create a savings goal before
+                adding a contribution.
+            </p>
+
+            <a asp-controller="SavingsGoal"
+               asp-action="Create"
+               class="btn btn-primary">
+
+                Create Savings Goal
+
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+
+                Back to Contributions
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-header">
+
+                <h5 class="mb-0">
+                    Contribution Information
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <form asp-action="Create"
+                      method="post">
+
+                    <partial name="_ContributionForm"
+                             model="Model" />
+
+                    <div class="d-flex gap-2 mt-4">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i class="bi bi-check-circle me-1"></i>
+                            Save Contribution
+
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

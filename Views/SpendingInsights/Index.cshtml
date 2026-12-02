@@ -1,0 +1,458 @@
+@model PersonalBudgetingAndFinanceApp.Models.ViewModels.SpendingInsightsViewModel
+
+@{
+    ViewData["Title"] = "Spending Insights";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Page heading -->
+    <div class="mb-4">
+        <h1>
+            <i class="bi bi-lightbulb me-2"></i>
+            Spending Insights
+        </h1>
+
+        <p class="text-muted">
+            Review your spending habits, budget limits,
+            and changes in categorized expenses.
+        </p>
+    </div>
+
+    <!-- Reporting period selection -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form asp-controller="SpendingInsights"
+                  asp-action="Index"
+                  method="get"
+                  class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+
+                    <label for="month" class="form-label">
+                        Month
+                    </label>
+
+                    <select id="month"
+                            name="month"
+                            class="form-select">
+
+                        @for (int month = 1;
+                              month <= 12;
+                              month++)
+                        {
+                            string monthName =
+                                System.Globalization
+                                    .CultureInfo
+                                    .InvariantCulture
+                                    .DateTimeFormat
+                                    .GetMonthName(month);
+
+                            <option value="@month"
+                                    selected="@(month == Model.SelectedMonth.Month)">
+                                @monthName
+                            </option>
+                        }
+
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+
+                    <label for="year" class="form-label">
+                        Year
+                    </label>
+
+                    <input id="year"
+                           name="year"
+                           type="number"
+                           min="2000"
+                           max="@DateTime.Today.Year"
+                           value="@Model.SelectedMonth.Year"
+                           class="form-control"
+                           required />
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        <i class="bi bi-search me-1"></i>
+                        View Insights
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <h3 class="mb-3">
+        @Model.SelectedMonth.ToString("MMMM yyyy")
+    </h3>
+
+    <p class="text-muted">
+        For the current month, spending is compared
+        with the equivalent elapsed portion of the
+        previous month where possible.
+        Budget comparisons use the full monthly limit.
+    </p>
+
+    <!-- Summary cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Current Period Spending
+                    </h6>
+
+                    <h3>
+                        @Model.TotalCurrentSpending.ToString("C2")
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Previous Period Spending
+                    </h6>
+
+                    @if (Model.HasPreviousData)
+                    {
+                        <h3>
+                            @Model.TotalPreviousSpending.ToString("C2")
+                        </h3>
+                    }
+                    else
+                    {
+                        <h3>N/A</h3>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Spending Insights
+                    </h6>
+
+                    <h3>
+                        @Model.Insights.Count
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- No-data and informational messages -->
+    <div class="alert alert-info" role="status">
+
+        <i class="bi bi-info-circle me-2"></i>
+
+        @Model.Message
+
+    </div>
+
+    @if (!Model.HasCurrentData)
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-body text-center py-5">
+
+                <h4>No Spending Data Available</h4>
+
+                <p class="text-muted">
+                    Add expenses and assign categories
+                    to begin receiving spending insights.
+                </p>
+
+                <a asp-controller="Expense"
+                   asp-action="Create"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Add Expense
+
+                </a>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Spending insight alerts -->
+        <h3 class="mb-3">
+            Spending Recommendations
+        </h3>
+
+        @if (!Model.Insights.Any())
+        {
+            <div class="alert alert-success">
+
+                <i class="bi bi-check-circle me-2"></i>
+
+                No alerts were triggered by the
+                current spending rules.
+
+            </div>
+        }
+        else
+        {
+            @foreach (var insight in Model.Insights)
+            {
+                <div class="alert alert-@insight.Severity">
+
+                    <h5 class="alert-heading">
+
+                        @insight.Title:
+                        @insight.CategoryName
+
+                    </h5>
+
+                    <p class="mb-0">
+                        @insight.Explanation
+                    </p>
+
+                </div>
+            }
+        }
+
+        <!-- Category spending table -->
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+
+                <h5 class="mb-0">
+                    Category Spending Breakdown
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped
+                                  table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Current Spending</th>
+                                <th>Previous Spending</th>
+                                <th>Change</th>
+                                <th>Budget Limit</th>
+                                <th>Budget Used</th>
+                                <th>Spending Share</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var category
+                                      in Model.Categories)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @category.CategoryName
+                                    </td>
+
+                                    <td>
+                                        @category.CurrentSpending.ToString("C2")
+                                    </td>
+
+                                    <td>
+                                        @(Model.HasPreviousData
+                                            ? category.PreviousSpending.ToString("C2")
+                                            : "N/A")
+                                    </td>
+
+                                    <td>
+
+                                        @if (Model.HasPreviousData &&
+                                             category.PercentageChange.HasValue)
+                                        {
+                                            string changeClass =
+                                                category.SpendingDifference > 0
+                                                    ? "text-danger"
+                                                    : "text-success";
+
+                                            <span class="@changeClass">
+
+                                                @category.PercentageChange.Value.ToString("F1")%
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                N/A
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+                                        @(category.BudgetLimit.HasValue
+                                            ? category.BudgetLimit.Value.ToString("C2")
+                                            : "Not Set")
+                                    </td>
+
+                                    <td>
+
+                                        @if (category.BudgetPercentage.HasValue)
+                                        {
+                                            decimal percentage =
+                                                category.BudgetPercentage.Value;
+
+                                            decimal barWidth =
+                                                Math.Clamp(
+                                                    percentage,
+                                                    0m,
+                                                    100m);
+
+                                            string barClass =
+                                                percentage > 100
+                                                    ? "bg-danger"
+                                                    : percentage >= 80
+                                                        ? "bg-warning"
+                                                        : "bg-success";
+
+                                            <div class="progress mb-1"
+                                                 style="height: 12px;">
+
+                                                <div class="progress-bar @barClass"
+                                                     role="progressbar"
+                                                     aria-label="Budget used"
+                                                     aria-valuenow="@barWidth"
+                                                     aria-valuemin="0"
+                                                     aria-valuemax="100"
+                                                     style="width: @(barWidth.ToString(System.Globalization.CultureInfo.InvariantCulture))%;">
+                                                </div>
+
+                                            </div>
+
+                                            <small>
+                                                @percentage.ToString("F1")%
+                                            </small>
+                                        }
+                                        else if (category.BudgetLimit == 0)
+                                        {
+                                            <span>
+                                                @(category.CurrentSpending > 0
+                                                    ? "Over $0 Budget"
+                                                    : "No Spending")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                N/A
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+                                        @category.SpendingShare.ToString("F1")%
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    }
+
+    <!-- Explain the insight rules -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                How Spending Insights Work
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <ul class="mb-3">
+
+                <li>
+                    <strong>Over Budget:</strong>
+                    Spending exceeds the configured
+                    category budget.
+                </li>
+
+                <li>
+                    <strong>Approaching Budget:</strong>
+                    Spending reaches 80% through 100%
+                    of the configured budget.
+                </li>
+
+                <li>
+                    <strong>Rising Spending:</strong>
+                    Spending increases by at least 25%
+                    and $25 compared with the previous
+                    reporting period.
+                </li>
+
+                <li>
+                    <strong>High Spending:</strong>
+                    A category represents at least 40%
+                    of total spending and contains at
+                    least $100 in expenses.
+                </li>
+
+                <li>
+                    <strong>New Spending:</strong>
+                    Spending exists in a category that
+                    had no recorded expenses during
+                    the previous reporting period.
+                </li>
+
+                <li>
+                    <strong>Insufficient Data:</strong>
+                    Spending comparisons are unavailable
+                    when previous-period expenses
+                    have not been recorded.
+                </li>
+
+            </ul>
+
+            <p class="text-muted mb-0">
+                These insights are generated using
+                transparent spending rules. High spending
+                does not necessarily mean an expense
+                was unnecessary.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
