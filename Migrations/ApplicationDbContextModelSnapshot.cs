@@ -157,6 +157,7 @@ namespace PersonalBudgetingAndFinanceApp.Migrations
 
                     b.Property<string>("BudgetName")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("ExpectedIncome")
@@ -175,7 +176,8 @@ namespace PersonalBudgetingAndFinanceApp.Migrations
 
                     b.HasKey("BudgetId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "Month", "Year")
+                        .IsUnique();
 
                     b.ToTable("Budgets");
                 });
@@ -205,10 +207,12 @@ namespace PersonalBudgetingAndFinanceApp.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("CategoryDescription")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("CategoryName")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("UserId")
@@ -238,6 +242,7 @@ namespace PersonalBudgetingAndFinanceApp.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ExpenseDescription")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("UserId")
@@ -266,10 +271,12 @@ namespace PersonalBudgetingAndFinanceApp.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("IncomeDescription")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("IncomeSource")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("UserId")
@@ -319,10 +326,12 @@ namespace PersonalBudgetingAndFinanceApp.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("GoalDescription")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("GoalName")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("InitialAmount")
