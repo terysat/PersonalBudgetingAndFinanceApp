@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using PersonalBudgetingAndFinanceApp.Models.Entities;
 using PersonalBudgetingAndFinanceApp.Models.ViewModels;
