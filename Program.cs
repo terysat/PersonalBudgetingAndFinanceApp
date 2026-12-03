@@ -148,3 +148,47 @@ app.MapRazorPages();
 
 // Start the application.
 app.Run();
+
+// Assign the Admin role to an existing demo account
+string? adminEmail = app.Configuration["DemoAdminEmail"];
+
+if (app.Environment.IsDevelopment() &&
+    !string.IsNullOrWhiteSpace(adminEmail))
+{
+    using var scope = app.Services.CreateScope();
+
+    var roleManager = scope.ServiceProvider
+        .GetRequiredService<RoleManager<IdentityRole>>();
+
+    var userManager = scope.ServiceProvider
+        .GetRequiredService<UserManager<User>>();
+
+    if (!await roleManager.RoleExistsAsync("Admin"))
+    {
+        var result = await roleManager.CreateAsync(new IdentityRole("Admin"));
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException("Unable to create Admin role.");
+        }
+    }
+
+    var admin = await userManager.FindByEmailAsync(adminEmail);
+
+    if (admin == null)
+    {
+        throw new InvalidOperationException("Admin account was not found.");
+    }
+
+    if (!await userManager.IsInRoleAsync(admin, "Admin"))
+    {
+        var result = await userManager.AddToRoleAsync(admin, "Admin");
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException("Unable to assign Admin role.");
+        }
+    }
+}
+
+app.Run();

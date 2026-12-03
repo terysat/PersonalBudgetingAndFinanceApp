@@ -56,14 +56,14 @@
 
                 @* Mobile navigation toggle *@
                 <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarMenu"
-                        aria-controls="navbarMenu"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
 
-                    <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
 
                 </button>
 
@@ -356,8 +356,8 @@
                        Displays income and expense totals,
                        category summaries, and financial charts. *@
                     <a class="sidebar-link"
-                       asp-controller="SpendingSummary"
-                       asp-action="Index">
+                        asp-controller="SpendingSummary"
+                        asp-action="Index">
 
                         <i class="bi bi-pie-chart-fill me-2"></i>
                         Spending Summary
@@ -383,6 +383,20 @@
                     </a>
 
                     @* END OF SPENDING INSIGHTS SIDEBAR *@
+
+                    @* Display administration link only for administrators *@
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="sidebar-link"
+                            asp-area=""
+                            asp-controller="Admin"
+                            asp-action="Index">
+
+                            <i class="bi bi-people me-2"></i>
+                            Registered Users
+
+                        </a>
+                    }
 
                 </div>
 
