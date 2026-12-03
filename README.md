@@ -221,4 +221,4 @@ Formal REST API and AJAX testing is pending.
 
 ## AI Disclosure
 
-[View AI Disclosure Document](Documents/AIDisclosure.txt)
+[View AI Disclosure Document](Documents/AI%20Disclosure.docx)
