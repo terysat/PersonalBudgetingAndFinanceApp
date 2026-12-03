@@ -1,4 +1,3 @@
-
 @using System.Text.Json
 @model PersonalBudgetingAndFinanceApp.Models.ViewModels.SpendingSummaryViewModel
 
@@ -26,9 +25,9 @@
       asp-append-version="true" />
 
 @* Page heading. *@
-<div class="mb-4">
+<div class="mb-3">
 
-    <h1>Spending Summary</h1>
+    <h2 class="mb-1">Spending Summary</h2>
 
     <p class="text-muted">
         Review your income, expenses, and spending trends.
@@ -42,7 +41,7 @@
 </div>
 
 @* Reporting filters. *@
-<div class="summary-panel mb-4">
+<div class="summary-panel mb-3">
 
     <h2 class="h5 mb-3">Report Filters</h2>
 
@@ -116,7 +115,7 @@
 
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-3 d-flex flex-wrap gap-2">
 
                 <button type="submit"
                         class="btn btn-primary">
@@ -154,9 +153,9 @@
 </p>
 
 @* Financial summary cards. *@
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-3">
 
-    <div class="col-md-6 col-xl-3">
+    <div class="col-sm-6 col-lg-3">
 
         <div class="summary-card">
 
@@ -176,7 +175,7 @@
 
     </div>
 
-    <div class="col-md-6 col-xl-3">
+    <div class="col-sm-6 col-lg-3">
 
         <div class="summary-card">
 
@@ -196,7 +195,7 @@
 
     </div>
 
-    <div class="col-md-6 col-xl-3">
+    <div class="col-sm-6 col-lg-3">
 
         <div class="summary-card">
 
@@ -216,7 +215,7 @@
 
     </div>
 
-    <div class="col-md-6 col-xl-3">
+    <div class="col-sm-6 col-lg-3">
 
         <div class="summary-card">
 
@@ -276,7 +275,7 @@ else
     }
 
     @* Chart containers. *@
-    <div class="row g-4 mb-4">
+    <div class="row g-3 mb-3">
 
         <div class="col-lg-6">
 
@@ -337,7 +336,7 @@ else
     </div>
 
     @* Financial trends over time. *@
-    <div class="summary-panel mb-4">
+    <div class="summary-panel mb-3">
 
         <h2 class="h5">
             Financial Trends
@@ -355,7 +354,7 @@ else
     </div>
 
     @* Expense category summary table. *@
-    <div class="summary-panel mb-4">
+    <div class="summary-panel mb-3">
 
         <h2 class="h5 mb-3">
             Expense Summary by Category
@@ -441,7 +440,7 @@ else
     </div>
 
     @* Income summary grouped by source. *@
-    <div class="summary-panel mb-4">
+    <div class="summary-panel mb-3">
 
         <h2 class="h5 mb-3">
             Income Summary by Source
@@ -508,7 +507,7 @@ else
     </div>
 
     @* Detailed financial totals by time interval. *@
-    <div class="summary-panel mb-4">
+    <div class="summary-panel mb-3">
 
         <h2 class="h5 mb-3">
             Financial Summary by Time Period

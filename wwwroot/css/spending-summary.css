@@ -1,110 +1,73 @@
+/* Spending Summary cards and report panels. */
+.summary-card,
+.summary-panel {
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.175);
+    border-radius: 6px;
+    padding: 16px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    min-width: 0;
+}
 
-/*
-           SPENDING SUMMARY STYLES
-           
-    */
-
-/* Financial summary cards. */
 .summary-card {
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 12px;
-    padding: 22px;
     height: 100%;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
 /* Financial summary labels. */
 .summary-label {
-    color: #6c757d;
+    color: var(--text-secondary, #64748b);
     font-size: 0.9rem;
-    font-weight: 500;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
-/* Main financial values. */
 .summary-value {
-    color: #212529;
-    font-size: 1.75rem;
+    color: var(--primary-dark, #243e56);
+    font-size: 1.5rem;
     font-weight: 700;
-    margin-bottom: 5px;
     overflow-wrap: anywhere;
 }
 
-/* Panels containing charts, tables, and filters. */
-.summary-panel {
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 12px;
-    padding: 24px;
-    height: 100%;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
-
-/* Standard chart container. */
+/* Fixed chart heights prevent oversized chart panels. */
 .chart-container {
     position: relative;
     width: 100%;
-    height: 320px;
-    margin-top: 20px;
+    height: 240px;
+    margin-top: 12px;
 }
 
-/* Larger financial trend chart. */
 .trend-chart {
-    height: 380px;
+    height: 260px;
 }
 
-/* Empty financial report message. */
 .summary-empty-state {
-    padding: 40px 20px;
+    padding: 16px;
     text-align: center;
-    background-color: #f8f9fa;
-    border: 1px dashed #ced4da;
-    border-radius: 12px;
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.175);
+    border-radius: 6px;
 }
 
-/* Financial table headings. */
 .summary-panel thead th {
     background-color: #f8f9fa;
     white-space: nowrap;
 }
 
-/* Financial table totals. */
 .summary-panel tfoot {
-    border-top: 2px solid #dee2e6;
     font-weight: 700;
 }
 
-/* Keep currency values on a single line. */
 .summary-panel td.text-end,
 .summary-panel th.text-end {
     white-space: nowrap;
 }
 
-/* Responsive styling for mobile devices. */
-@media (max-width: 576px) {
-
+@media print {
+    .summary-panel.h-100,
     .summary-card {
-        padding: 16px;
-    }
-
-    .summary-panel {
-        padding: 16px;
-    }
-
-    .summary-value {
-        font-size: 1.4rem;
+        height: auto !important;
     }
 
     .chart-container {
-        height: 280px;
-    }
-
-    .trend-chart {
-        height: 320px;
-    }
-
-    .summary-empty-state {
-        padding: 25px 15px;
+        break-inside: avoid;
     }
 }
