@@ -1,6 +1,12 @@
 # PersonalBudgetingAndFinanceApp
+Fall 2026 | CSCI 3110 - Advanced Web Project
+
+## Team Members
+Michael Bobbitt
+Terysa Brewer
 
 ## Project Overview
+Our project is a personal budgeting and financing web application. The purpose of the application is to help users manage their income and expenses in one place. Users will be able to enter their income and expenses, monitor their spending, and create budgets. The application will have the ability to categorize expenses to provide users with insights of where their income ends up going and will also give tips on how to cut spending to unnecessary categories.
 
 ## Technologies Used
 - C#/.NET 10
@@ -27,7 +33,9 @@
 - View current financial balance
 - Navigate to financial management features
 ### Income Management
-
+- Add income
+- View income history
+- Edit and delete income
 ### Expense Management
 - Add expenses
 - View expense history
@@ -75,18 +83,15 @@
 
 ## How to Use the Application
 
-## Screenshots
-
 ## Project Requirements
 
-## Team Members & Contributions
-Michael Bobbitt
-Terysa Brewer
-
-Fall 2026 | CSCI 3110 - Advanced Web Project
-
-## Known Issues & Limitations
-
 ## Future Improvements
-
-## Acknowledgements
+- Creation of different accounts, such as:
+    - Guest user, no sign in required, but only has access to "view only" budget progress dashboards, and has to be invited by a budget owner
+    - Co-budget user, for users such as budget owner spouses, has access to most features than a "normal" application user, but has to be invited by the budget owner
+- Ability to add recurring expenses and income
+- Ability to copy over "default" budgets into new months, so same amounts for categories don't have to be entered everytime
+- More admin responsibilities:
+    - Show user last login
+    - Delete "inactive" user accounts
+    - Password resets for users
