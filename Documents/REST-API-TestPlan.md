@@ -17,9 +17,7 @@ Budget API testing is documented separately in
 
 ## Purpose
 
-Verify that the REST API endpoints correctly perform
-CRRUD operations, validate submitted information,
-and return appropriate HTTP status codes.
+Verify that the REST API endpoints correctly perform CRRUD operations, validate submitted information, and return appropriate HTTP status codes.
 
 ## Testing Instructions
 
@@ -301,6 +299,7 @@ Additional testing confirmed negative amount validation, authentication requirem
 
 Temporary API test records were removed after testing.
 
-This report documents completed tests only. Cross-user ownership, missing antiforgery tokens, and persistence after restarting the application were not independently tested.
+This report documents completed tests only. 
+Cross-user ownership, missing antiforgery tokens, and persistence after restarting the application were not independently tested.
 
 No application code changes were required.

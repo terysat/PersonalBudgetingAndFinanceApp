@@ -105,6 +105,7 @@ The core Savings Progress AJAX functionality was successfully tested using brows
 
 Savings information was dynamically updated through a Razor partial view without a full page reload.
 
-This report documents completed tests only. Additional edge-case and security testing was outside the scope of this testing session.
+This report documents completed tests only. 
+Additional edge-case and security testing was outside the scope of this testing session.
 
 No application code changes were required.

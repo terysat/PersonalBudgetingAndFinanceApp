@@ -55,13 +55,9 @@ Verify that budget progress information is retrieved from the REST API using AJA
 | Zero-dollar budget handling | PASS |
 | Network failure recovery | PASS |
 
-## Screenshots
-- [Successful AJAX Request](BudgetProgress-Success.png)
-- [JSON Response](BudgetProgress-JSON-Response.png)
-- [Dynamic Data Update](BudgetProgress-DynamicUpdate.png)
-- [Network Error Recovery](BudgetProgress-ErrorRecovery.png)
-
 ## Conclusion
-Budget Progress successfully retrieves JSON data from the REST API and dynamically updates spending amounts, remaining balances, and progress bars without a full page reload. Recovery from a simulated network failure was successful. The user-facing error message was not verified during the failure.
+Budget Progress successfully retrieves JSON data from the REST API and dynamically updates spending amounts, remaining balances, and progress bars without a full page reload. 
+Recovery from a simulated network failure was successful. 
+The user-facing error message was not verified during the failure.
 
 No code changes were required.

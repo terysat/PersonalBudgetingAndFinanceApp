@@ -3,8 +3,7 @@
 Date Tested: December 3, 2026
 
 ## Purpose
-Verify that the Budget API supports CRRUD operations, data validation,
-duplicate budget prevention, and authentication.
+Verify that the Budget API supports CRRUD operations, data validation, duplicate budget prevention, and authentication.
 
 ## API Endpoints
 
@@ -65,8 +64,7 @@ console.log(response.status);
 
 Expected Result: HTTP 200 OK.
 
-The antiforgery token is required for POST, PUT, and DELETE requests
-because the application uses cookie-based authentication.
+The antiforgery token is required for POST, PUT, and DELETE requests because the application uses cookie-based authentication.
 
 ## Test 4: Create Budget
 
@@ -144,8 +142,7 @@ Expected Result: HTTP 400 Bad Request.
 
 ## Test 7: Duplicate Budget Prevention
 
-Attempt to update the temporary budget to a month and year
-that already belong to another existing budget.
+Attempt to update the temporary budget to a month and year that already belong to another existing budget.
 
 December 2026 is used in the example below.
 
@@ -215,8 +212,7 @@ var response = await fetch("/api/budgets/9/progress");
 console.log(response.status, await response.json());
 ```
 
-Expected Result: HTTP 200 OK with JSON data containing budget
-progress, actual spending, remaining amounts, and percentages.
+Expected Result: HTTP 200 OK with JSON data containing budget progress, actual spending, remaining amounts, and percentages.
 
 Additional testing instructions are available in the
 [Budget Progress AJAX Test Plan](AjaxTesting/BudgetProgress-Testing.md).
@@ -240,9 +236,7 @@ Additional testing instructions are available in the
 
 ## Conclusion
 
-All Budget API operations tested successfully. The API correctly
-handled valid requests, rejected invalid data, prevented duplicate
-monthly budgets, and rejected unauthenticated requests.
+All Budget API operations tested successfully. 
+The API correctly handled valid requests, rejected invalid data, prevented duplicate monthly budgets, and rejected unauthenticated requests.
 
-Temporary API test records were removed after testing.
-No application code changes were required.
+Temporary API test records were removed after testing. No application code changes were required.

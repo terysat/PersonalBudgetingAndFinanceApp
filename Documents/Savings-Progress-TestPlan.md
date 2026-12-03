@@ -73,6 +73,7 @@ The application correctly displayed contributed amounts, initial savings, total 
 
 Additional AJAX testing verified that savings progress could be updated without a full page reload.
 
-This report documents completed tests only. Additional edge-case and security tests were not performed during this testing session.
+This report documents completed tests only. 
+Additional edge-case and security tests were not performed during this testing session.
 
 No application code changes were required.

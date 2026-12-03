@@ -14,13 +14,9 @@
 
 ## 2. Purpose
 
-Verify that income and expense records are correctly
-aggregated by date range, reporting period, expense
-category, and income source.
+Verify that income and expense records are correctly aggregated by date range, reporting period, expense category, and income source.
 
-Verify that financial totals and charts match known
-sample data and remain accurate after records are
-created, edited, or deleted.
+Verify that financial totals and charts match known sample data and remain accurate after records are created, edited, or deleted.
 
 ## 3. Calculation Rules
 
@@ -237,16 +233,11 @@ retested before merging.
 
 ## 20. Conclusion
 
-The spending summary feature aggregates financial
-records by reporting period, expense category,
-and income source.
+The spending summary feature aggregates financial records by reporting period, expense category, and income source.
 
-Financial calculations are generated from current
-database records and displayed through Razor views
-and Chart.js visualizations.
+Financial calculations are generated from current database records and displayed through Razor views and Chart.js visualizations.
 
-Final verification requires comparing actual
-application results against the known sample data.
+Final verification requires comparing actual application results against the known sample data.
 
 Testing Status: - Testing Status: Supplemental test plan.
 Formal execution not documented.
