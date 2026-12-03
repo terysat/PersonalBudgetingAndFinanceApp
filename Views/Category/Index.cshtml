@@ -104,7 +104,7 @@ else
                                 <td>@category.CategoryName</td>
 
                                 @* Display the category description *@
-                                <td>@category.CategoryDescription</td>
+                                <td>@(string.IsNullOrWhiteSpace(category.CategoryDescription) ? "No description" : category.CategoryDescription)</td>
 
                                 @* Links to Details, Edit, and Delete *@
                                 <td class="text-center">

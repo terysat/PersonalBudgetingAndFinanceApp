@@ -7,38 +7,47 @@
 
 <h2 class="mb-3">Category Details</h2>
 
-@* Display the category information *@
-<div class="mb-4">
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h3 class="h5 mb-0">Category Information</h3>
+    </div>
 
-    @* Display the category name *@
-    <p>
-        <strong>Name:</strong> @Model.CategoryName
-    </p>
+    <div class="card-body">
 
-    @* Display the category description *@
-    <p>
-        <strong>Description:</strong> @Model.CategoryDescription
-    </p>
+        @* Display the category information *@
+        <div class="mb-4">
 
+            @* Display the category name *@
+            <p>
+                <strong>Name:</strong> @Model.CategoryName
+            </p>
+
+            @* Display the category description *@
+            <p>
+                <strong>Description:</strong> @(string.IsNullOrWhiteSpace(Model.CategoryDescription) ? "No description provided." : Model.CategoryDescription)
+            </p>
+
+        </div>
+
+        @* Link to the Edit GET method for this category *@
+        <a asp-action="Edit"
+            asp-route-id="@Model.CategoryId"
+            class="btn btn-primary">
+            <i class="bi bi-pencil me-1"></i>
+            Edit
+        </a>
+
+        @* Link to the Delete GET method for this category *@
+        <a asp-action="Delete"
+            asp-route-id="@Model.CategoryId"
+            class="btn btn-outline-danger">
+            <i class="bi bi-trash me-1"></i>
+            Delete Category
+        </a>
+
+        @* Return to the category list *@
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Back to Categories
+        </a>
+    </div>
 </div>
-
-@* Link to the Edit GET method for this category *@
-<a asp-action="Edit"
-    asp-route-id="@Model.CategoryId"
-    class="btn btn-primary">
-    <i class="bi bi-pencil me-1"></i>
-    Edit
-</a>
-
-@* Link to the Delete GET method for this category *@
-<a asp-action="Delete"
-    asp-route-id="@Model.CategoryId"
-    class="btn btn-outline-danger">
-    <i class="bi bi-trash me-1"></i>
-    Delete Category
-</a>
-
-@* Return to the category list *@
-<a asp-action="Index" class="btn btn-outline-secondary">
-    Back to Categories
-</a>

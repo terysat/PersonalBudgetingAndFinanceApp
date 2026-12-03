@@ -7,43 +7,48 @@
 
 <h2 class="mb-3">Create Category</h2>
 
-@* Create a form that sends data to the Create POST method *@
-<form asp-action="Create" method="post">
+<div class="card shadow-sm">
+    <div class="card-body">
 
-    @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
-    @Html.AntiForgeryToken()
+        @* Create a form that sends data to the Create POST method *@
+        <form asp-action="Create" method="post">
 
-    @* Input for the category name *@
-    <div class="mb-3">
-        <label asp-for="CategoryName" class="form-label">Name</label>
-        <input asp-for="CategoryName" class="form-control" />
+            @* Security token to help prevent Cross-Site Request Forgery (CSRF) attacks *@
+            @Html.AntiForgeryToken()
 
-        @* Display validation errors for CategoryName *@
-        <span asp-validation-for="CategoryName" class="text-danger"></span>
+            @* Input for the category name *@
+            <div class="mb-3">
+                <label asp-for="CategoryName" class="form-label">Name</label>
+                <input asp-for="CategoryName" class="form-control" />
+
+                @* Display validation errors for CategoryName *@
+                <span asp-validation-for="CategoryName" class="text-danger"></span>
+            </div>
+
+            @* Optional Description *@
+            <div class="mb-3">
+                <label asp-for="CategoryDescription" class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="CategoryDescription"
+                    class="form-control"
+                    rows="3"></textarea>
+
+                @* Display validation errors for CategoryDescription *@
+                <span asp-validation-for="CategoryDescription" class="text-danger"></span>
+            </div>
+
+            @* Submit the form to CategoryController's Create POST method *@
+            <button type="submit" class="btn btn-primary">
+                Save Category
+            </button>
+
+            @* Return to the category list without saving *@
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                Cancel
+            </a>
+
+        </form>
     </div>
-
-    @* Optional Description *@
-    <div class="mb-3">
-        <label asp-for="CategoryDescription" class="form-label">
-            Description
-        </label>
-
-        <textarea asp-for="CategoryDescription"
-            class="form-control"
-            rows="3"></textarea>
-
-        @* Display validation errors for CategoryDescription *@
-        <span asp-validation-for="CategoryDescription" class="text-danger"></span>
-    </div>
-
-    @* Submit the form to CategoryController's Create POST method *@
-    <button type="submit" class="btn btn-primary">
-        Save Category
-    </button>
-
-    @* Return to the category list without saving *@
-    <a asp-action="Index" class="btn btn-outline-secondary ms-2">
-        Cancel
-    </a>
-
-</form>
+</div>
