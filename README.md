@@ -127,7 +127,7 @@ API endpoints require cookie-based authentication and validate user ownership of
 - **Budget Progress:** Retrieves budget progress, actual spending, remaining amounts, and progress percentages using
   `GET /api/budgets/{id}/progress`.
 
-  Testing instructions, results, and screenshots are available below
+  Testing instructions are available below
 
   [Budget Progress Testing](Documents/AjaxTesting/BudgetProgress-Testing.md)
 
@@ -135,7 +135,7 @@ API endpoints require cookie-based authentication and validate user ownership of
   `GET /SavingsProgress/ProgressData`.
 
   Testing instructions are available below
-  
+
   [Savings Progress Testing](Documents/AjaxTesting/AJAX-Savings-Progress-TestPlan.md)
 
 Both features use AJAX to update information without requiring a full page reload.
@@ -209,7 +209,9 @@ http://localhost:5081
 
 The application was presented and demonstrated in class. Testing plans are available in the `Documents/` folder.
 
-Formal REST API and AJAX testing is pending.
+Both AJAX features and all four REST API resources were successfully tested using browser Developer Tools.
+
+All 20 core CRRUD operations passed, along with additional tests for invalid data, duplicate budget prevention, authentication, and verification of updated and deleted records.
 
 ## Future Improvements
 - Guest users with invited, read-only access to budget progress.
