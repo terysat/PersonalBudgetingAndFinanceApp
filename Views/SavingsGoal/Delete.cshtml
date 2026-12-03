@@ -15,75 +15,84 @@
     Associated savings contributions will also be deleted.
 </div>
 
-@* Display the information for the goal being deleted *@
-<dl class="row mb-4">
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h3 class="h5 mb-0">Savings Goal Information</h3>
+    </div>
 
-    @* Display the goal name *@
-    <dt class="col-sm-3">
-        Goal Name
-    </dt>
+    <div class="card-body">
 
-    <dd class="col-sm-9">
-        @Model.GoalName
-    </dd>
+        @* Display the information for the goal being deleted *@
+        <dl class="row mb-4">
 
-    @* Display the target amount *@
-    <dt class="col-sm-3">
-        Target Amount
-    </dt>
+            @* Display the goal name *@
+            <dt class="col-sm-3">
+                Goal Name
+            </dt>
 
-    <dd class="col-sm-9">
-        @Model.GoalAmount.ToString("C")
-    </dd>
+            <dd class="col-sm-9">
+                @Model.GoalName
+            </dd>
 
-    @* Display the initial amount *@
-    <dt class="col-sm-3">
-        Initial Amount
-    </dt>
+            @* Display the target amount *@
+            <dt class="col-sm-3">
+                Target Amount
+            </dt>
 
-    <dd class="col-sm-9">
-        @Model.InitialAmount.ToString("C")
-    </dd>
+            <dd class="col-sm-9">
+                @Model.GoalAmount.ToString("C")
+            </dd>
 
-    @* Display the target date *@
-    <dt class="col-sm-3">
-        Target Date
-    </dt>
+            @* Display the initial amount *@
+            <dt class="col-sm-3">
+                Initial Amount
+            </dt>
 
-    <dd class="col-sm-9">
-        @Model.TargetDate.ToString("d")
-    </dd>
+            <dd class="col-sm-9">
+                @Model.InitialAmount.ToString("C")
+            </dd>
 
-    @* Display the optional description *@
-    <dt class="col-sm-3">
-        Description
-    </dt>
+            @* Display the target date *@
+            <dt class="col-sm-3">
+                Target Date
+            </dt>
 
-    <dd class="col-sm-9">
-        @(string.IsNullOrWhiteSpace(Model.GoalDescription)
-            ? "No description provided."
-            : Model.GoalDescription)
-    </dd>
+            <dd class="col-sm-9">
+                @Model.TargetDate.ToString("d")
+            </dd>
 
-</dl>
+            @* Display the optional description *@
+            <dt class="col-sm-3">
+                Description
+            </dt>
 
-@* Create a form that sends data to the Delete POST method *@
-<form asp-action="Delete"
-    asp-route-id="@Model.SavingsGoalId"
-    method="post">
+            <dd class="col-sm-9">
+                @(string.IsNullOrWhiteSpace(Model.GoalDescription)
+                    ? "No description provided."
+                    : Model.GoalDescription)
+            </dd>
 
-    @* Security token to help prevent CSRF attacks *@
-    @Html.AntiForgeryToken()
+        </dl>
 
-    @* Display validation errors if deletion is blocked *@
-    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        @* Create a form that sends data to the Delete POST method *@
+        <form asp-action="Delete"
+            asp-route-id="@Model.SavingsGoalId"
+            method="post">
 
-    @* Confirm permanent deletion of the savings goal *@
-    <button type="submit" class="btn btn-danger">
-        <i class="bi bi-trash me-1"></i>Confirm Delete
-    </button>
+            @* Security token to help prevent CSRF attacks *@
+            @Html.AntiForgeryToken()
 
-    @* Cancel deletion and return to Index *@
-    <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+            @* Display validation errors if deletion is blocked *@
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
-</form>
+            @* Confirm permanent deletion of the savings goal *@
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>Confirm Delete
+            </button>
+
+            @* Cancel deletion and return to Index *@
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+
+        </form>
+    </div>
+</div>

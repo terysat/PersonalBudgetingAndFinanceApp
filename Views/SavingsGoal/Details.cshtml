@@ -9,131 +9,118 @@
     Savings Goal Details
 </h2>
 
-<!-- Display savings goal information -->
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h3 class="h5 mb-0">Savings Goal Information</h3>
+    </div>
 
-<dl class="row mb-4">
+    <div class="card-body">
 
-    <dt class="col-sm-3">
-        Goal Name
-    </dt>
+        <!-- Display savings goal information -->
 
-    <dd class="col-sm-9">
+        <dl class="row mb-4">
 
-        @Model.GoalName
+            <dt class="col-sm-3">
+                Goal Name
+            </dt>
 
-    </dd>
+            <dd class="col-sm-9">
+                @Model.GoalName
+            </dd>
 
-    <dt class="col-sm-3">
-        Target Amount
-    </dt>
+            <dt class="col-sm-3">
+                Target Amount
+            </dt>
 
-    <dd class="col-sm-9">
+            <dd class="col-sm-9">
+                @Model.GoalAmount.ToString("C")
+            </dd>
 
-        @Model.GoalAmount.ToString("C")
+            <dt class="col-sm-3">
+                Initial Amount
+            </dt>
 
-    </dd>
+            <dd class="col-sm-9">
+                @Model.InitialAmount.ToString("C")
+            </dd>
 
-    <dt class="col-sm-3">
-        Initial Amount
-    </dt>
+            <dt class="col-sm-3">
+                Target Date
+            </dt>
 
-    <dd class="col-sm-9">
+            <dd class="col-sm-9">
+                @Model.TargetDate.ToString("d")
+            </dd>
 
-        @Model.InitialAmount.ToString("C")
+            <dt class="col-sm-3">
+                Description
+            </dt>
 
-    </dd>
+            <dd class="col-sm-9">
+                @(string.IsNullOrWhiteSpace(Model.GoalDescription)
+                    ? "No description provided."
+                    : Model.GoalDescription)
+            </dd>
 
-    <dt class="col-sm-3">
-        Target Date
-    </dt>
+        </dl>
 
-    <dd class="col-sm-9">
+        <!-- Savings goal action buttons -->
 
-        @Model.TargetDate.ToString("d")
+        <div class="d-flex flex-wrap gap-2">
 
-    </dd>
+            <a asp-controller="SavingsContribution"
+               asp-action="Create"
+               asp-route-savingsGoalId="@Model.SavingsGoalId"
+               class="btn btn-primary">
 
-    <dt class="col-sm-3">
-        Description
-    </dt>
+                <i class="bi bi-plus-circle me-1"></i>
+                Add Contribution
 
-    <dd class="col-sm-9">
+            </a>
 
-        @(string.IsNullOrWhiteSpace(Model.GoalDescription)
-            ? "No description provided."
-            : Model.GoalDescription)
+            <a asp-controller="SavingsContribution"
+               asp-action="Index"
+               class="btn btn-outline-primary">
 
-    </dd>
+                <i class="bi bi-piggy-bank me-1"></i>
+                View Contributions
 
-</dl>
+            </a>
 
-<!-- Savings goal action buttons -->
+            <a asp-controller="SavingsProgress"
+               asp-action="Index"
+               class="btn btn-outline-primary">
 
-<div class="d-flex flex-wrap gap-2">
+                <i class="bi bi-graph-up-arrow me-1"></i>
+                Savings Progress
 
-    <!-- NEW: Add a contribution to this goal -->
+            </a>
 
-    <a asp-controller="SavingsContribution"
-       asp-action="Create"
-       asp-route-savingsGoalId="@Model.SavingsGoalId"
-       class="btn btn-success">
+            <a asp-action="Edit"
+               asp-route-id="@Model.SavingsGoalId"
+               class="btn btn-primary">
 
-        <i class="bi bi-plus-circle me-1"></i>
-        Add Contribution
+                <i class="bi bi-pencil me-1"></i>
+                Edit
 
-    </a>
+            </a>
 
-    <!-- NEW: View all contributions -->
+            <a asp-action="Delete"
+               asp-route-id="@Model.SavingsGoalId"
+               class="btn btn-outline-danger">
 
-    <a asp-controller="SavingsContribution"
-       asp-action="Index"
-       class="btn btn-outline-success">
+                <i class="bi bi-trash me-1"></i>
+                Delete
 
-        <i class="bi bi-piggy-bank me-1"></i>
-        View Contributions
+            </a>
 
-    </a>
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
 
-    <!-- NEW: View savings progress -->
+                Back to Savings Goals
 
-    <a asp-controller="SavingsProgress"
-       asp-action="Index"
-       class="btn btn-outline-info">
+            </a>
 
-        <i class="bi bi-graph-up-arrow me-1"></i>
-        Savings Progress
-
-    </a>
-
-    <!-- Existing Edit button -->
-
-    <a asp-action="Edit"
-       asp-route-id="@Model.SavingsGoalId"
-       class="btn btn-primary">
-
-        <i class="bi bi-pencil me-1"></i>
-        Edit
-
-    </a>
-
-    <!-- Existing Delete button -->
-
-    <a asp-action="Delete"
-       asp-route-id="@Model.SavingsGoalId"
-       class="btn btn-outline-danger">
-
-        <i class="bi bi-trash me-1"></i>
-        Delete
-
-    </a>
-
-    <!-- Existing Back button -->
-
-    <a asp-action="Index"
-       class="btn btn-outline-secondary">
-
-        Back to Savings Goals
-
-    </a>
-
+        </div>
+    </div>
 </div>

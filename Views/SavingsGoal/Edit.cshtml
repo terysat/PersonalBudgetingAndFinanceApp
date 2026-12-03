@@ -12,8 +12,8 @@
     Update the information for your savings goal.
 </p>
 
-<div class="row">
-    <div class="col-md-6">
+<div class="card shadow-sm">
+    <div class="card-body">
 
         @* Submit the updated goal to the Edit POST action *@
         <form asp-action="Edit"
@@ -32,7 +32,7 @@
 
             @* Allow the user to update the goal name *@
             <div class="mb-3">
-                <label asp-for="GoalName" class="form-label"></label>
+                <label asp-for="GoalName" class="form-label">Goal Name</label>
 
                 <input asp-for="GoalName"
                     class="form-control" />
@@ -43,7 +43,7 @@
 
             @* Allow the user to update the target amount *@
             <div class="mb-3">
-                <label asp-for="GoalAmount" class="form-label"></label>
+                <label asp-for="GoalAmount" class="form-label">Target Amount</label>
 
                 <div class="input-group">
                     <span class="input-group-text">$</span>
@@ -62,7 +62,7 @@
 
             @* Allow the user to update the initial amount *@
             <div class="mb-3">
-                <label asp-for="InitialAmount" class="form-label"></label>
+                <label asp-for="InitialAmount" class="form-label">Initial Amount</label>
 
                 <div class="input-group">
                     <span class="input-group-text">$</span>
@@ -80,7 +80,7 @@
 
             @* Allow the user to update the target date *@
             <div class="mb-3">
-                <label asp-for="TargetDate" class="form-label"></label>
+                <label asp-for="TargetDate" class="form-label">Target Date</label>
 
                 <input asp-for="TargetDate"
                     type="date"
@@ -92,7 +92,7 @@
 
             @* Allow the user to update the optional description *@
             <div class="mb-3">
-                <label asp-for="GoalDescription" class="form-label"></label>
+                <label asp-for="GoalDescription" class="form-label">Description (Optional)</label>
 
                 <textarea asp-for="GoalDescription"
                     class="form-control"

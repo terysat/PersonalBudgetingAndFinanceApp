@@ -12,8 +12,8 @@
     Enter the information for your new savings goal.
 </p>
 
-<div class="row">
-    <div class="col-md-6">
+<div class="card shadow-sm">
+    <div class="card-body">
 
         @* Submit the form to the controller's Create POST action *@
         <form asp-action="Create" method="post">
@@ -27,7 +27,7 @@
 
             @* Goal Name input field *@
             <div class="mb-3">
-                <label asp-for="GoalName" class="form-label"></label>
+                <label asp-for="GoalName" class="form-label">Goal Name</label>
 
                 <input asp-for="GoalName"
                     class="form-control"
@@ -40,7 +40,7 @@
 
             @* Target Amount input field *@
             <div class="mb-3">
-                <label asp-for="GoalAmount" class="form-label"></label>
+                <label asp-for="GoalAmount" class="form-label">Target Amount</label>
 
                 <div class="input-group">
                     <span class="input-group-text">$</span>
@@ -59,7 +59,7 @@
 
             @* Initial Amount input field *@
             <div class="mb-3">
-                <label asp-for="InitialAmount" class="form-label"></label>
+                <label asp-for="InitialAmount" class="form-label">Initial Amount</label>
 
                 <div class="input-group">
                     <span class="input-group-text">$</span>
@@ -78,7 +78,7 @@
 
             @* Target Date input field *@
             <div class="mb-3">
-                <label asp-for="TargetDate" class="form-label"></label>
+                <label asp-for="TargetDate" class="form-label">Target Date</label>
 
                 <input asp-for="TargetDate"
                     type="date"
@@ -91,7 +91,7 @@
 
             @* Optional description input field *@
             <div class="mb-3">
-                <label asp-for="GoalDescription" class="form-label"></label>
+                <label asp-for="GoalDescription" class="form-label">Description (Optional)</label>
 
                 <textarea asp-for="GoalDescription"
                     class="form-control"
