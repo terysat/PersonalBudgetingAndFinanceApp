@@ -78,7 +78,11 @@ function addProgressRow(category) {
     // Display red if over budget, green otherwise
     progressBar.className = category.remaining < 0
         ? "progress-bar bg-danger"
-        : "progress-bar bg-success";
+        : "progress-bar";
+
+    if (category.remaining >= 0) {
+        progressBar.style.backgroundColor = "var(--primary-blue)";
+    }
 
     // Limit the progress bar width to 100%
     const percentage = Number(category.percentage);
@@ -102,8 +106,8 @@ function addProgressRow(category) {
 
     percentageLabel.textContent = zeroBudget
         ? (category.actualSpent > 0
-            ? "Over budget (no spending allowed)"
-            : "No spending allowed")
+        ? "Over budget (no spending allowed)"
+        : "No spending allowed")
         : `${percentage.toFixed(1)}% spent`;
 
     progress.appendChild(progressBar);

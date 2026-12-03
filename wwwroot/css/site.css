@@ -6,11 +6,11 @@
 /* Define reusable application colors */
 :root {
     --primary-dark: #243E56;
-    --primary-blue: #527FA9;
+    --primary-blue: #426A90;
     --primary-light: #E8EFF7;
     --background: #F5F7FA;
     --text-primary: #1E293B;
-    --text-secondary: #64748B;
+    --text-secondary: #475569;
     --border-color: #E2E8F0;
 }
 
@@ -141,8 +141,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Apply Slate Blue to Bootstrap primary buttons */
 .btn-primary {
-    --bs-btn-bg: #527FA9;
-    --bs-btn-border-color: #527FA9;
+    --bs-btn-bg: #426A90;
+    --bs-btn-border-color: #426A90;
     --bs-btn-hover-bg: #243E56;
     --bs-btn-hover-border-color: #243E56;
     --bs-btn-active-bg: #243E56;
@@ -151,10 +151,10 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Apply Slate Blue to outlined primary buttons */
 .btn-outline-primary {
-    --bs-btn-color: #527FA9;
-    --bs-btn-border-color: #527FA9;
-    --bs-btn-hover-bg: #527FA9;
-    --bs-btn-hover-border-color: #527FA9;
+    --bs-btn-color: #426A90;
+    --bs-btn-border-color: #426A90;
+    --bs-btn-hover-bg: #426A90;
+    --bs-btn-hover-border-color: #426A90;
     --bs-btn-active-bg: #243E56;
     --bs-btn-active-border-color: #243E56;
 }
