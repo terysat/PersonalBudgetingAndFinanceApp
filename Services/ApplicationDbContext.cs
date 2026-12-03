@@ -26,6 +26,11 @@ public class ApplicationDbContext : IdentityDbContext<User>
     {
         base.OnModelCreating(modelBuilder);
 
+        // Store contribution descriptions in a non-nullable database column.
+        modelBuilder.Entity<SavingsContribution>()
+            .Property(sc => sc.ContributionDescription)
+            .IsRequired();
+
         // Prevent users from creating duplicate budgets for the same month and year
         modelBuilder.Entity<Budget>()
             .HasIndex(b => new { b.UserId, b.Month, b.Year })

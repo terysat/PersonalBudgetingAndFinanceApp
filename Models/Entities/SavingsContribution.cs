@@ -11,8 +11,7 @@ public class SavingsContribution : IValidatableObject
     // Optional contribution description.
     [Display(Name = "Description")]
     [StringLength(500)]
-    public string ContributionDescription { get; set; }
-        = string.Empty;
+    public string? ContributionDescription { get; set; }
 
     // Contribution amount.
     [Display(Name = "Contribution Amount")]

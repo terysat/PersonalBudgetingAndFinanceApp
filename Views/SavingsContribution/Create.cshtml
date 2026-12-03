@@ -1,100 +1,58 @@
+@* Define the model this View will use *@
 @model PersonalBudgetingAndFinanceApp.Models.Entities.SavingsContribution
 
 @{
+    // Set the browser page title
     ViewData["Title"] = "Add Savings Contribution";
 }
 
-<div class="container-fluid py-4">
+<h2 class="mb-3">Add Savings Contribution</h2>
 
-    <h1 class="mb-3">
+<p class="text-muted">
+    Record money contributed toward one of your savings goals.
+</p>
 
-        <i class="bi bi-plus-circle me-2"></i>
-        Add Savings Contribution
+@* Check whether the user has a savings goal before creating a contribution *@
+@if (ViewBag.HasSavingsGoals != true)
+{
+    <div class="alert alert-warning">
+        <h5>No Savings Goals Available</h5>
 
-    </h1>
+        <p>
+            You must create a savings goal before adding a contribution.
+        </p>
 
-    <p class="text-muted">
+        <a asp-controller="SavingsGoal" 
+           asp-action="Create" 
+           class="btn btn-primary">Create Savings Goal</a>
 
-        Record money contributed toward one of your
-        savings goals.
+        <a asp-action="Index" 
+           class="btn btn-outline-secondary">Back to Contributions</a>
+    </div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body">
 
-    </p>
+            @* Submit contribution information to the controller *@
+            <form asp-action="Create" method="post">
 
-    @if (ViewBag.HasSavingsGoals != true)
-    {
-        <div class="alert alert-warning">
+                @* Reuse the shared contribution form fields and validation *@
+                <partial name="_ContributionForm" model="Model" />
 
-            <h5>No Savings Goals Available</h5>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" 
+                            class="btn btn-primary">Save Contribution</button>
 
-            <p>
-                You must create a savings goal before
-                adding a contribution.
-            </p>
+                    <a asp-action="Index" 
+                       class="btn btn-outline-secondary">Cancel</a>
+                </div>
 
-            <a asp-controller="SavingsGoal"
-               asp-action="Create"
-               class="btn btn-primary">
-
-                Create Savings Goal
-
-            </a>
-
-            <a asp-action="Index"
-               class="btn btn-outline-secondary">
-
-                Back to Contributions
-
-            </a>
-
+            </form>
         </div>
-    }
-    else
-    {
-        <div class="card shadow-sm">
-
-            <div class="card-header">
-
-                <h5 class="mb-0">
-                    Contribution Information
-                </h5>
-
-            </div>
-
-            <div class="card-body">
-
-                <form asp-action="Create"
-                      method="post">
-
-                    <partial name="_ContributionForm"
-                             model="Model" />
-
-                    <div class="d-flex gap-2 mt-4">
-
-                        <button type="submit"
-                                class="btn btn-primary">
-
-                            <i class="bi bi-check-circle me-1"></i>
-                            Save Contribution
-
-                        </button>
-
-                        <a asp-action="Index"
-                           class="btn btn-outline-secondary">
-
-                            Cancel
-
-                        </a>
-
-                    </div>
-
-                </form>
-
-            </div>
-
-        </div>
-    }
-
-</div>
+    </div>
+}
 
 @section Scripts
 {

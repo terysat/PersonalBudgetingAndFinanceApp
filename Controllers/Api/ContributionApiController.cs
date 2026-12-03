@@ -44,7 +44,7 @@ public class ContributionApiController : ControllerBase
             contribution.SavingsGoalId,
             contribution.ContributionAmount,
             contribution.ContributionDate,
-            contribution.ContributionDescription
+            contribution.ContributionDescription ?? string.Empty
         );
     }
 

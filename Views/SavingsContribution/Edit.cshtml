@@ -1,69 +1,38 @@
+@* Define the model this View will use *@
 @model PersonalBudgetingAndFinanceApp.Models.Entities.SavingsContribution
 
 @{
+    // Set the browser page title
     ViewData["Title"] = "Edit Savings Contribution";
 }
 
-<div class="container-fluid py-4">
+<h2 class="mb-3">Edit Savings Contribution</h2>
 
-    <h1 class="mb-3">
+<p class="text-muted">
+    Update the information associated with your savings contribution.
+</p>
 
-        <i class="bi bi-pencil-square me-2"></i>
-        Edit Savings Contribution
+<div class="card shadow-sm">
+    <div class="card-body">
 
-    </h1>
+        @* Submit contribution information to the controller *@
+        <form asp-action="Edit" 
+              asp-route-id="@Model.SavingsContributionId" 
+              method="post">
 
-    <p class="text-muted">
+            @* Reuse the shared contribution form fields and validation *@
+            <partial name="_ContributionForm" model="Model" />
 
-        Update the information associated with your
-        savings contribution.
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button type="submit" 
+                        class="btn btn-primary">Save Changes</button>
 
-    </p>
+                <a asp-action="Index" 
+                   class="btn btn-outline-secondary">Cancel</a>
+            </div>
 
-    <div class="card shadow-sm">
-
-        <div class="card-header">
-
-            <h5 class="mb-0">
-                Edit Contribution Information
-            </h5>
-
-        </div>
-
-        <div class="card-body">
-
-            <form asp-action="Edit"
-                  asp-route-id="@Model.SavingsContributionId"
-                  method="post">
-
-                <partial name="_ContributionForm"
-                         model="Model" />
-
-                <div class="d-flex gap-2 mt-4">
-
-                    <button type="submit"
-                            class="btn btn-primary">
-
-                        <i class="bi bi-check-circle me-1"></i>
-                        Save Changes
-
-                    </button>
-
-                    <a asp-action="Index"
-                       class="btn btn-outline-secondary">
-
-                        Cancel
-
-                    </a>
-
-                </div>
-
-            </form>
-
-        </div>
-
+        </form>
     </div>
-
 </div>
 
 @section Scripts

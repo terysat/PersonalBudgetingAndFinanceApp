@@ -5,64 +5,45 @@
 </div>
 
 <!-- Savings goal selection -->
-
 <div class="mb-3">
 
-    <label asp-for="SavingsGoalId"
-           class="form-label">
-    </label>
+    <label asp-for="SavingsGoalId" class="form-label"></label>
 
     <select asp-for="SavingsGoalId"
-            asp-items="ViewBag.SavingsGoalId"
-            class="form-select">
-
-        <option value="">
-            -- Select a Savings Goal --
-        </option>
-
+        asp-items="ViewBag.SavingsGoalId"
+        class="form-select">
+        <option value="">-- Select a Savings Goal --</option>
     </select>
 
-    <span asp-validation-for="SavingsGoalId"
-          class="text-danger">
-    </span>
+    <span asp-validation-for="SavingsGoalId" class="text-danger"></span>
 
 </div>
 
 <!-- Contribution amount -->
-
 <div class="mb-3">
 
-    <label asp-for="ContributionAmount"
-           class="form-label">
-    </label>
+    <label asp-for="ContributionAmount" class="form-label"></label>
 
     <div class="input-group">
-
         <span class="input-group-text">$</span>
 
         <input asp-for="ContributionAmount"
-               type="number"
-               min="0.01"
-               max="999999999999.99"
-               step="0.01"
-               class="form-control"
-               placeholder="0.00" />
-
+            type="number"
+            min="0.01"
+            max="999999999999.99"
+            step="0.01"
+            class="form-control"
+            placeholder="0.00" />
     </div>
 
-    <span asp-validation-for="ContributionAmount"
-          class="text-danger">
-    </span>
+    <span asp-validation-for="ContributionAmount" class="text-danger"></span>
 
 </div>
 
 <!-- Contribution date -->
-
 <div class="mb-3">
 
-    <label asp-for="ContributionDate"
-           class="form-label">
-    </label>
+    <label asp-for="ContributionDate" class="form-label"></label>
 
     <input asp-for="ContributionDate"
            type="date"
@@ -70,29 +51,21 @@
            max="@DateTime.Today.ToString("yyyy-MM-dd")"
            class="form-control" />
 
-    <span asp-validation-for="ContributionDate"
-          class="text-danger">
-    </span>
+    <span asp-validation-for="ContributionDate" class="text-danger"></span>
 
 </div>
 
 <!-- Optional contribution description -->
-
 <div class="mb-3">
 
-    <label asp-for="ContributionDescription"
-           class="form-label">
-    </label>
+    <label asp-for="ContributionDescription" class="form-label">Description (Optional)</label>
 
     <textarea asp-for="ContributionDescription"
-              class="form-control"
-              rows="4"
-              maxlength="500"
-              placeholder="Enter an optional description">
-    </textarea>
+        class="form-control"
+        rows="4"
+        maxlength="500"
+        placeholder="Enter an optional description"></textarea>
 
-    <span asp-validation-for="ContributionDescription"
-          class="text-danger">
-    </span>
+    <span asp-validation-for="ContributionDescription" class="text-danger"></span>
 
 </div>

@@ -1,119 +1,64 @@
+@* Define the model this View will use *@
 @model PersonalBudgetingAndFinanceApp.Models.Entities.SavingsContribution
 
 @{
+    // Set the browser page title
     ViewData["Title"] = "Delete Savings Contribution";
 }
 
-<div class="container-fluid py-4">
+<h2 class="mb-3">Delete Savings Contribution</h2>
 
-    <h1 class="mb-4">
+@* Warn the user about permanent deletion and its effect on savings progress *@
+<div class="alert alert-warning">
+    <strong>Warning!</strong>
+    Are you sure you want to delete this savings contribution?
+    This action cannot be undone and will affect your savings progress.
+</div>
 
-        <i class="bi bi-trash me-2"></i>
-        Delete Savings Contribution
-
-    </h1>
-
-    <div class="alert alert-danger">
-
-        <h5>
-            Confirm Deletion
-        </h5>
-
-        <p class="mb-0">
-
-            Are you sure you want to delete this
-            savings contribution?
-
-            This action cannot be undone and will
-            affect your savings progress.
-
-        </p>
-
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h5 class="mb-0">Contribution Information</h5>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card-body">
 
-        <div class="card-header">
+        @* Display the contribution information before deletion *@
+        <dl class="row">
+            <dt class="col-sm-4">Savings Goal</dt>
+            <dd class="col-sm-8">
+                @(Model.SavingsGoal?.GoalName ?? "Unknown Goal")
+            </dd>
 
-            <h5 class="mb-0">
-                Contribution Information
-            </h5>
+            <dt class="col-sm-4">Contribution Amount</dt>
+            <dd class="col-sm-8">
+                @Model.ContributionAmount.ToString("C2")
+            </dd>
 
-        </div>
+            <dt class="col-sm-4">Contribution Date</dt>
+            <dd class="col-sm-8">
+                @Model.ContributionDate.ToString("MM/dd/yyyy")
+            </dd>
 
-        <div class="card-body">
+            <dt class="col-sm-4">Description</dt>
+            <dd class="col-sm-8">
+                @(string.IsNullOrWhiteSpace(Model.ContributionDescription)
+                    ? "No description provided."
+                    : Model.ContributionDescription)
+            </dd>
+        </dl>
 
-            <dl class="row">
+        @* Submit the deletion to the controller *@
+        <form asp-action="Delete" 
+              asp-route-id="@Model.SavingsContributionId" 
+              method="post">
 
-                <dt class="col-sm-4">
-                    Savings Goal
-                </dt>
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>Confirm Delete
+            </button>
 
-                <dd class="col-sm-8">
+            <a asp-action="Index" 
+               class="btn btn-outline-secondary">Cancel</a>
 
-                    @(Model.SavingsGoal?.GoalName
-                        ?? "Unknown Goal")
-
-                </dd>
-
-                <dt class="col-sm-4">
-                    Contribution Amount
-                </dt>
-
-                <dd class="col-sm-8">
-
-                    @Model.ContributionAmount.ToString("C2")
-
-                </dd>
-
-                <dt class="col-sm-4">
-                    Contribution Date
-                </dt>
-
-                <dd class="col-sm-8">
-
-                    @Model.ContributionDate.ToString("MM/dd/yyyy")
-
-                </dd>
-
-                <dt class="col-sm-4">
-                    Description
-                </dt>
-
-                <dd class="col-sm-8">
-
-                    @(string.IsNullOrWhiteSpace(
-                        Model.ContributionDescription)
-                        ? "No description provided."
-                        : Model.ContributionDescription)
-
-                </dd>
-
-            </dl>
-
-            <form asp-action="Delete"
-                  asp-route-id="@Model.SavingsContributionId"
-                  method="post">
-
-                <button type="submit"
-                        class="btn btn-danger">
-
-                    <i class="bi bi-trash me-1"></i>
-                    Confirm Delete
-
-                </button>
-
-                <a asp-action="Index"
-                   class="btn btn-outline-secondary">
-
-                    Cancel
-
-                </a>
-
-            </form>
-
-        </div>
-
+        </form>
     </div>
-
 </div>
