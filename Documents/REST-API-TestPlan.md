@@ -1,444 +1,306 @@
+# REST API Endpoints - Testing
 
-# REST API Endpoints — Test Plan
+Date Tested: December 3, 2026
 
-## 1. Project Information
+## Project Information
 
 - Project: Personal Budgeting and Finance App
-- Assignment: REST API Endpoints
-- Components: Income, Savings Goals, and Contributions
+- Components: Income, Savings Goals, and Savings Contributions
 - Framework: ASP.NET Core .NET 10
 - Database: SQLite
 - ORM: Entity Framework Core
-- Authentication: ASP.NET Core Identity
+- Authentication: ASP.NET Core Identity (Cookie-Based)
 - Data Format: JSON
-- Testing Status: Pending
 
-## 2. Purpose
+Budget API testing is documented separately in
+[Budget API Testing](Budget-API-TestPlan.md).
 
-The purpose of this test plan is to verify that the REST API
-endpoints for Income, Savings Goals, and Savings Contributions
-correctly perform all required CRRUD operations.
+## Purpose
 
-The API must validate submitted information, return appropriate
-HTTP status codes, and ensure that authenticated users can only
-access and modify financial records that belong to them.
+Verify that the REST API endpoints correctly perform
+CRRUD operations, validate submitted information,
+and return appropriate HTTP status codes.
 
-## 3. Testing Objectives
+## Testing Instructions
 
-- Verify that GET collection endpoints retrieve owned records.
-- Verify that GET item endpoints retrieve individual records.
-- Verify that POST endpoints create new records.
-- Verify that PUT endpoints update existing records.
-- Verify that DELETE endpoints remove existing records.
-- Verify that invalid requests return HTTP 400.
-- Verify that unauthenticated requests return HTTP 401.
-- Verify that missing records return HTTP 404.
-- Verify that users cannot access another user's records.
-- Verify that changes persist in the SQLite database.
-- Verify that state-changing requests require antiforgery tokens.
+1. Run the application.
+2. Log into an existing user account.
+3. Press F12 to open browser Developer Tools.
+4. Select the Console tab.
+5. Execute the following JavaScript commands.
+6. Verify the returned HTTP status codes and data.
 
-## 4. Testing Environment
+## Antiforgery Token
 
-The application will be tested using the following tools:
+Retrieve an antiforgery token for POST, PUT,
+and DELETE requests.
 
-- Visual Studio Code
-- PowerShell terminal
-- ASP.NET Core Web API
-- Entity Framework Core
-- SQLite database
-- Browser Developer Tools
-- JavaScript Fetch API
-- Git and GitHub
+```javascript
+var tokenResponse = await fetch("/api/antiforgery");
+var tokenData = await tokenResponse.json();
 
-### Build and Run Commands
-
-```powershell
-dotnet restore
-dotnet build
-dotnet ef database update
-dotnet run
+console.log("Antiforgery:", tokenResponse.status);
 ```
 
-The application must build successfully before functional
-testing begins.
+Expected and Actual Result: HTTP 200 OK.
 
-## 5. REST API Endpoint Reference
+## Reusable Testing Function
 
-### Income Endpoints
+```javascript
+async function apiTest(method, url, data, expected) {
+    const headers = {
+        "Content-Type": "application/json",
+        [tokenData.headerName]: tokenData.requestToken
+    };
 
-| Method | Endpoint | Expected Status |
-|--------|----------|-----------------|
-| GET | /api/income | 200 OK |
-| GET | /api/income/{id} | 200 OK |
-| POST | /api/income | 201 Created |
-| PUT | /api/income/{id} | 204 No Content |
-| DELETE | /api/income/{id} | 204 No Content |
+    const response = await fetch(url, {
+        method: method,
+        headers: headers,
+        body: data === null ? undefined : JSON.stringify(data)
+    });
 
-### Savings Goal Endpoints
+    const text = await response.text();
 
-| Method | Endpoint | Expected Status |
-|--------|----------|-----------------|
-| GET | /api/savingsgoals | 200 OK |
-| GET | /api/savingsgoals/{id} | 200 OK |
-| POST | /api/savingsgoals | 201 Created |
-| PUT | /api/savingsgoals/{id} | 204 No Content |
-| DELETE | /api/savingsgoals/{id} | 204 No Content |
+    let result = text;
 
-### Savings Contribution Endpoints
+    try {
+        result = JSON.parse(text);
+    } catch {
+        // Response is empty or plain text.
+    }
 
-| Method | Endpoint | Expected Status |
-|--------|----------|-----------------|
-| GET | /api/contributions | 200 OK |
-| GET | /api/contributions/{id} | 200 OK |
-| POST | /api/contributions | 201 Created |
-| PUT | /api/contributions/{id} | 204 No Content |
-| DELETE | /api/contributions/{id} | 204 No Content |
+    console.log(
+        response.status === expected ? "PASS" : "FAIL",
+        method, url, response.status, result
+    );
 
-### Additional Endpoints
+    if (response.status !== expected) {
+        throw new Error("Unexpected status code");
+    }
 
-| Method | Endpoint | Expected Status |
-|--------|----------|-----------------|
-| GET | /api/antiforgery | 200 OK |
-| GET | /api/contributions?savingsGoalId={id} | 200 OK |
+    return result;
+}
+```
 
-## 6. HTTP Status Codes
+## Test 1 - Read All Records
+
+```javascript
+await apiTest("GET", "/api/income", null, 200);
+await apiTest("GET", "/api/savingsgoals", null, 200);
+await apiTest("GET", "/api/contributions", null, 200);
+```
+
+Expected and Actual Result: HTTP 200 OK.
+
+## Test 2 - Create Records
+
+```javascript
+var testIncome = await apiTest("POST", "/api/income", {
+    incomeAmount: 500,
+    incomeSource: "API Test",
+    incomeDate: "2026-12-03",
+    incomeDescription: "Temporary API test"
+}, 201);
+
+var testGoal = await apiTest("POST", "/api/savingsgoals", {
+    goalName: "API Test Goal",
+    goalAmount: 1000,
+    initialAmount: 100,
+    targetDate: "2027-12-31",
+    goalDescription: "Temporary API test"
+}, 201);
+
+var testContribution = await apiTest("POST", "/api/contributions", {
+    savingsGoalId: testGoal.savingsGoalId,
+    contributionAmount: 50,
+    contributionDate: "2026-12-03",
+    contributionDescription: "Temporary API test"
+}, 201);
+```
+
+Expected and Actual Result: HTTP 201 Created.
+
+## Test 3 - Read Individual Records
+
+```javascript
+await apiTest("GET",
+    `/api/income/${testIncome.incomeId}`, null, 200);
+
+await apiTest("GET",
+    `/api/savingsgoals/${testGoal.savingsGoalId}`, null, 200);
+
+await apiTest("GET",
+    `/api/contributions/${testContribution.savingsContributionId}`, null, 200);
+```
+
+Expected and Actual Result: HTTP 200 OK.
+
+## Test 4 - Update Records
+
+```javascript
+await apiTest("PUT", `/api/income/${testIncome.incomeId}`, {
+    incomeAmount: 750,
+    incomeSource: "API Test Updated",
+    incomeDate: "2026-12-03",
+    incomeDescription: "Updated API test"
+}, 204);
+
+await apiTest("PUT", `/api/savingsgoals/${testGoal.savingsGoalId}`, {
+    goalName: "API Test Goal Updated",
+    goalAmount: 2000,
+    initialAmount: 100,
+    targetDate: "2027-12-31",
+    goalDescription: "Updated API test"
+}, 204);
+
+await apiTest("PUT",
+    `/api/contributions/${testContribution.savingsContributionId}`, {
+        savingsGoalId: testGoal.savingsGoalId,
+        contributionAmount: 100,
+        contributionDate: "2026-12-03",
+        contributionDescription: "Updated API test"
+}, 204);
+```
+
+Expected and Actual Result: HTTP 204 No Content.
+
+## Test 5 - Verify Updated Records
+
+```javascript
+await apiTest("GET",
+    `/api/income/${testIncome.incomeId}`, null, 200);
+
+await apiTest("GET",
+    `/api/savingsgoals/${testGoal.savingsGoalId}`, null, 200);
+
+await apiTest("GET",
+    `/api/contributions/${testContribution.savingsContributionId}`, null, 200);
+```
+
+### Results
+
+| Resource | Original Amount | Updated Amount |
+|---|---:|---:|
+| Income | $500.00 | $750.00 |
+| Savings Goal | $1,000.00 | $2,000.00 |
+| Contribution | $50.00 | $100.00 |
+
+Result: PASS
+
+## Test 6 - Invalid Data Validation
+
+```javascript
+await apiTest("POST", "/api/income", {
+    incomeAmount: -100,
+    incomeSource: "Invalid Test",
+    incomeDate: "2026-12-03"
+}, 400);
+
+await apiTest("POST", "/api/savingsgoals", {
+    goalName: "Invalid Test",
+    goalAmount: -500,
+    initialAmount: 0,
+    targetDate: "2027-12-31"
+}, 400);
+
+await apiTest("POST", "/api/contributions", {
+    savingsGoalId: testGoal.savingsGoalId,
+    contributionAmount: -50,
+    contributionDate: "2026-12-03"
+}, 400);
+```
+
+Expected and Actual Result: HTTP 400 Bad Request.
+
+## Test 7 - Delete Records
+
+Delete only the temporary records created during testing.
+
+```javascript
+await apiTest("DELETE",
+    `/api/contributions/${testContribution.savingsContributionId}`, null, 204);
+
+await apiTest("DELETE",
+    `/api/savingsgoals/${testGoal.savingsGoalId}`, null, 204);
+
+await apiTest("DELETE",
+    `/api/income/${testIncome.incomeId}`, null, 204);
+```
+
+Expected and Actual Result: HTTP 204 No Content.
+
+## Test 8 - Verify Deleted Records
+
+```javascript
+await apiTest("GET",
+    `/api/contributions/${testContribution.savingsContributionId}`, null, 404);
+
+await apiTest("GET",
+    `/api/savingsgoals/${testGoal.savingsGoalId}`, null, 404);
+
+await apiTest("GET",
+    `/api/income/${testIncome.incomeId}`, null, 404);
+```
+
+Expected and Actual Result: HTTP 404 Not Found.
+
+## Test 9 - Authentication
+
+```javascript
+for (const resource of [
+    "income",
+    "savingsgoals",
+    "contributions"
+]) {
+    const response = await fetch(`/api/${resource}`, {
+        credentials: "omit"
+    });
+
+    console.log(resource, response.status);
+}
+```
+
+Expected and Actual Result: HTTP 401 Unauthorized.
+
+## Test Results
+
+| Test | Income | Savings Goals | Contributions |
+|---|---|---|---|
+| GET All | PASS | PASS | PASS |
+| GET One | PASS | PASS | PASS |
+| POST | PASS | PASS | PASS |
+| PUT | PASS | PASS | PASS |
+| DELETE | PASS | PASS | PASS |
+| Verify Updated Record | PASS | PASS | PASS |
+| Negative Amount Validation | PASS | PASS | PASS |
+| Verify Deleted Record | PASS | PASS | PASS |
+| Unauthenticated Request | PASS | PASS | PASS |
+
+## Additional Results
+
+| Test | Expected Status | Actual Status | Result |
+|---|---|---|---|
+| Antiforgery Token Retrieval | 200 | 200 | PASS |
+
+## HTTP Status Codes Verified
 
 | Status Code | Description |
-|-------------|-------------|
-| 200 OK | The requested records were successfully retrieved. |
-| 201 Created | A new record was successfully created. |
-| 204 No Content | A record was successfully updated or deleted. |
-| 400 Bad Request | The submitted information or security token is invalid. |
-| 401 Unauthorized | The user is not authenticated. |
-| 403 Forbidden | The authenticated user lacks required permission. |
-| 404 Not Found | The requested record is missing or inaccessible. |
+|---|---|
+| 200 OK | Successful retrieval |
+| 201 Created | Record successfully created |
+| 204 No Content | Record successfully updated or deleted |
+| 400 Bad Request | Invalid data rejected |
+| 401 Unauthorized | Unauthenticated request rejected |
+| 404 Not Found | Record does not exist |
 
-## 7. Income API Test Cases
+## Conclusion
 
-| Test ID | Test Description | Expected Status | Result |
-|---------|------------------|-----------------|--------|
-| INC-01 | Retrieve all owned income records | 200 | Pending |
-| INC-02 | Retrieve an existing income record | 200 | Pending |
-| INC-03 | Create a valid income record | 201 | Pending |
-| INC-04 | Update an existing income record | 204 | Pending |
-| INC-05 | Delete an existing income record | 204 | Pending |
-| INC-06 | Retrieve a nonexistent income record | 404 | Pending |
-| INC-07 | Update a nonexistent income record | 404 | Pending |
-| INC-08 | Delete a nonexistent income record | 404 | Pending |
-| INC-09 | Create income with a negative amount | 400 | Pending |
-| INC-10 | Create income with a zero amount | 400 | Pending |
-| INC-11 | Create income without a source | 400 | Pending |
-| INC-12 | Create income without a date | 400 | Pending |
-| INC-13 | Retrieve another user's income record | 404 | Pending |
-| INC-14 | Update another user's income record | 404 | Pending |
-| INC-15 | Delete another user's income record | 404 | Pending |
-| INC-16 | Update income using invalid data | 400 | Pending |
+All 15 core CRRUD operations for Income, Savings Goals, and Savings Contributions passed successfully.
 
-### Valid Income Test Data
+Additional testing confirmed negative amount validation, authentication requirements, antiforgery token retrieval, and verification of updated and deleted records.
 
-```json
-{
-    "incomeAmount": 2500.00,
-    "incomeSource": "Employment",
-    "incomeDate": "2026-11-28",
-    "incomeDescription": "Monthly paycheck"
-}
-```
+Temporary API test records were removed after testing.
 
-### Invalid Income Test Data
+This report documents completed tests only. Cross-user ownership, missing antiforgery tokens, and persistence after restarting the application were not independently tested.
 
-```json
-{
-    "incomeAmount": -100.00,
-    "incomeSource": "",
-    "incomeDate": "2026-11-28",
-    "incomeDescription": "Invalid income test"
-}
-```
-
-Expected Result: HTTP 400 Bad Request.
-
-## 8. Savings Goal API Test Cases
-
-| Test ID | Test Description | Expected Status | Result |
-|---------|------------------|-----------------|--------|
-| GOAL-01 | Retrieve all owned savings goals | 200 | Pending |
-| GOAL-02 | Retrieve an existing savings goal | 200 | Pending |
-| GOAL-03 | Create a valid savings goal | 201 | Pending |
-| GOAL-04 | Update an existing savings goal | 204 | Pending |
-| GOAL-05 | Delete an existing savings goal | 204 | Pending |
-| GOAL-06 | Retrieve a nonexistent savings goal | 404 | Pending |
-| GOAL-07 | Update a nonexistent savings goal | 404 | Pending |
-| GOAL-08 | Delete a nonexistent savings goal | 404 | Pending |
-| GOAL-09 | Create a goal without a name | 400 | Pending |
-| GOAL-10 | Create a goal with a negative target amount | 400 | Pending |
-| GOAL-11 | Create a goal with a zero target amount | 400 | Pending |
-| GOAL-12 | Create a goal with a negative initial amount | 400 | Pending |
-| GOAL-13 | Create a goal without a target date | 400 | Pending |
-| GOAL-14 | Retrieve another user's savings goal | 404 | Pending |
-| GOAL-15 | Update another user's savings goal | 404 | Pending |
-| GOAL-16 | Delete another user's savings goal | 404 | Pending |
-| GOAL-17 | Update a goal using invalid data | 400 | Pending |
-
-### Valid Savings Goal Test Data
-
-```json
-{
-    "goalName": "Emergency Fund",
-    "goalAmount": 5000.00,
-    "initialAmount": 250.00,
-    "targetDate": "2027-12-31",
-    "goalDescription": "Save money for emergency expenses"
-}
-```
-
-### Invalid Savings Goal Test Data
-
-```json
-{
-    "goalName": "",
-    "goalAmount": -500.00,
-    "initialAmount": -100.00,
-    "targetDate": "2027-12-31",
-    "goalDescription": "Invalid savings goal test"
-}
-```
-
-Expected Result: HTTP 400 Bad Request.
-
-## 9. Savings Contribution API Test Cases
-
-| Test ID | Test Description | Expected Status | Result |
-|---------|------------------|-----------------|--------|
-| CONT-01 | Retrieve all owned contributions | 200 | Pending |
-| CONT-02 | Retrieve an existing contribution | 200 | Pending |
-| CONT-03 | Create a valid contribution | 201 | Pending |
-| CONT-04 | Update an existing contribution | 204 | Pending |
-| CONT-05 | Delete an existing contribution | 204 | Pending |
-| CONT-06 | Retrieve a nonexistent contribution | 404 | Pending |
-| CONT-07 | Update a nonexistent contribution | 404 | Pending |
-| CONT-08 | Delete a nonexistent contribution | 404 | Pending |
-| CONT-09 | Create a contribution with a negative amount | 400 | Pending |
-| CONT-10 | Create a contribution with a zero amount | 400 | Pending |
-| CONT-11 | Create a contribution without a date | 400 | Pending |
-| CONT-12 | Create a contribution with an invalid goal ID of zero | 400 | Pending |
-| CONT-13 | Create a contribution for a nonexistent goal | 404 | Pending |
-| CONT-14 | Create a contribution for another user's goal | 404 | Pending |
-| CONT-15 | Retrieve another user's contribution | 404 | Pending |
-| CONT-16 | Update another user's contribution | 404 | Pending |
-| CONT-17 | Delete another user's contribution | 404 | Pending |
-| CONT-18 | Filter contributions by an owned savings goal | 200 | Pending |
-| CONT-19 | Move a contribution to another user's goal | 404 | Pending |
-| CONT-20 | Update a contribution using invalid data | 400 | Pending |
-
-### Valid Contribution Test Data
-
-Replace savingsGoalId with the ID of an existing savings goal
-belonging to the authenticated test user.
-
-```json
-{
-    "savingsGoalId": 1,
-    "contributionAmount": 100.00,
-    "contributionDate": "2026-11-28",
-    "contributionDescription": "Monthly savings deposit"
-}
-```
-
-### Invalid Contribution Test Data
-
-```json
-{
-    "savingsGoalId": 1,
-    "contributionAmount": -100.00,
-    "contributionDate": "2026-11-28",
-    "contributionDescription": "Invalid contribution test"
-}
-```
-
-Expected Result: HTTP 400 Bad Request.
-
-## 10. Authentication and Authorization Testing
-
-All financial API endpoints require authentication.
-
-Two separate test accounts should be created to verify that
-financial records are restricted to their owners.
-
-### Test Accounts
-
-- User A: First test account.
-- User B: Second test account.
-
-### Testing Procedure
-
-1. Log in as User A.
-2. Create an income record.
-3. Create a savings goal.
-4. Create a contribution for the savings goal.
-5. Record the IDs of the created records.
-6. Log out of User A.
-7. Log in as User B.
-8. Retrieve a new antiforgery token.
-9. Attempt to retrieve User A's records.
-10. Attempt to update User A's records.
-11. Attempt to delete User A's records.
-12. Attempt to contribute to User A's savings goal.
-13. Verify that User A's records remain unchanged.
-
-### Security Test Cases
-
-| Test ID | Test Description | Expected Result | Result |
-|---------|------------------|-----------------|--------|
-| SEC-01 | Access income without authentication | 401 | Pending |
-| SEC-02 | Access savings goals without authentication | 401 | Pending |
-| SEC-03 | Access contributions without authentication | 401 | Pending |
-| SEC-04 | Retrieve antiforgery token while authenticated | 200 | Pending |
-| SEC-05 | Retrieve antiforgery token without authentication | 401 | Pending |
-| SEC-06 | Submit POST without antiforgery token | 400 | Pending |
-| SEC-07 | Submit PUT without antiforgery token | 400 | Pending |
-| SEC-08 | Submit DELETE without antiforgery token | 400 | Pending |
-| SEC-09 | Access another user's record | 404 | Pending |
-| SEC-10 | Submit another user's UserId during creation | Ownership remains with authenticated user | Pending |
-| SEC-11 | Retrieve income collection | Only owned records returned | Pending |
-| SEC-12 | Retrieve savings goal collection | Only owned records returned | Pending |
-| SEC-13 | Retrieve contribution collection | Only owned records returned | Pending |
-
-## 11. Database Persistence Testing
-
-Database persistence testing verifies that API operations
-correctly modify records stored in the SQLite database.
-
-| Test ID | Test Description | Expected Result | Result |
-|---------|------------------|-----------------|--------|
-| DB-01 | Create income and restart application | Income remains stored | Pending |
-| DB-02 | Create savings goal and restart application | Goal remains stored | Pending |
-| DB-03 | Create contribution and restart application | Contribution remains stored | Pending |
-| DB-04 | Update an income record | Updated values are stored | Pending |
-| DB-05 | Update a savings goal | Updated values are stored | Pending |
-| DB-06 | Update a contribution | Updated values are stored | Pending |
-| DB-07 | Delete an income record | Record is removed | Pending |
-| DB-08 | Delete a contribution | Record is removed | Pending |
-| DB-09 | Delete a savings goal | Record is removed | Pending |
-| DB-10 | Delete a goal containing contributions | Related contributions are handled according to cascade configuration | Pending |
-| DB-11 | Submit invalid data | Invalid changes are not saved | Pending |
-
-## 12. Additional Validation Testing
-
-- [ ] Reject malformed JSON requests.
-- [ ] Reject missing required fields.
-- [ ] Reject whitespace-only income sources.
-- [ ] Reject whitespace-only savings goal names.
-- [ ] Reject negative financial amounts.
-- [ ] Reject zero income amounts.
-- [ ] Reject zero savings goal target amounts.
-- [ ] Reject zero contribution amounts.
-- [ ] Reject invalid date formats.
-- [ ] Reject contributions for nonexistent savings goals.
-- [ ] Prevent unauthorized ownership changes.
-- [ ] Verify empty collections return HTTP 200 and an empty array.
-- [ ] Verify POST responses contain the created record.
-- [ ] Verify POST responses include a Location header.
-- [ ] Verify PUT responses contain no response body.
-- [ ] Verify DELETE responses contain no response body.
-
-## 13. Files Implemented
-
-### API Controllers
-
-- Controllers/Api/IncomeApiController.cs
-- Controllers/Api/SavingsGoalApiController.cs
-- Controllers/Api/ContributionApiController.cs
-- Controllers/Api/AntiforgeryApiController.cs
-
-### Data Transfer Objects
-
-- Models/DTOs/IncomeDto.cs
-- Models/DTOs/SavingsGoalDto.cs
-- Models/DTOs/SavingsContributionDto.cs
-
-### Configuration
-
-- Program.cs
-
-### Documentation
-
-- Documents/REST-API-TestPlan.md
-
-## 14. Acceptance Criteria
-
-The REST API assignment is considered complete when:
-
-- [ ] All 15 required REST API endpoints are implemented.
-- [ ] All three entities support CRRUD operations.
-- [ ] API endpoints return JSON responses when appropriate.
-- [ ] All required validation rules are implemented.
-- [ ] Correct HTTP status codes are returned.
-- [ ] User ownership is enforced.
-- [ ] Contribution ownership is verified through savings goals.
-- [ ] Missing records are handled correctly.
-- [ ] Antiforgery protection is implemented.
-- [ ] Database persistence is verified.
-- [ ] Existing MVC functionality remains operational.
-- [ ] Application builds without errors.
-- [ ] All test cases have been executed.
-- [ ] Test results have been documented.
-- [ ] Source code contains explanatory comments.
-- [ ] Changes have been committed to GitHub.
-- [ ] Changes have been pushed to GitHub.
-- [ ] Changes have been reviewed and accepted by teammates.
-
-## 15. Test Execution Summary
-
-| Category | Total Tests | Passed | Failed | Pending |
-|----------|-------------|--------|--------|---------|
-| Income API | 16 | 0 | 0 | 16 |
-| Savings Goal API | 17 | 0 | 0 | 17 |
-| Contribution API | 20 | 0 | 0 | 20 |
-| Authentication and Security | 13 | 0 | 0 | 13 |
-| Database Persistence | 11 | 0 | 0 | 11 |
-| Total | 77 | 0 | 0 | 77 |
-
-Note: Additional validation checklist items are tracked
-separately from the 77 numbered test cases.
-
-## 16. Known Issues and Defects
-
-No test results have been recorded yet.
-
-Any defects discovered during testing should be documented
-using the following format:
-
-| Defect ID | Description | Severity | Resolution | Status |
-|-----------|-------------|----------|------------|--------|
-| TBD | Pending testing | TBD | TBD | Pending |
-
-## 17. Final Test Results
-
-- Tester:
-- Test Date:
-- Build Status: Pending
-- Income API Status: Pending
-- Savings Goal API Status: Pending
-- Contribution API Status: Pending
-- Authentication Status: Pending
-- Validation Status: Pending
-- Database Persistence Status: Pending
-- GitHub Submission Status: Pending
-- Teammate Review Status: Pending
-
-## 18. Conclusion
-
-The REST API implementation is designed to provide secure
-financial record management for Income, Savings Goals,
-and Savings Contributions.
-
-The API uses authenticated user ownership, data validation,
-Data Transfer Objects, Entity Framework Core, and appropriate
-HTTP status codes.
-
-Successful completion of the documented test cases will
-demonstrate that the REST API satisfies the functional,
-validation, security, and database requirements.
-
-Final testing status: Pending execution.
+No application code changes were required.

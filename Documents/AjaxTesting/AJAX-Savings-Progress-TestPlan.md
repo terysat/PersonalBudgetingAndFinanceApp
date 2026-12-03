@@ -1,242 +1,110 @@
-
 # AJAX Feature 2 - Savings Progress Updates
+
+Date Tested: December 3, 2026
 
 ## Objective
 
-Use JavaScript fetch to refresh savings progress
-without reloading the entire page.
+Use JavaScript Fetch API to refresh savings progress without reloading the entire page.
 
 ## Implementation
 
-- Created the ProgressData controller endpoint.
-- Created a reusable Razor partial view.
-- Added a JavaScript fetch request.
-- Added a Refresh Progress button.
-- Added loading and success messages.
-- Added failed request handling.
-- Added empty-result handling.
-- Added request timeout handling.
-- Prevented duplicate requests.
-- Protected authenticated user data.
+- ProgressData controller endpoint.
+- Reusable Razor partial view.
+- JavaScript Fetch API request.
+- Refresh Progress button.
+- Loading and success messages.
+- Failed request handling.
+- Authenticated user access.
 
 ## Test 1 - Successful AJAX Request
 
-Steps:
-1. Sign into the application.
+### Instructions
+1. Log into the application.
 2. Navigate to Savings Progress.
-3. Click Refresh Progress.
-4. Open the browser Network tab.
+3. Press F12 to open browser Developer Tools.
+4. Select Network and the Fetch/XHR filter.
+5. Click Refresh Progress within the application.
+6. Select the ProgressData request.
+7. Open the Response tab.
 
-Expected:
+### Results
 - GET /SavingsProgress/ProgressData
-- HTTP 200 response.
-- Savings information updates.
+- HTTP 200 OK response.
+- HTML returned from the partial view.
+- Success message displayed.
 - No full page reload.
 
-Result: Pending
+Result: PASS
 
 ## Test 2 - Updated Savings Contribution
 
-Sample Data:
-- Goal Name: Emergency Fund
-- Goal Amount: $1,000
-- Initial Amount: $100
-- First Contribution: $150
-- Additional Contribution: $100
-
-Steps:
-1. Open Savings Progress.
-2. Open another browser tab.
-3. Record the additional contribution.
+### Instructions
+1. Keep the Savings Progress page open.
+2. Open the application in another browser tab.
+3. Add a $100 contribution to the Emergency Fund.
 4. Return to Savings Progress.
-5. Click Refresh Progress.
+5. Click Refresh Progress within the application.
 
-Expected:
-- Total Contributed: $250
-- Total Saved: $350
-- Remaining Amount: $650
-- Percent Complete: 35%
+### Results
 
-Result: Pending
+| Value | Before | After |
+|---|---:|---:|
+| Target Amount | $9,000.00 | $9,000.00 |
+| Initial Amount | $100.00 | $100.00 |
+| Total Contributed | $900.01 | $1,000.01 |
+| Total Saved | $1,000.01 | $1,100.01 |
+| Remaining Amount | $7,999.99 | $7,899.99 |
+| Percent Complete | 11.11% | 12.22% |
+| Contribution Count | 2 | 3 |
 
-## Test 3 - Edit Contribution
+Result: PASS
 
-Steps:
-1. Edit an existing contribution.
-2. Return to Savings Progress.
+## Test 3 - Completed Savings Goal Display
+
+An existing completed savings goal was displayed with a completed status and 100% progress.
+
+Result: PASS
+
+## Test 4 - Network Failure Recovery
+
+### Instructions
+1. Open Developer Tools and select Network.
+2. Change No throttling to Offline.
 3. Click Refresh Progress.
+4. Verify that the request fails.
+5. Change Offline back to No throttling.
+6. Click Refresh Progress again.
 
-Expected:
-- Contribution total updates.
-- Remaining amount updates.
-- Completion percentage updates.
+### Results
+- Network request failed while offline.
+- Application remained functional.
+- HTTP 200 response returned after reconnecting.
+- Savings information successfully updated.
 
-Result: Pending
+Result: PASS
 
-## Test 4 - Delete Contribution
+The user-facing error message during the network failure was not independently verified.
 
-Steps:
-1. Delete an existing contribution.
-2. Click Refresh Progress.
+## Test Summary
 
-Expected:
-- Contribution count decreases.
-- Total saved decreases.
-- Progress percentage updates.
+| Test | Result |
+|---|---|
+| Successful AJAX request | PASS |
+| HTTP 200 response | PASS |
+| Partial HTML response | PASS |
+| Dynamic savings updates | PASS |
+| Savings calculations | PASS |
+| Completed goal display | PASS |
+| Success message | PASS |
+| No full page reload | PASS |
+| Network failure recovery | PASS |
 
-Result: Pending
+## Conclusion
 
-## Test 5 - Completed Savings Goal
+The core Savings Progress AJAX functionality was successfully tested using browser Developer Tools.
 
-Steps:
-1. Record enough contributions to reach the target.
-2. Click Refresh Progress.
+Savings information was dynamically updated through a Razor partial view without a full page reload.
 
-Expected:
-- Completed status.
-- Remaining amount is zero.
-- Progress bar displays 100%.
+This report documents completed tests only. Additional edge-case and security testing was outside the scope of this testing session.
 
-Result: Pending
-
-## Test 6 - Exceeded Savings Goal
-
-Steps:
-1. Record contributions above the target.
-2. Click Refresh Progress.
-
-Expected:
-- Completed status.
-- Actual percentage may exceed 100%.
-- Progress bar remains capped at 100%.
-- Excess savings amount is displayed.
-
-Result: Pending
-
-## Test 7 - Empty Savings Goals
-
-Steps:
-1. Sign into an account without savings goals.
-2. Navigate to Savings Progress.
-3. Click Refresh Progress.
-
-Expected:
-- No Savings Goals Yet message.
-- Add Your First Savings Goal button.
-- No application error.
-
-Result: Pending
-
-## Test 8 - No Contributions
-
-Steps:
-1. Create a goal without contributions.
-2. Open Savings Progress.
-3. Click Refresh Progress.
-
-Expected:
-- Initial amount is included in total saved.
-- Contribution total is zero.
-- No contributions message is displayed
-  when the goal is not already completed.
-
-Result: Pending
-
-## Test 9 - Loading State
-
-Steps:
-1. Open browser developer tools.
-2. Select the Network tab.
-3. Enable network throttling.
-4. Click Refresh Progress.
-
-Expected:
-- Loading savings progress message.
-- Refresh button temporarily disabled.
-- Button enabled after completion.
-
-Result: Pending
-
-## Test 10 - Failed Network Request
-
-Steps:
-1. Open browser developer tools.
-2. Select the Network tab.
-3. Enable Offline mode.
-4. Click Refresh Progress.
-
-Expected:
-- Network error message.
-- Existing savings values remain visible.
-- Refresh button becomes available again.
-
-Result: Pending
-
-## Test 11 - Expired Session
-
-Steps:
-1. Open Savings Progress.
-2. Sign out using another browser tab.
-3. Return to Savings Progress.
-4. Click Refresh Progress.
-
-Expected:
-- Session expiration message.
-- Login page does not replace savings content.
-
-Result: Pending
-
-## Test 12 - Duplicate Requests
-
-Steps:
-1. Enable network throttling.
-2. Click Refresh Progress repeatedly.
-
-Expected:
-- Only one refresh request is active.
-- Refresh button remains disabled while loading.
-
-Result: Pending
-
-## Test 13 - User Data Isolation
-
-Steps:
-1. Sign into the first account.
-2. Refresh savings progress.
-3. Sign out and sign into another account.
-4. Open and refresh Savings Progress.
-
-Expected:
-- Each user sees only their own savings goals.
-- No other user's financial information is returned.
-
-Result: Pending
-
-## Test 14 - Request Timeout
-
-Steps:
-1. Simulate a response taking over 15 seconds.
-2. Click Refresh Progress.
-
-Expected:
-- Request is canceled.
-- Timeout message is displayed.
-- Previous savings information remains visible.
-- Refresh button becomes available again.
-
-Result: Pending
-
-## Final Acceptance Criteria
-
-- [ ] AJAX endpoint returns updated progress.
-- [ ] Savings values update without page reload.
-- [ ] Progress percentages update correctly.
-- [ ] Progress bars update correctly.
-- [ ] Loading state works.
-- [ ] Failed requests are handled.
-- [ ] Empty results are handled.
-- [ ] User data remains protected.
-- [ ] Application builds successfully.
-- [ ] Manual tests completed.
-- [ ] Changes committed.
-- [ ] Changes pushed to GitHub.
+No application code changes were required.
