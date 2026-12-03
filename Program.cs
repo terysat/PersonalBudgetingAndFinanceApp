@@ -146,9 +146,6 @@ app.MapControllerRoute(
 // Enable Razor Pages, including Identity pages.
 app.MapRazorPages();
 
-// Start the application.
-app.Run();
-
 // Assign the Admin role to an existing demo account
 string? adminEmail = app.Configuration["DemoAdminEmail"];
 
@@ -180,6 +177,7 @@ if (app.Environment.IsDevelopment() &&
         throw new InvalidOperationException("Admin account was not found.");
     }
 
+    // Assign the Admin role if the user does not already have it.
     if (!await userManager.IsInRoleAsync(admin, "Admin"))
     {
         var result = await userManager.AddToRoleAsync(admin, "Admin");
@@ -189,6 +187,8 @@ if (app.Environment.IsDevelopment() &&
             throw new InvalidOperationException("Unable to assign Admin role.");
         }
     }
+
+    Console.WriteLine($"Admin role assigned: {await userManager.IsInRoleAsync(admin, "Admin")}");
 }
 
 app.Run();
