@@ -127,8 +127,14 @@ API endpoints require cookie-based authentication and validate user ownership of
 - **Budget Progress:** Retrieves budget progress, actual spending, remaining amounts, and progress percentages using
   `GET /api/budgets/{id}/progress`.
 
+Testing instructions, results, and screenshots are available below
+- [Budget Progress Testing](Documents/AjaxTesting/BudgetProgress-Testing.md)
+
 - **Savings Progress:** Retrieves and updates savings goal progress using a partial view returned by
   `GET /SavingsProgress/ProgressData`.
+
+Testing instructions are available below
+- [Savings Progress Testing](Documents/AjaxTesting/AJAX-Savings-Progress-TestPlan.md)
 
 Both features use AJAX to update information without requiring a full page reload.
 
