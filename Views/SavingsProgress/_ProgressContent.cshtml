@@ -1,4 +1,3 @@
-
 @using System.Globalization
 @model IEnumerable<PersonalBudgetingAndFinanceApp.Models.ViewModels.SavingsProgressViewModel>
 
@@ -31,7 +30,7 @@
 
 @if (!goals.Any())
 {
-    <div class="alert alert-info">
+    <div class="alert alert-light border">
 
         <h5>No Savings Goals Yet</h5>
 
@@ -56,10 +55,10 @@ else
            SECTION 2: FINANCIAL SUMMARY
        ========================================== *@
 
-    <div class="row g-3 mb-4">
+    <div class="row g-3 mb-3">
 
         @* Total target amount. *@
-        <div class="col-md-6 col-xl-3">
+        <div class="col-sm-6 col-lg-3">
 
             <div class="savings-summary-card">
 
@@ -76,7 +75,7 @@ else
         </div>
 
         @* Total contributions. *@
-        <div class="col-md-6 col-xl-3">
+        <div class="col-sm-6 col-lg-3">
 
             <div class="savings-summary-card">
 
@@ -84,7 +83,7 @@ else
                     Total Contributed
                 </div>
 
-                <div class="savings-value text-primary">
+                <div class="savings-value">
                     @totalContributed.ToString("C2")
                 </div>
 
@@ -93,7 +92,7 @@ else
         </div>
 
         @* Total savings. *@
-        <div class="col-md-6 col-xl-3">
+        <div class="col-sm-6 col-lg-3">
 
             <div class="savings-summary-card">
 
@@ -110,7 +109,7 @@ else
         </div>
 
         @* Total remaining amount. *@
-        <div class="col-md-6 col-xl-3">
+        <div class="col-sm-6 col-lg-3">
 
             <div class="savings-summary-card">
 
@@ -128,91 +127,25 @@ else
 
     </div>
 
-    @* ==========================================
-            SECTION 3: GOAL STATISTICS
-       ========================================== *@
-
-    <div class="row g-3 mb-4">
-
-        @* Total number of savings goals. *@
-        <div class="col-md-3">
-
-            <div class="savings-summary-card">
-
-                <div class="savings-label">
-                    Total Goals
-                </div>
-
-                <div class="savings-value">
-                    @goals.Count
-                </div>
-
-            </div>
-
+    @* Additional goal statistics without a second row of summary cards. *@
+    <div class="card shadow-sm mb-3">
+        <div class="card-body py-2 d-flex flex-wrap gap-3">
+            <span><strong>Total Goals:</strong> @goals.Count</span>
+            <span><strong>Active:</strong> @activeGoals</span>
+            <span><strong>Completed:</strong> @completedGoals</span>
+            <span><strong>Initial Amount:</strong> @totalInitial.ToString("C2")</span>
         </div>
-
-        @* Active savings goals. *@
-        <div class="col-md-3">
-
-            <div class="savings-summary-card">
-
-                <div class="savings-label">
-                    Active Goals
-                </div>
-
-                <div class="savings-value text-primary">
-                    @activeGoals
-                </div>
-
-            </div>
-
-        </div>
-
-        @* Completed savings goals. *@
-        <div class="col-md-3">
-
-            <div class="savings-summary-card">
-
-                <div class="savings-label">
-                    Completed Goals
-                </div>
-
-                <div class="savings-value text-success">
-                    @completedGoals
-                </div>
-
-            </div>
-
-        </div>
-
-        @* Initial savings amount. *@
-        <div class="col-md-3">
-
-            <div class="savings-summary-card">
-
-                <div class="savings-label">
-                    Total Initial Amount
-                </div>
-
-                <div class="savings-value">
-                    @totalInitial.ToString("C2")
-                </div>
-
-            </div>
-
-        </div>
-
     </div>
 
     @* ==========================================
           SECTION 4: INDIVIDUAL SAVINGS GOALS
        ========================================== *@
 
-    <h3 class="mb-3">
+    <h3 class="h5 mb-3">
         Your Savings Goals
     </h3>
 
-    <div class="row g-4">
+    <div class="row g-3">
 
         @foreach (var goal in goals)
         {

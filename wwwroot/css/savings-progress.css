@@ -1,74 +1,59 @@
+/* Savings summary and individual goal cards. */
+.savings-summary-card,
+.savings-goal-card {
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.175);
+    border-radius: 6px;
+    padding: 16px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    min-width: 0;
+}
 
-/* ==========================================
-           SAVINGS PROGRESS STYLES
-   ========================================== */
-
-/* Financial summary cards displayed at the top
-   of the savings progress pages. */
 .savings-summary-card {
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 10px;
-    padding: 20px;
     height: 100%;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
-/* Label describing the financial value. */
+/* Keep individual goals aligned without stretching standalone panels. */
+.row .savings-goal-card {
+    height: 100%;
+}
+
 .savings-label {
-    color: #6c757d;
+    color: var(--text-secondary, #64748b);
     font-size: 0.9rem;
-    font-weight: 500;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
-/* Main financial value displayed in each card. */
 .savings-value {
-    color: #212529;
-    font-size: 1.6rem;
+    color: var(--primary-dark, #243e56);
+    font-size: 1.5rem;
     font-weight: 700;
     overflow-wrap: anywhere;
 }
 
-/* Individual savings goal progress card. */
-.savings-goal-card {
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 12px;
-    padding: 24px;
-    height: 100%;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
-}
-
-/* Progress bar container. */
 .savings-progress-bar {
-    height: 24px;
+    height: 12px;
     background-color: #e9ecef;
-    border-radius: 12px;
+    border-radius: 6px;
     overflow: hidden;
 }
 
-/* Progress bar showing the completed percentage. */
-.savings-progress-bar .progress-bar {
-    border-radius: 12px;
-    transition: width 0.4s ease-in-out;
+.savings-progress-bar .bg-primary,
+.savings-goal-card .badge.bg-primary {
+    background-color: #406588 !important;
 }
 
-/* Layout for financial information and labels. */
 .savings-financial-details {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 10px 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    gap: 8px 16px;
     margin-bottom: 16px;
 }
 
-/* Financial detail labels. */
 .savings-financial-details dt {
-    color: #6c757d;
     font-weight: 500;
 }
 
-/* Financial detail values. */
 .savings-financial-details dd {
     margin: 0;
     text-align: right;
@@ -76,48 +61,26 @@
     overflow-wrap: anywhere;
 }
 
-/* Displayed when the user has no savings goals
-   or when a goal has no contributions. */
 .savings-empty-state {
-    padding: 40px 20px;
+    padding: 16px;
     text-align: center;
     background-color: #f8f9fa;
-    border: 1px dashed #ced4da;
-    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
 }
 
-/* Keep contribution table totals visually distinct. */
 .savings-goal-card tfoot {
-    border-top: 2px solid #dee2e6;
+    font-weight: 700;
 }
 
-/* Responsive styling for mobile devices. */
-@media (max-width: 576px) {
-
-    .savings-summary-card {
-        padding: 16px;
-    }
-
-    .savings-goal-card {
-        padding: 16px;
-    }
-
-    .savings-value {
-        font-size: 1.35rem;
-    }
-
-    .savings-financial-details {
-        gap: 8px;
-    }
-
-    .savings-empty-state {
-        padding: 25px 15px;
+@media print {
+    .savings-summary-card,
+    .row .savings-goal-card {
+        height: auto;
     }
 }
 
-/* Respect reduced-motion accessibility preferences. */
 @media (prefers-reduced-motion: reduce) {
-
     .savings-progress-bar .progress-bar {
         transition: none;
     }
