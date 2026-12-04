@@ -4,7 +4,7 @@ using PersonalBudgetingAndFinanceApp.Models.ViewModels;
 using PersonalBudgetingAndFinanceApp.Services;
 using PersonalBudgetingAndFinanceApp.Models.Entities;
 
-namespace PersonalBudgetingAndFinanceApp.Controllers;
+namespace PersonalBudgetingAndFinanceApp.Controllers.Api;
 
 // REST API controller for managing budgets and retrieving budget progress
 [ApiController]
