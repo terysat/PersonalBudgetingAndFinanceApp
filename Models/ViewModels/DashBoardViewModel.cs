@@ -2,6 +2,7 @@ using PersonalBudgetingAndFinanceApp.Models.Entities;
 
 namespace PersonalBudgetingAndFinanceApp.Models.ViewModels;
 
+// ViewModels are used to transfer data between the API and clients.
 // ViewModel for displaying the user's financial dashboard
 public class DashboardViewModel
 {

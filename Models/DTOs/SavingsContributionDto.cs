@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PersonalBudgetingAndFinanceApp.Models.DTOs;
 
+// DTOs are used to transfer data between the API and clients.
 // Defines the information accepted when creating
 // or updating a savings contribution.
 public class SavingsContributionDto

@@ -1,5 +1,8 @@
 namespace PersonalBudgetingAndFinanceApp.Models.ViewModels;
 
+// ViewModels are used to transfer data between the API and clients.
+// ViewModel for displaying spending insights for a specific month
+// This ViewModel is not a database entity.
 public class SpendingInsightsViewModel
 {
     public DateOnly SelectedMonth { get; set; }
@@ -21,6 +24,7 @@ public class SpendingInsightsViewModel
     { get; set; } = new();
 }
 
+// ViewModel for displaying spending insights for a specific category
 public class CategorySpendingInsightViewModel
 {
     public int CategoryId { get; set; }
@@ -49,6 +53,7 @@ public class CategorySpendingInsightViewModel
     public decimal SpendingShare { get; set; }
 }
 
+// ViewModel for displaying a single spending insight
 public class SpendingInsightViewModel
 {
     public string CategoryName { get; set; } = string.Empty;

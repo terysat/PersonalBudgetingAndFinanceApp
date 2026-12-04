@@ -1,8 +1,8 @@
 
 namespace PersonalBudgetingAndFinanceApp.Models.ViewModels;
 
+// ViewModels are used to transfer data between the API and clients.
 // Represents the complete spending summary dashboard.
-//
 // This ViewModel is not stored in the database.
 // All financial values are calculated from existing records.
 public class SpendingSummaryViewModel

@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PersonalBudgetingAndFinanceApp.Models.ViewModels;
 
+// ViewModels are used to transfer data between the API and clients.
 // ViewModel for receiving budget information from the REST API
 public class BudgetApiRequestViewModel
 {

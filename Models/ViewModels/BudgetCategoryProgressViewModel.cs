@@ -1,5 +1,6 @@
 namespace PersonalBudgetingAndFinanceApp.Models.ViewModels;
 
+// ViewModels are used to transfer data between the API and clients.
 // ViewModel for displaying budget category spending progress
 public class BudgetCategoryProgressViewModel
 {

@@ -1,6 +1,7 @@
 
 namespace PersonalBudgetingAndFinanceApp.Models.ViewModels;
 
+// ViewModels are used to transfer data between the API and clients.
 // Represents the calculated progress of an individual savings goal.
 // This ViewModel is not a database entity.
 // Calculated values are generated from existing financial records.
